@@ -7,7 +7,8 @@ import subprocess
 import sys
 import time
 
-from test_pakietu_e2e import exercise, require, stop, unpack, verify, wait, digest
+from test_pakietu_e2e import (exercise, require, stop, unpack, verify, wait, digest,
+                             run_app, dismiss, close_app)
 
 EXPECTED = "30825468ff67afa161c7be0ba28560faa5a93a16a99f7e374a0f966612aeeb8e"
 MARKER = "NaukaPisania test kontrolera NVDA E2E 2026"
@@ -63,13 +64,28 @@ def main():
                                     "--log-file=" + str(log)], cwd=portable)
         wait(lambda: dll.nvdaController_testIfRunning() == 0, "uruchomienie rzeczywistego NVDA", 60)
         report["nvda_rpc"] = "zaliczony"
-        require(dll.nvdaController_speakText(MARKER) == 0, "NVDA odrzucilo polecenie mowy")
-        wait(lambda: spoken(log, lambda s: MARKER in s), "marker mowy w logu NVDA", 20)
-        report["marker_mowy"] = "potwierdzony w logu prawdziwego NVDA"
-        kod = dll.nvdaController_brailleMessage("Test komunikatu brajlowskiego")
-        report["brailleMessage_kod"] = int(kod)
+        # Sam serwer RPC moze juz odpowiadac, zanim NVDA zarejestruje
+        # callback mowy. Oczekuj na udokumentowany wpis konca startu.
+        wait(lambda: any("NVDA initialized" in s for s in lines(log)),
+             "pelna inicjalizacja NVDA", 60)
+        report["nvda_inicjalizacja"] = "zaliczony"
         env = dict(os.environ, APPDATA=str(work / "appdata-nvda-test"))
         Path(env["APPDATA"]).mkdir()
+        p, start, _ = run_app(exe, env)
+        try:
+            frame = dismiss(start, exe)
+            # Marker wyłącznie w kontekście testowanej aplikacji.
+            time.sleep(1)
+            kod_mowy = int(dll.nvdaController_speakText(MARKER))
+            report["speakText_kod"] = kod_mowy
+            require(kod_mowy == 0, "NVDA odrzucilo polecenie mowy: " + str(kod_mowy))
+            wait(lambda: spoken(log, lambda s: MARKER in s), "marker mowy w logu NVDA", 20)
+            report["marker_mowy"] = "potwierdzony w logu prawdziwego NVDA"
+            kod = dll.nvdaController_brailleMessage("Test komunikatu brajlowskiego")
+            report["brailleMessage_kod"] = int(kod)
+            close_app(p, exe, frame)
+        finally:
+            stop(p)
         report["lekcja_z_nvda"] = {}
         exercise(exe, env, exe.parent, report["lekcja_z_nvda"])
         wait(lambda: spoken(log, lambda s: ("Lekcja ukończona" in s or "Koniec. Celność" in s)),

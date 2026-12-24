@@ -208,6 +208,18 @@ def exercise(exe, env, data, report, duplicate=False):
         require(0 < len(wzor) < 500 and "\r" not in wzor and "\n" not in wzor,
                 "Nie znaleziono wzorca pierwszej lekcji w interfejsie")
         report["fokus_pola_pisania"] = focus(frame) == edit
+        # Menu Sprawdz mowe: rzeczywisty handler aplikacji. Bez odsluchu,
+        # w raporcie osobno odroznij potwierdzony przekaz od braku potwierdzenia.
+        win32gui.PostMessage(frame, win32con.WM_COMMAND, 9044, 0)
+        try:
+            odpowiedz = wait(lambda: next((label(h) for h in readonly
+                if any(z in label(h) for z in ("Próba mowy.", "Nie udało się przekazać komunikatu",
+                                                "Mówienie komunikatów jest wyłączone"))), None),
+                "odpowiedz z menu Sprawdz mowe", 8)
+            report["proba_mowy_aplikacji"] = ("przekaz potwierdzony" if
+                odpowiedz.startswith("Próba mowy.") else odpowiedz)
+        except AssertionError:
+            report["proba_mowy_aplikacji"] = "niepotwierdzony"
         przed = len(load_history(data))
         msg(edit, win32con.WM_CHAR, ord("x" if wzor[0] != "x" else "z"), 1)
         wait(lambda: label(edit) != "", "wpisanie blednego znaku")
