@@ -10,3 +10,8 @@
 - Dokumentacja projektu, MIT dla własnego kodu, instalator użytkownika Windows i pakiet przenośny.
 - Ręczne sprawdzanie aktualizacji, jednoznaczne wersjonowanie oraz SHA-256.
 - Czysty pakiet źródeł bez historii Git i dokumentów roboczych.
+
+- Przypięte wersje zależności pośrednich i identyfikatory kroków Actions; kontrola spójności i raport rozmiarów oraz diagnostyki EXE.
+- Ograniczony zestaw modułów pakowanych do EXE, wspólne wersjonowanie instalatora i MSIX, dodatkowe kontrole kompletności pakietów.
+- Poprawione zachowanie fokusu i obsługa nieoczekiwanych błędów w oknie aktualizacji.
+- Szybki start, angielski README i lista warunków publikacji (w tym weryfikacja źródeł NVDA).

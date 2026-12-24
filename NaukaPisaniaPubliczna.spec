@@ -19,7 +19,8 @@ a = Analysis(
     hookspath=[],
     hooksconfig={},
     runtime_hooks=[],
-    excludes=['accessible_output2', 'libloader', 'platform_utils'],
+    # NumPy jest zależnością wxPython, ale aplikacja nie używa jego API.
+    excludes=['accessible_output2', 'libloader', 'platform_utils', 'numpy'],
     noarchive=False,
     optimize=0,
 )

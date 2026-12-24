@@ -1,12 +1,14 @@
 # Nauka pisania na klawiaturze
 
+[English README](README.en.md) | [Szybki start](docs/SZYBKI-START.md)
+
 Bezpłatna aplikacja edukacyjna dla Windows 10 i 11 (x64), projektowana z myślą o osobach niewidomych, słabowidzących i uczących się pisania bez patrzenia na klawiaturę. Działa lokalnie, bez konta i bez internetu podczas nauki.
 
 ## Pobieranie i instalacja
 
 Projekt jest obecnie kandydatem do publikacji. [Przebiegi GitHub Actions](https://github.com/jakubsobczuk/nauka-pisania-open/actions) zawierają pakiety testowe po udanej kompilacji. Pobierz artefakt `NaukaPisania-Publiczna-TEST`, rozpakuj archiwum i uruchom instalator albo rozpakuj cały ZIP portable. DLL NVDA musi pozostać obok EXE. Program nie jest jeszcze podpisany. Nie wyłączaj zabezpieczeń Windows.
 
-Docelowe stabilne wydania: [GitHub Releases](https://github.com/jakubsobczuk/nauka-pisania-open/releases). Nie ma jeszcze opublikowanego stabilnego wydania w tym repozytorium.
+Docelowe stabilne wydania: [GitHub Releases](https://github.com/jakubsobczuk/nauka-pisania-open/releases). Nie ma jeszcze opublikowanego stabilnego wydania w tym repozytorium. Pakiet testowy zawiera raport z numerem wersji, commitem, sumami SHA-256, rozmiarami i pomiarami diagnostyki.
 
 ## Najważniejsze możliwości
 
@@ -41,6 +43,7 @@ Mowa: oficjalny NVDA Controller Client x64 (DLL w `dist-publiczne/` dla uruchomi
 - [Zmiany w wersjach](CHANGELOG.md)
 - [Bezpieczeństwo](SECURITY.md)
 - [Testy ręczne dostępności](docs/TESTY-RECZNE.md)
+- [Lista kontroli przed publikacją](docs/KONTROLA-WYDANIA.md)
 - [Licencja MIT](LICENSE) dla własnego kodu; [licencje zależności](THIRD_PARTY_NOTICES.md).
 
 Autor: Jakub Sobczuk.

@@ -30,6 +30,9 @@ def test_pakiet(tmp_path):
         z.writestr("NaukaPisania/NaukaPisania.exe", b"MZ")
         z.writestr("NaukaPisania/licencje/LICENSE.txt", "MIT")
         z.writestr("NaukaPisania/PODRECZNIK.html", "Pomoc")
+        z.writestr("NaukaPisania/CO-NOWEGO.html", "Zmiany")
+        z.writestr("NaukaPisania/nvdaControllerClient.dll", b"MZ")
+        z.writestr("NaukaPisania/licencje/NVDA-LGPL-2.1.txt", "LGPL")
     out = tmp_path / "out"
     msix.przygotuj(zpath, out, msix.TEST_NAME, msix.TEST_PUBLISHER, "Test", "1.0.0.0")
     assert (out / "NaukaPisania.exe").read_bytes() == b"MZ"
@@ -39,12 +42,27 @@ def test_pakiet(tmp_path):
 
 
 @pytest.mark.parametrize("filename", ["NaukaPisania/../ex.exe", "NaukaPisania/wyniki.json",
-                                      "NaukaPisania/licencje/../../ex.exe"])
+                                      "NaukaPisania/licencje/../../ex.exe",
+                                      "NaukaPisania/licencje/CON.txt",
+                                      "NaukaPisania/licencje/a. ",
+                                      "NaukaPisania/licencje/lpt1.txt"])
 def test_niedozwolona_zawartosc(tmp_path, filename):
     zpath = tmp_path / "we.zip"
     with zipfile.ZipFile(zpath, "w") as z:
         z.writestr(filename, "x")
     out = tmp_path / "out"
     with pytest.raises(ValueError):
+        msix.przygotuj(zpath, out, msix.TEST_NAME, msix.TEST_PUBLISHER, "Test", "1.0.0.0")
+    assert not out.exists()
+
+
+def test_brak_dll_usuwany_niekompletny_pakiet(tmp_path):
+    zpath = tmp_path / "we.zip"
+    with zipfile.ZipFile(zpath, "w") as z:
+        for name in ("NaukaPisania.exe", "CO-NOWEGO.html", "PODRECZNIK.html",
+                     "licencje/LICENSE.txt", "licencje/NVDA-LGPL-2.1.txt"):
+            z.writestr("NaukaPisania/" + name, "x")
+    out = tmp_path / "out"
+    with pytest.raises(ValueError, match="Niekompletny"):
         msix.przygotuj(zpath, out, msix.TEST_NAME, msix.TEST_PUBLISHER, "Test", "1.0.0.0")
     assert not out.exists()

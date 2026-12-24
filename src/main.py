@@ -110,6 +110,7 @@ def sprawdz_pakiet(raport):
     wynik = {"ok": False}
     try:
         import wariant_publiczny
+        from wersja_exe import WERSJA_PUBLICZNA
         from lekcje import LEKCJE_PROGRAMU
 
         from mowa_publiczna import NVDA, SAPI
@@ -119,11 +120,12 @@ def sprawdz_pakiet(raport):
         wynik['wariant_publiczny'] = wariant_publiczny.aktywny()
         wynik['sapi'] = True
         podrecznik = Path(getattr(sys, "_MEIPASS", Path(__file__).resolve().parents[1]))
-        wynik.update({"lekcje": len(LEKCJE_PROGRAMU),
+        wynik.update({"wersja": WERSJA_PUBLICZNA, "lekcje": len(LEKCJE_PROGRAMU),
                       "nvda_dll": sorted(p.name for p in biblioteki),
                       "podrecznik": (podrecznik / "PODRECZNIK.md").is_file(),
                       "wx": wx.version()})
-        wynik["ok"] = (wynik["lekcje"] >= 80 and bool(biblioteki)
+        wynik["ok"] = (wynik["wariant_publiczny"] and wynik["sapi"]
+                       and wynik["lekcje"] >= 80 and bool(biblioteki)
                        and wynik["podrecznik"])
     except Exception as blad:
         wynik["blad"] = type(blad).__name__

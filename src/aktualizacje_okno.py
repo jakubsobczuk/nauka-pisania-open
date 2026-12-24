@@ -37,9 +37,15 @@ class OknoAktualizacji(wx.Dialog):
             if not samozamkniete.is_set() and self:
                 wynik.SetValue(opis)
                 sprawdz.Enable()
-                wynik.SetFocus()
+                # Nie odbieraj fokusu użytkownikowi, który w czasie pobierania
+                # przeszedł do „Otwórz wydania” albo „Zamknij”.
+                if self.FindFocus() in (wynik, sprawdz):
+                    wynik.SetFocus()
         def praca():
-            opis = aktualizacje.sprawdz()
+            try:
+                opis = aktualizacje.sprawdz()
+            except Exception:
+                opis = "Nie udało się sprawdzić aktualizacji. Spróbuj ponownie."
             if not samozamkniete.is_set():
                 wx.CallAfter(zakoncz, opis)
         def rozpocznij(event):

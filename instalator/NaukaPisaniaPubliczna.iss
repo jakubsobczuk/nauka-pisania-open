@@ -1,5 +1,5 @@
 ﻿#ifndef AppVersion
-#define AppVersion "1.0.0"
+#error "Podaj /DAppVersion z src/wersja_exe.py"
 #endif
 [Setup]
 AppId={{1CC3A83D-77B1-485E-8D4C-32FBB9550BE1}

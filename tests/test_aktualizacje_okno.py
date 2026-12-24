@@ -144,3 +144,43 @@ def test_dopasuj_nie_wychodzi_poza_ekran_i_zawija_tekst(app, skala):
         assert " ".join(etykieta.GetLabel().split()) == tekst.strip()
     finally:
         d.Destroy()
+
+
+def test_wynik_nie_kradnie_fokusu(okno, monkeypatch):
+    import threading
+    gotowe = threading.Event()
+    def wolne():
+        gotowe.wait(2)
+        return "Zakończono sprawdzanie."
+    monkeypatch.setattr(aktualizacje, "sprawdz", wolne)
+    sprawdz = _znajdz(okno, wx.Button, "Sprawd")
+    wydania = _znajdz(okno, wx.Button, "wydania")
+    wynik = _znajdz(okno, wx.TextCtrl, "")
+    sprawdz.Command(wx.CommandEvent(wx.EVT_BUTTON.typeId, sprawdz.GetId()))
+    wydania.SetFocus()
+    _pompuj()
+    gotowe.set()
+    for _ in range(200):
+        _pompuj(2)
+        wx.MilliSleep(10)
+        if sprawdz.IsEnabled():
+            break
+    assert wynik.GetValue() == "Zakończono sprawdzanie."
+    assert okno.FindFocus() == wydania
+
+
+def test_nieoczekiwany_blad_odblokowuje_sprawdz(okno, monkeypatch):
+    def blad():
+        raise RuntimeError("prywatny tekst")
+    monkeypatch.setattr(aktualizacje, "sprawdz", blad)
+    sprawdz = _znajdz(okno, wx.Button, "Sprawd")
+    wynik = _znajdz(okno, wx.TextCtrl, "")
+    sprawdz.Command(wx.CommandEvent(wx.EVT_BUTTON.typeId, sprawdz.GetId()))
+    for _ in range(200):
+        _pompuj(2)
+        wx.MilliSleep(10)
+        if sprawdz.IsEnabled():
+            break
+    assert sprawdz.IsEnabled()
+    assert "Spróbuj ponownie" in wynik.GetValue()
+    assert "prywatny tekst" not in wynik.GetValue()

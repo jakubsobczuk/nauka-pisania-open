@@ -12,10 +12,10 @@ jobs:
     runs-on: windows-latest
     timeout-minutes: 40
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           persist-credentials: false
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
         with:
           python-version: '3.12'
           architecture: x64
@@ -24,6 +24,9 @@ jobs:
         run: |
           python -m venv .venv-publiczna
           .\.venv-publiczna\Scripts\python.exe -m pip install -r requirements.txt
+          if ($LASTEXITCODE -ne 0) { throw 'Błąd instalacji zależności.' }
+          .\.venv-publiczna\Scripts\python.exe -m pip check
+          if ($LASTEXITCODE -ne 0) { throw 'Niespójne zależności.' }
           .\.venv-publiczna\Scripts\python.exe -c "import importlib.util; assert importlib.util.find_spec('accessible_output2') is None"
       - name: Pełny zestaw testów Windows
         env:
@@ -38,19 +41,22 @@ jobs:
         run: |
           .\.venv-publiczna\Scripts\python.exe store/publiczna.py nvda-sdk/controller.zip nvda-sdk/license.txt
           if ($LASTEXITCODE -ne 0) { throw 'Błąd budowy.' }
-          .\.venv-publiczna\Scripts\pyi-archive_viewer.exe -l dist-publiczne/NaukaPisania.exe > publiczna-toc.txt
+          .\.venv-publiczna\Scripts\pyi-archive_viewer.exe -l -r dist-publiczne/NaukaPisania.exe > publiczna-toc.txt
           if ($LASTEXITCODE -ne 0) { throw 'Błąd spisu EXE.' }
           $unexpected = Select-String publiczna-toc.txt -Pattern 'PCTKUSR|SAAPI32|ZDSRAPI|dolapi.dll|accessible_output2|nvdaControllerClient(32|64)?\.dll'
           if ($unexpected) { throw "Niedozwolone biblioteki w EXE: $unexpected" }
+          $numpy = Select-String publiczna-toc.txt -Pattern 'numpy[.\\/]|openblas' | Where-Object { $_.Line -notmatch 'licencje[\\/]' }
+          if ($numpy) { throw "NumPy nadal w spisie EXE: $numpy" }
           .\.venv-publiczna\Scripts\python.exe -c "import json,subprocess; from pathlib import Path; d=Path('dist-publiczne').resolve(); p=d/'diagnostyka.json'; subprocess.run([str(d/'NaukaPisania.exe'),'--sprawdz-pakiet',str(p)],timeout=90,check=True); r=json.loads(p.read_text(encoding='utf-8')); print(r); assert r['ok'] and r['wariant_publiczny'] and r['sapi']"
           if ($LASTEXITCODE -ne 0) { throw 'Diagnostyka EXE nieudana.' }
       - name: Instalator publicznego wariantu i testowy MSIX
         shell: pwsh
         run: |
           $iscc = Join-Path ${env:ProgramFiles(x86)} 'Inno Setup 6\ISCC.exe'
-          & $iscc instalator/NaukaPisaniaPubliczna.iss
+          $version = python -c "import sys; sys.path.insert(0,'src'); import wersja_exe; print(wersja_exe.WERSJA_PUBLICZNA)"
+          & $iscc "/DAppVersion=$version" instalator/NaukaPisaniaPubliczna.iss
           if ($LASTEXITCODE -ne 0) { throw 'Błąd instalatora.' }
-          .\.venv-publiczna\Scripts\python.exe store/msix.py dist-publiczne/NaukaPisania-Publiczna-TEST.zip layout-publiczne --version 1.0.0.0
+          .\.venv-publiczna\Scripts\python.exe store/msix.py dist-publiczne/NaukaPisania-Publiczna-TEST.zip layout-publiczne --version "$version.0"
           if ($LASTEXITCODE -ne 0) { throw 'Błąd układu MSIX.' }
           $root = Join-Path ${env:ProgramFiles(x86)} 'Windows Kits\10\bin'
           $tool = Get-ChildItem "$root\*\x64\makeappx.exe" | Sort-Object FullName -Descending | Select-Object -First 1
@@ -74,9 +80,11 @@ jobs:
           Copy-Item nvda-sdk/NVDA-2026.3.3-upstream-source.zip dist-publiczne
           git archive --format=zip --prefix=NaukaPisania/ -o dist-publiczne/NaukaPisania-Source.zip HEAD
           if ($LASTEXITCODE -ne 0) { throw 'Błąd archiwum źródeł.' }
-          $names = @('NaukaPisania-Source.zip','NaukaPisania-Publiczna-TEST.zip','NaukaPisania-Publiczna-TEST-Setup-x64.exe','NaukaPisania-Publiczna-TEST.msix','NVDA-2026.3.3-upstream-source.zip')
+          .\.venv-publiczna\Scripts\python.exe scripts/raport_wydania.py dist-publiczne
+          if ($LASTEXITCODE -ne 0) { throw 'Błąd raportu wydania.' }
+          $names = @('raport-wydania.json','NaukaPisania-Source.zip','NaukaPisania-Publiczna-TEST.zip','NaukaPisania-Publiczna-TEST-Setup-x64.exe','NaukaPisania-Publiczna-TEST.msix','NVDA-2026.3.3-upstream-source.zip')
           $names | ForEach-Object { ("{0}  {1}" -f (Get-FileHash "dist-publiczne/$_" -Algorithm SHA256).Hash.ToLowerInvariant(), $_) } | Set-Content dist-publiczne/SHA256SUMS.txt -Encoding ascii
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: NaukaPisania-Publiczna-TEST
           path: |
@@ -86,6 +94,8 @@ jobs:
             dist-publiczne/NVDA-2026.3.3-upstream-source.zip
             dist-publiczne/NaukaPisania-Source.zip
             dist-publiczne/SHA256SUMS.txt
+            dist-publiczne/raport-wydania.json
+            dist-publiczne/diagnostyka.json
             dist-publiczne/licencje/NVDA-SHA256.txt
             dist-publiczne/defender-report.json
           if-no-files-found: error

@@ -1,3 +1,4 @@
+-c constraints.txt
 wxPython==4.4.0
 numpy==2.5.5
 pywin32==312

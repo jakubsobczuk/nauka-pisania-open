@@ -73,6 +73,14 @@ def przygotuj(archiwum, cel, nazwa, wydawca, wyswietlany, wersja):
                 if ("\\" in item.filename or ":" in item.filename or
                         ".." in p or name.is_absolute() or not p or p[0] != "NaukaPisania"):
                     raise ValueError("Niedozwolona ścieżka w ZIP.")
+                # Windows normalizuje końcowe kropki/spacje i ma zastrzeżone
+                # nazwy urządzeń. Odrzuć je przed zapisem i porównaniem aliasów.
+                if any(part.endswith((" ", ".")) or
+                       re.fullmatch(r"(?i:CON|PRN|AUX|NUL|COM[1-9¹²³]|LPT[1-9¹²³])",
+                                    part.split(".")[0]) or
+                       any(c in part for c in '<>:"|?*') or
+                       any(ord(c) < 32 for c in part) for part in p):
+                    raise ValueError("Niedozwolona nazwa pliku Windows.")
                 if item.is_dir():
                     continue
                 if len(p) < 2 or (p[1] not in ("NaukaPisania.exe", "PODRECZNIK.html",
@@ -87,9 +95,11 @@ def przygotuj(archiwum, cel, nazwa, wydawca, wyswietlany, wersja):
                 out.parent.mkdir(parents=True, exist_ok=True)
                 with z.open(item) as f, out.open("xb") as target:
                     shutil.copyfileobj(f, target)
-            if not (cel / "NaukaPisania.exe").is_file() or not (
-                    cel / "licencje" / "LICENSE.txt").is_file():
-                raise ValueError("Brak programu albo licencji.")
+            wymagane = ("NaukaPisania.exe", "nvdaControllerClient.dll",
+                        "PODRECZNIK.html", "CO-NOWEGO.html", "licencje/LICENSE.txt",
+                        "licencje/NVDA-LGPL-2.1.txt")
+            if not all((cel / nazwa).is_file() for nazwa in wymagane):
+                raise ValueError("Niekompletny pakiet: brak programu, DLL, podręcznika lub licencji.")
         (cel / "zainstalowany.flag").write_text("installed\n", encoding="ascii")
         (cel / "AppxManifest.xml").write_bytes(xml)
         (cel / "Assets").mkdir()

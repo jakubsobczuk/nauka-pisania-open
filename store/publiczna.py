@@ -58,7 +58,7 @@ def main():
     sdk, license = map(Path, sys.argv[1:3])
     dist = ROOT / "dist-publiczne"
     licencje_wydania.zbierz(dist / "licencje", ROOT)
-    shutil.copyfile(ROOT / "store" / "PRAWA-PUBLICZNE.md", dist / "licencje" / "THIRD_PARTY_NOTICES.md")
+    shutil.copyfile(ROOT / "store" / "PRAWA-PUBLICZNE.md", dist / "licencje" / "NVDA-NOTICES.md")
     if hashlib.sha256(license.read_bytes()).hexdigest() != LICENSE_SHA256 or "GNU LESSER GENERAL PUBLIC LICENSE" not in license.read_text("utf-8").upper():
         raise ValueError("Niepoprawna licencja SDK")
     shutil.copyfile(license, dist / "licencje" / "NVDA-LGPL-2.1.txt")

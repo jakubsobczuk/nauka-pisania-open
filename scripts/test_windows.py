@@ -20,6 +20,9 @@ def uruchom_testy(katalog):
             while (sum(z[2].poll() is None for z in zadania) >= rdzenie
                    and time.monotonic() < koniec):
                 time.sleep(0.05)
+            if time.monotonic() >= koniec:
+                linie.append("FAILED {} nie uruchomiono przed limitem czasu".format(plik))
+                break
             env = dict(os.environ, PYTHONIOENCODING="utf-8", PYTHONPATH=os.pathsep.join(map(str,(ROOT / "src", ROOT / "tests", ROOT / "scripts"))),
                        TEST_CZESC="{}/{}".format(i, n))
             dziennik = Path(tmp) / "{}.{}.log".format(plik, i)
@@ -35,6 +38,8 @@ def uruchom_testy(katalog):
                 proces.kill()
                 proces.wait()
                 linie.append("FAILED {} przekroczony czas {} s".format(plik, LIMIT_S))
+            if proces.returncode != 0:
+                linie.append("FAILED {} proces pytest zakończył się kodem {}".format(plik, proces.returncode))
             tresc = dziennik.read_text("utf-8", "replace")
             wynik = wyniki.setdefault(
                 plik, dict.fromkeys(("passed", "failed", "error", "skipped"), 0))
