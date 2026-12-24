@@ -4,6 +4,7 @@ on:
     branches: [main]
     paths:
       - 'scripts/test_pakietu_e2e.py'
+      - 'scripts/test_nvda_e2e.py'
       - '.github/workflows/testy-gotowego-programu.yml'
   workflow_run:
     workflows: ['Windows – testy, EXE, instalator i Defender']
@@ -68,10 +69,24 @@ jobs:
           BUILD_RUN: ${{ steps.build.outputs.id }}
         shell: pwsh
         run: python scripts/test_pakietu_e2e.py pobrane e2e-test $env:BUILD_RUN
+      - name: Rzeczywiste NVDA na przenosnej kopii
+        if: matrix.system == 'windows-2025'
+        env:
+          PYTHONUTF8: '1'
+          PYTHONIOENCODING: utf-8
+          BUILD_RUN: ${{ steps.build.outputs.id }}
+        shell: pwsh
+        run: |
+          $release = 'https://github.com/nvaccess/nvda/releases/download/release-2026.3.3/nvda_2026.3.3.exe'
+          Invoke-WebRequest -Uri $release -OutFile nvda-test-installer.exe
+          if ((Get-FileHash nvda-test-installer.exe -Algorithm SHA256).Hash -ne '30825468ff67afa161c7be0ba28560faa5a93a16a99f7e374a0f966612aeeb8e') { throw 'Niezgodna suma oficjalnego NVDA.' }
+          python scripts/test_nvda_e2e.py nvda-test-installer.exe pobrane e2e-nvda $env:BUILD_RUN
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
           name: Wynik-E2E-${{ matrix.system }}
-          path: e2e-test/wynik-e2e.json
+          path: |
+            e2e-test/wynik-e2e.json
+            e2e-nvda/wynik-nvda.json
           if-no-files-found: warn
           retention-days: 30

@@ -14,6 +14,10 @@ Workflow „Praktyczne testy gotowego EXE” uruchamia dwie niezależne maszyny 
 
 Wyniki są raportowane osobno dla obu systemów jako JSON; zawierają identyfikator i commit testowanego pakietu. Raport nie zawiera prywatnych danych i powstaje również po błędzie wykonania testów. Workflow uruchamia się po udanej kompilacji Windows z main, po zmianach automatu lub ręcznie z ID wcześniejszego udanego przebiegu.
 
+## Próba integracji z uruchomionym NVDA (Windows Server 2025)
+
+Dodatkowy krok pobiera oficjalne NVDA 2026.3.3 wyłącznie do jednorazowego runnera. Sprawdza SHA-256 z [oficjalnego wydania](https://github.com/nvaccess/nvda/releases/tag/release-2026.3.3), tworzy kopię przenośną w nowym folderze, uruchamia bez dodatków, sprawdza SDK RPC, polecenie speech i brailleMessage oraz obecność komunikatu końca lekcji w logu NVDA. Nie publikuje instalatora NVDA ani pełnego logu; raportuje jedynie wyniki. Nie ocenia słyszalności mowy i fizycznego monitora brajlowskiego.
+
 ## Czego te testy nie dowodzą
 
 Windows Server nie jest Windows 10 ani Windows 11. Komunikaty Win32 nie zastępują fizycznej klawiatury, MSAA/UIA i czytnika ekranu. Nie testujemy słyszalności mowy, prawdziwego monitora brajlowskiego ani certyfikacji MSIX/Store. Ponowna instalacja tej samej wersji nie potwierdza migracji między różnymi wydaniami.
