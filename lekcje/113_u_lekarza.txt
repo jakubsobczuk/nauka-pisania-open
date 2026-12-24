@@ -1,0 +1,4 @@
+U lekarza: rejestracja|Rejestruję się do lekarza rodzinnego telefonicznie. Na wizytę przychodzę piętnaście minut wcześniej. Zabieram ze sobą dowód osobisty i dotychczasowe leki. Przypominam o uczuleniach i przebytych chorobach.
+U lekarza: badanie|Lekarz osłuchuje klatkę piersiową stetoskopem. Lekarz mierzy ciśnienie i liczy tętno. Potem opisuje objawy w dokumentacji medycznej. Proszę o wyjaśnienie zaleceń na głos.
+U lekarza: leki|Lekarz wypisuje receptę na nowe leki. Dawkowanie zapisuje wyraźnie, bez skrótów. Pytam o możliwe skutki uboczne leku. Notuję zalecenia na karteczce przy lodówce.
+U lekarza: wyniki|Wyniki badań odbieram w przychodni. Lekarz omawia wynik badań krwi ze mną. Jeśli wynik się różni, umawiam kontrolną wizytę. Kopię wyniku zachowuję do domowej dokumentacji.

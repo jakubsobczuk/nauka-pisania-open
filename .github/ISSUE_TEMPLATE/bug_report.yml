@@ -1,0 +1,27 @@
+name: Błąd programu
+description: Zgłoś problem z działaniem lub dostępnością.
+title: "[Błąd] "
+body:
+  - type: input
+    id: version
+    attributes:
+      label: Wersja programu i Windows
+    validations:
+      required: true
+  - type: input
+    id: reader
+    attributes:
+      label: Czytnik ekranu i jego wersja (jeżeli używasz)
+  - type: textarea
+    id: steps
+    attributes:
+      label: Kroki odtworzenia
+      description: Nie podawaj prywatnych danych.
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: Wynik rzeczywisty i oczekiwany
+    validations:
+      required: true

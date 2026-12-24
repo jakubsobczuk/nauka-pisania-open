@@ -1,0 +1,4 @@
+W bibliotece: wypożyczenie|Wypożyczam książki na trzy tygodnie. Bibliotekarka skanuje kartę czytelnika. Termin zwrotu zapisuję w telefonie. Koperta z książką chroni okładki przed zniszczeniem.
+W bibliotece: czytelnia|W czytelni siadam przy cichym stoliku. Książkę kładę tylko na podstawce. Telefon mam wyciszony w torbie. Po wyjściu sprawdzam, czy nic nie zapomniałam.
+W bibliotece: katalog|Szukam książki w katalogu online. Tytuł wpisuję dokładnie, bez literówek. Katalog podaje sygnaturę i numer inwentarzowy. Sygnaturę zapisuję na kartce przy drzwiach.
+W bibliotece: cisza|W bibliotece obowiązuje cisza. Telefon przełączam na tryb cichy. Kartkę zapisuję w aplikacji czytelnika. Kończąc lekturę, odkładam książkę na półkę.

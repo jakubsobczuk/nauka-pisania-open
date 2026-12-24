@@ -1,0 +1,4 @@
+W hotelu: rezerwacja|Rezerwuję pokój przez internet na dwie noce. Potwierdzenie rezerwacji zapisuję w telefonie. Przyjeżdżam w piątek wieczorem. Zameldowanie trwa piętnaście minut.
+W hotelu: zameldowanie|Przy zameldowaniu podaję dowód osobisty. Recepcjonistka wydaje klucz do pokoju. Pokój nr dwadzieścia cztery jest na trzecim piętrze. Winda działa bez usterek.
+W hotelu: usluga|Pokój sprzątają codziennie rano. Ręczniki wymieniam co dwa dni. Śniadanie serwują od siódmej do dziesiątej. Recepcja informuje o godzinie wymeldowania.
+W hotelu: wymeldowanie|Wymeldowuję się przed jedenastą rano. Bagaż pakuję wieczorem wcześniej. Rachunek za pobyt płacę kartą. Opłatę turystyczną zostawiam na łóżku.

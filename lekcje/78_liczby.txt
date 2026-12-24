@@ -1,0 +1,5 @@
+Liczby: kardynalne|1 1 1 5 5 5 17 17 17 42 42 42 100 100 100 1000 1000 1000
+Liczby: porządkowe|pierwszy pierwszy drugi drugi trzeci trzeci dwudziesty dwudziesty setny setny tysięczny tysięczny
+Liczby: procenty|25% 25% 50% 50% 75% 75% 100% 100%
+Liczby: w zdaniach|Mam 3 koty i 2 psy. Mam 3 koty i 2 psy. W sali jest 30 krzeseł. W sali jest 30 krzeseł. Ula ma 16 lat. Ula ma 16 lat.
+Liczby: ułamki i dziesiętne|1/2 1/2 3/4 3/4 0,5 0,5 1,5 1,5 2,75 2,75

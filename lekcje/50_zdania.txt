@@ -1,0 +1,7 @@
+Proste zdania|Kot śpi. | Pies szczeka. | Jan czyta książkę. | Ola pije herbatę.
+Pytania|Czy jesteś gotowy? | Gdzie jest dom? | Kiedy przyjedziesz?
+Zdania z wielkimi literami|Anna mieszka w Krakowie. | Piotr lubi kawę. | Wisła płynie do Bałtyku.
+Krótki tekst 1|Kot siedzi na oknie. Patrzy na ptaki. Deszcz pada. Kot je.
+Krótki tekst 2|Idę do sklepu. Kupuję chleb i mleko. Potem wracam do domu.
+Krótki tekst 3|Zima jest mroźna. Pada biały śnieg. Dzieci bawią się na dworze.
+Krótki tekst 4|Rano piję herbatę i jem kanapkę. Potem włączam radio i słucham wiadomości.

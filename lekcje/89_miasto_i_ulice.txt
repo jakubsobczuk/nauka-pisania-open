@@ -1,0 +1,4 @@
+Miasto i ulice: miejsca w mieście|szpital szpital szpital poczta poczta poczta bank bank bank biblioteka biblioteka biblioteka kino kino kino targ targ targ rynek rynek rynek
+Miasto i ulice: kierunki|Idź prosto. Idź prosto. Skręć w lewo. Skręć w lewo. Potem w prawo. Potem w prawo.
+Miasto i ulice: adresy|Ulica Polna 1. Ulica Polna 1. Ulica Ogrodowa 5. Ulica Ogrodowa 5. Ulica 3 Maja 12. Ulica 3 Maja 12.
+Miasto i ulice: zdania o mieście|Moje miasto jest duże. Moje miasto jest duże. Nowy most jest nad rzeką. Nowy most jest nad rzeką. W parku są drzewa i ławki. W parku są drzewa i ławki.

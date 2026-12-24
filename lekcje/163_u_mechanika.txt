@@ -1,0 +1,4 @@
+U mechanika: przyjazd|Przychodzę do warsztatu z uszkodzonym rowerem. Mechanik wita się i od razu bierze się do pracy. Pachnie tu smarem i starym olejem.
+U mechanika: diagnoza|Mechanik podnosi rower na stojak i ogląda koło. Mówi, że łańcuch jest zużyty, a hamulce działają słabo. Zapisuje wszystkie usterki na kartce.
+U mechanika: naprawa|Chłopak wymienia łańcuch i nastawia hamulce. Klucze dzwonią, gdy odkręca śruby. Praca idzie szybko, a ręce mechanika są czarne od smaru.
+U mechanika: powrót|Mechanik bierze pieniądze za naprawę i daje paragon. Rower jedzie już cicho i płynnie. Wracam do domu zadowolony z naprawy.

@@ -1,0 +1,4 @@
+W centrum: rynek|Stoję na środku rynku i patrzę na kamienice. Gołębie krążą nad fontanną, a ludzie kupują owoce. Muzyk gra na rogu rynku i zbiera drobne.
+W centrum: sklep|Wchodzę do małego sklepu z owocami i warzywami. Pani waży jabłka na wadze i podaje je w papierowej torbie. Kasjerka dziękuje i życzy dobrego dnia.
+W centrum: muzeum|W muzeum wiszą obrazy w złotych ramach. Pilnuję ciszy i czytam opisy przy ścianach. Przewodniczka pokazuje salę pełną starych map.
+W centrum: powrót|Słońce chowa się za dachami i ulice robią się ciemne. Wracam do domu z pełną torbą. Wieczorem jeszcze długo pamiętam ten dzień.

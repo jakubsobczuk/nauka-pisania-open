@@ -1,0 +1,4 @@
+Technologia: sprzęt|klawiatura klawiatura klawiatura monitor monitor monitor mysz mysz mysz drukarka drukarka drukarka głośniki głośniki głośniki słuchawki słuchawki słuchawki laptop laptop laptop
+Technologia: telefon|Dzwonię do mamy. Dzwonię do mamy. Wysłałem wiadomość. Wysłałem wiadomość. Naładowałem telefon do 80%. Naładowałem telefon do 80%.
+Technologia: internet|Szukam informacji w sieci. Szukam informacji w sieci. Hasło musi być długie. Hasło musi być długie. Nie podaję danych obcym osobom. Nie podaję danych obcym osobom.
+Technologia: programy|Czytnik ekranu czyta tekst z ekranu. Czytnik ekranu czyta tekst z ekranu. Program pisze litery. Program pisze litery. Zapisuję plik w formacie tekstowym. Zapisuję plik w formacie tekstowym.

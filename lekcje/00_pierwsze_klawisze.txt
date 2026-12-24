@@ -1,0 +1,15 @@
+Klawisze F i J|fff jjj ff jj | fj jf fj jf | ffj jjf fjf jfj | fj jf
+Klawisze D i K|ddd kkk dd kk | dk kd dk kd | fd jk df kj | fdf jkj dfd kjk
+Klawisze S i L|sss lll ss ll | sl ls sl ls | sd lk ds kl | fds jkl sdf lkj
+Klawisze A i średnik|aaa ;;; aa ;; | a; ;a a; ;a | las; sala; lada; dal | skala fala kasa klasa lalka
+Klawisze G i H|ggg hhh gg hh | gh hg gh hg | fgf jhj ga ha | hala gala flaga hak saga gaj
+Klawisze E i I|eee iii ee ii | ei ie ei ie | ded kik de ki | lis kij klej deska idea liga jedli kilka
+Klawisze R i U|rrr uuu rr uu | ru ur ru ur | frf juj ra ku | rak ser rura kura figura huk siekiera
+Klawisze T i Y|ttt yyy tt yy | ty yt ty yt | ftf jyj ta ry | tata kret ryk syty gitara teatr litera stary
+Klawisze W i O|www ooo ww oo | wo ow wo ow | sws lok wa ko | woda oko sowa lato kot droga wtorek rower
+Klawisze Q i P|qqq ppp qq pp | qp pq qp pq | aqa ;p; pa po | pies pole papier sport portret lupa opera
+Klawisze V i M|vvv mmm vv mm | vm mv vm mv | fvf jmj ma mi | mama mleko dom mur temat samolot palma
+Klawisze B i N|bbb nnn bb nn | bn nb bn nb | fbf jnj ba na | banan noga bilet okno dobry obiad niebo
+Klawisze C i przecinek|ccc ,,, cc ,, | c, ,c c, ,c | dcd k,k ca co | cena, cyrk, owoce, praca, noc, koc, cebula
+Klawisze X i kropka|xxx ... xx .. | x. .x x. .x | sxs l.l ax ox | taxi. to jest dom. kot ma mleko. mama je obiad.
+Klawisz Z|zzz aza zaz zz | za zo ze zi | zima zupa zegar koza zebra | rano jest zimno, a potem pada deszcz.

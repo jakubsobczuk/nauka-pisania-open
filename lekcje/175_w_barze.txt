@@ -1,0 +1,4 @@
+W barze: zamówienie|Wchodzę do baru i siadam przy ladzie. Barman pyta mnie, co chcę pić. Zamawiam wodę z cytryną i herbatę mrożoną.
+W barze: czekanie|Barman napełnia szklankę lodem. Wyciągam portfel i płacę kartą. Czekam chwilę przy ladzie i oglądam ludzi.
+W barze: rozmowa|Rozmawiam z sąsiadką przy barze. Opowiadam jej o nowej książce. Pije kawę i śmieje się głośno.
+W barze: wyjście|Dopijam napój i wstaję. Dziękuję barmanowi za pomoc. Wychodzę na ulicę i idę do domu.

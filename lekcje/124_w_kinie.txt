@@ -1,0 +1,4 @@
+W kinie: bilet|Bilet do kina kupuję w kasie lub przez internet na konkretny seans. Miejsca w sali numerowane są rzędami i fotelami. Rezerwuję fotel z boku, żeby widok był wygodny. Kasjer skanuje kod z telefonu i oddaje bilet.
+W kinie: seans|Seans filmowy zaczyna się punktualnie, po krótkich zapowiedziach. Światła w sali gasają, a ekran ożywa kolorami. Popcorn i napój kupuję w bary przed wejściem. Widzowie wyciszają telefony na czas projekcji.
+W kinie: film|Gatunek filmu wybieram według nastroju i recenzji. Fabuła trzyma widza w napięciu do samego końca. Muzyka filmowa wzmacnia emocje scen. Po seansie rozmawiam z towarzystwem o najbardziej zapadających w pamięć scenach.
+W kinie: zachowanie|W sali kinowej nie rozmawiam w trakcie seansu. Ekrany telefonów trzymam zwrócone do kolan, żeby nie przeszkadzać sąsiadom. Popcorn jem cicho, aby nie zagłuszać dialogów. Wychodzę z sali dopiero po wyświetleniu napisów końcowych.

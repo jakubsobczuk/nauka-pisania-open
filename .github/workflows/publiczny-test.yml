@@ -1,0 +1,92 @@
+name: Windows – testy, EXE, instalator i Defender
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  publiczny:
+    runs-on: windows-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          architecture: x64
+      - name: Zależności wyłącznie wariantu NVDA
+        shell: pwsh
+        run: |
+          python -m venv .venv-publiczna
+          .\.venv-publiczna\Scripts\python.exe -m pip install -r requirements.txt
+          .\.venv-publiczna\Scripts\python.exe -c "import importlib.util; assert importlib.util.find_spec('accessible_output2') is None"
+      - name: Pełny zestaw testów Windows
+        env:
+          PYTHONUTF8: "1"
+          TEST_LIMIT_S: "1500"
+        run: .\.venv-publiczna\Scripts\python.exe scripts/test_windows.py
+      - name: Pobierz oficjalne SDK NV Access oraz odpowiadające źródła
+        shell: pwsh
+        run: ./store/pobierz-nvda.ps1
+      - name: Budowa izolowanego EXE oraz ZIP
+        shell: pwsh
+        run: |
+          .\.venv-publiczna\Scripts\python.exe store/publiczna.py nvda-sdk/controller.zip nvda-sdk/license.txt
+          if ($LASTEXITCODE -ne 0) { throw 'Błąd budowy.' }
+          .\.venv-publiczna\Scripts\pyi-archive_viewer.exe -l dist-publiczne/NaukaPisania.exe > publiczna-toc.txt
+          if ($LASTEXITCODE -ne 0) { throw 'Błąd spisu EXE.' }
+          $unexpected = Select-String publiczna-toc.txt -Pattern 'PCTKUSR|SAAPI32|ZDSRAPI|dolapi.dll|accessible_output2|nvdaControllerClient(32|64)?\.dll'
+          if ($unexpected) { throw "Niedozwolone biblioteki w EXE: $unexpected" }
+          .\.venv-publiczna\Scripts\python.exe -c "import json,subprocess; from pathlib import Path; d=Path('dist-publiczne').resolve(); p=d/'diagnostyka.json'; subprocess.run([str(d/'NaukaPisania.exe'),'--sprawdz-pakiet',str(p)],timeout=90,check=True); r=json.loads(p.read_text(encoding='utf-8')); print(r); assert r['ok'] and r['wariant_publiczny'] and r['sapi']"
+          if ($LASTEXITCODE -ne 0) { throw 'Diagnostyka EXE nieudana.' }
+      - name: Instalator publicznego wariantu i testowy MSIX
+        shell: pwsh
+        run: |
+          $iscc = Join-Path ${env:ProgramFiles(x86)} 'Inno Setup 6\ISCC.exe'
+          & $iscc instalator/NaukaPisaniaPubliczna.iss
+          if ($LASTEXITCODE -ne 0) { throw 'Błąd instalatora.' }
+          .\.venv-publiczna\Scripts\python.exe store/msix.py dist-publiczne/NaukaPisania-Publiczna-TEST.zip layout-publiczne --version 1.0.0.0
+          if ($LASTEXITCODE -ne 0) { throw 'Błąd układu MSIX.' }
+          $root = Join-Path ${env:ProgramFiles(x86)} 'Windows Kits\10\bin'
+          $tool = Get-ChildItem "$root\*\x64\makeappx.exe" | Sort-Object FullName -Descending | Select-Object -First 1
+          & $tool.FullName pack /d layout-publiczne /p dist-publiczne/NaukaPisania-Publiczna-TEST.msix /o
+          if ($LASTEXITCODE -ne 0) { throw 'Błąd MSIX.' }
+          $dir = Join-Path $env:LOCALAPPDATA ("NaukaPisania-public-test-" + $env:GITHUB_RUN_ID)
+          $setup = (Resolve-Path dist-publiczne/NaukaPisania-Publiczna-TEST-Setup-x64.exe).Path
+          $p = Start-Process $setup -ArgumentList "/VERYSILENT /SUPPRESSMSGBOXES /NORESTART /DIR=`"$dir`"" -Wait -PassThru
+          if ($p.ExitCode -ne 0 -or !(Test-Path "$dir\nvdaControllerClient.dll")) { throw 'Błąd instalacji.' }
+          .\.venv-publiczna\Scripts\python.exe -c "import json,subprocess,sys; from pathlib import Path; d=Path(sys.argv[1]); p=Path('dist-publiczne/diagnostyka-instalacji.json').resolve(); subprocess.run([str(d/'NaukaPisania.exe'),'--sprawdz-pakiet',str(p)],timeout=90,check=True); assert json.loads(p.read_text(encoding='utf-8'))['ok']" "$dir"
+          if ($LASTEXITCODE -ne 0) { throw 'Błąd diagnostyki zainstalowanego EXE.' }
+          $un = Get-ChildItem "$dir" -Filter 'unins*.exe' | Select-Object -First 1
+          $p = Start-Process $un.FullName -ArgumentList '/VERYSILENT /SUPPRESSMSGBOXES /NORESTART' -Wait -PassThru
+          if ($p.ExitCode -ne 0) { throw 'Błąd deinstalacji.' }
+      - name: Skan Defender nowego EXE oraz instalatora
+        shell: pwsh
+        run: ./store/defender.ps1 -Folder dist-publiczne -Report dist-publiczne/defender-report.json -Names @('NaukaPisania.exe','NaukaPisania-Publiczna-TEST-Setup-x64.exe')
+      - name: Sumy kontrolne prywatnego pakietu testowego
+        shell: pwsh
+        run: |
+          Copy-Item nvda-sdk/NVDA-2026.3.3-upstream-source.zip dist-publiczne
+          git archive --format=zip --prefix=NaukaPisania/ -o dist-publiczne/NaukaPisania-Source.zip HEAD
+          if ($LASTEXITCODE -ne 0) { throw 'Błąd archiwum źródeł.' }
+          $names = @('NaukaPisania-Source.zip','NaukaPisania-Publiczna-TEST.zip','NaukaPisania-Publiczna-TEST-Setup-x64.exe','NaukaPisania-Publiczna-TEST.msix','NVDA-2026.3.3-upstream-source.zip')
+          $names | ForEach-Object { ("{0}  {1}" -f (Get-FileHash "dist-publiczne/$_" -Algorithm SHA256).Hash.ToLowerInvariant(), $_) } | Set-Content dist-publiczne/SHA256SUMS.txt -Encoding ascii
+      - uses: actions/upload-artifact@v4
+        with:
+          name: NaukaPisania-Publiczna-TEST
+          path: |
+            dist-publiczne/NaukaPisania-Publiczna-TEST.zip
+            dist-publiczne/NaukaPisania-Publiczna-TEST-Setup-x64.exe
+            dist-publiczne/NaukaPisania-Publiczna-TEST.msix
+            dist-publiczne/NVDA-2026.3.3-upstream-source.zip
+            dist-publiczne/NaukaPisania-Source.zip
+            dist-publiczne/SHA256SUMS.txt
+            dist-publiczne/licencje/NVDA-SHA256.txt
+            dist-publiczne/defender-report.json
+          if-no-files-found: error
+          retention-days: 30

@@ -1,0 +1,4 @@
+W galerii: wejście|Wchodzę do galerii sztuki i odbieram bilety przy drzwiach. Pani podaje mi plan ekspozycji. Na sali wisi już pierwszy obraz.
+W galerii: obrazy|Podziwiam obrazy w ramach na ścianach. Kurator pokazuje mi detale znanej sceny. Kolory wydają się ciemniejsze z bliska.
+W galerii: opis|Przewodnik opowiada o życiu malarza. Mówi, że obraz powstawał trzy lata. Notuję nazwiska w małym zeszycie.
+W galerii: powrót|Wychodzę z galerii po zmroku. W pamięci zostaje zielony obraz z lasem. Obiecuję, że wrócę tu na następną wystawę.

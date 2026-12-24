@@ -1,0 +1,4 @@
+Na grzybach: wyjście|Wychodzę z koszem do lasu po deszczu. Powietrze pachnie świeżo i wilgocią. Depczę po miękkich liściach i ruszam powoli ścieżką.
+Na grzybach: znalezisko|Pod starym dębem widzę maślaka. Klękam nisko i ostrożnie wyciągam grzyba z ziemi. Łagodnie czyszczę go z liści i wkładam do kosza.
+Na grzybach: kosz|W koszu leżą już dwa borowiki i trzy maślaki. Przekładam je ostrożnie warstwa po warstwie. Poprawiam uchwyt kosza i idę dalej wzdłuż polany.
+Na grzybach: powrót|Słońce zachodzi za lasem i robi się chłodno. Wracam do domu z pełnym koszem. Mama sprawdza, czy grzyby są jadalne, oczyszcza je i kładzie na ściereczce do wyschnięcia.

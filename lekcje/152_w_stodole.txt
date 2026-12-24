@@ -1,0 +1,4 @@
+W stodole: wejście|Otwieram duże drzwi do stodoły i wchodzę po starych schodach. Pachnie sianem i słomą. Kury rozbiegają się w kąty, gdy otwieram wejście.
+W stodole: siano|Biorę widły i podrzucam siano na strych. Stoję na miękkiej kupce i patrzę, jak siano leci w górę. Potem grabiami składam siano w wysokie kopce.
+W stodole: narzędzia|Na ścianie wiszą grabie, motyka i łopata. Siadam na skrzyni i czyszczę grabie z ziemi. Potem ostrzę motykę i wstawiam ją z powrotem na miejsce.
+W stodole: koniec|Zamiatam podłogę i znoszę wiadro z wodą dla zwierząt. Zamykam drzwi i przesuwam rygiel. Wracam do domu po ciężkim dniu.

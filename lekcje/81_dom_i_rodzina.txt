@@ -1,0 +1,4 @@
+Dom i rodzina: członkowie|mama mama mama tata tata tata babcia babcia babcia dziadek dziadek dziadek brat brat brat siostra siostra siostra ciocia ciocia ciocia wujek wujek wujek
+Dom i rodzina: pomieszczenia|kuchnia kuchnia sypialnia sypialnia łazienka łazienka pokój pokój salon salon strych strych piwnica piwnica przedpokój przedpokój
+Dom i rodzina: meble|stół stół krzesło krzesło lodówka lodówka kanapa kanapa łóżko łóżko szafa szafa regał regał dywan dywan
+Dom i rodzina: zdania o domu|Mieszkamy w małym domu. Mieszkamy w małym domu. Mama czyta książkę. Mama czyta książkę. Ogród jest piękny latem. Ogród jest piękny latem.

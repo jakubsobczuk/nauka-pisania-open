@@ -1,0 +1,4 @@
+W klubie: wejście|Wchodzę do klubu i wyciągam kartę członkowską. Starszy chłopak wita mnie przy wejściu i pokazuje szatnię. Pachnie tu potem i nowymi deskami.
+W klubie: sala|Sala jest pełna sprzętu: poręczy, drążków i mat. Głośno gra muzyka i krzyczą dzieci. Siadam na ławce i obserwuję trening.
+W klubie: trening|Trener pokazuje mi nową sekwencję ruchów. Powtarzam wolno, potem szybciej. Pot spływa mi po skroniach, ale ruchy idą już gładko.
+W klubie: powrót|Trening się kończy i gasną światła. Sprzątam matę i odkładam sprzęt na miejsce. Idę do domu zmęczony, ale zadowolony.

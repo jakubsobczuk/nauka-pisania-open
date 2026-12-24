@@ -1,0 +1,4 @@
+Na koncercie: bilety|Kupuję bilety przez internet i drukuję je w domu. Przy wejściu pokazuję kod z telefonu i dostaję opaskę. Pan w kolejce mówi mi, gdzie jest wolny rząd.
+Na koncercie: dojście|Wchodzę do sali i szukam swojego miejsca. Numer rzędu świeci się na tablicy przy scenie. Siadam na twardym krześle i opieram plecy o oparcie.
+Na koncercie: koncert|Muzyka gra głośno i serce bije szybciej. Ludzie klaszczą w rytm i śpiewają refren razem z wokalistą. Światła migają na czerwono i niebiesko.
+Na koncercie: po koncercie|Koncert kończy się brawami i pożegnaniem artysty. Wychodzę z tłumu powoli i czekam w kolejce. W drodze do domu mam jeszcze dużo czasu i myślę o melodii.

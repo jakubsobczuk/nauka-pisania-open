@@ -1,0 +1,4 @@
+Sport: dyscypliny|piłka nożna piłka nożna piłka nożna koszykówka koszykówka koszykówka lekkoatletyka lekkoatletyka lekkoatletyka pływanie pływanie pływanie narciarstwo narciarstwo narciarstwo szachy szachy szachy
+Sport: czasowniki sportowe|Biegam codziennie rano. Biegam codziennie rano. Gramy w piłkę w parku. Gramy w piłkę w parku. Pływam w basenie. Pływam w basenie.
+Sport: nazwy boisk i obiektów|boisko boisko basen basen stadion stadion siłownia siłownia tor tor kort kort hala sportowa hala sportowa
+Sport: wyniki i cele|Mój cel to 5 kilometrów. Mój cel to 5 kilometrów. Wynik meczu to 2:1. Wynik meczu to 2:1. Trenuję trzy razy w tygodniu. Trenuję trzy razy w tygodniu.

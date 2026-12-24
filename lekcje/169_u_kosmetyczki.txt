@@ -1,0 +1,4 @@
+U kosmetyczki: przyjazd|Wchodzę do salonu kosmetycznego i siadam w poczekalni. Recepcjonistka zapisuje mnie na zabieg pielęgnacyjny. W salonie jest spokojnie.
+U kosmetyczki: pielęgnacja|Kosmetyczka pyta o potrzeby mojej skóry. Przygotowuje delikatne kosmetyki. Opowiada o kolejnych etapach pielęgnacji.
+U kosmetyczki: manicure|Siadam przy stoliku i opieram dłonie na miękkiej podkładce. Kosmetyczka pielęgnuje paznokcie. Wybieram kolor lakieru.
+U kosmetyczki: powrót|Kosmetyczka kończy zabieg i odpowiada na moje pytania. Płacę za usługę i biorę paragon. Wychodzę zadowolona z wizyty.

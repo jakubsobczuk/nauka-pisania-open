@@ -1,0 +1,4 @@
+Podróże: środki transportu|pociąg pociąg pociąg autobus autobus autobus samochód samochód samochód rower rower rower samolot samolot samolot statek statek statek tramwaj tramwaj tramwaj
+Podróże: na dworcu|Pociąg odjeżdża o 8:15. Pociąg odjeżdża o 8:15. Bilet kosztuje 45 złotych. Bilet kosztuje 45 złotych. Peron numer trzy. Peron numer trzy.
+Podróże: walizka|walizka walizka plecak plecak paszport paszport kurtka kurtka butelka butelka okulary okulary kapelusz kapelusz
+Podróże: wakacje|Jadę do babci nad morze. Jadę do babci nad morze. Wakacje są krótkie. Wakacje są krótkie. Wracamy w piątek. Wracamy w piątek.

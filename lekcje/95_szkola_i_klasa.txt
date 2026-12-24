@@ -1,0 +1,4 @@
+Szkoła i klasa: przybory|ołówek ołówek ołówek zeszyt zeszyt zeszyt gumka gumka gumka plecak plecak plecak
+Szkoła i klasa: meble|ławka ławka krzesło krzesło tablica tablica półka półka
+Szkoła i klasa: w szkole|Idę do szkoły. Idę do szkoły. Lekcja się zaczyna. Lekcja się zaczyna. Otwieram zeszyt. Otwieram zeszyt.
+Szkoła i klasa: przedmioty|polski polski matematyka matematyka angielski angielski muzyka muzyka

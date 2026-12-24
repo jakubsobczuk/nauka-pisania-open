@@ -1,0 +1,19 @@
+Kody pocztowe: pierwszy adres|00-001 00-001 00-002 00-002 00-003 00-003 00-001 Nibylandia 00-001 Nibylandia
+Kody pocztowe: kilka miast|10-100 Wymyślona 10-100 Wymyślona 20-200 Przykładowo 20-200 Przykładowo 30-300 Nibylandia Mała 30-300 Nibylandia Mała 40-400 Zmyślowo 40-400 Zmyślowo
+Kody pocztowe: adres na kopercie|Odbiorca: Anna Zmyślona, ul. Zielona 5 m. 2, 00-010 Przykładowo. Nadawca: Jan Nieistniejący, ul. Polna 8, 00-020 Nibylandia.
+Telefony: numer komórkowy|000 111 222 000 111 222 000 333 444 000 333 444 000 555 666 000 555 666
+Telefony: numer z kierunkowym|+48 000 111 222 +48 000 111 222 +48 000 333 444 +48 000 333 444 +48 000 555 666 +48 000 555 666
+Telefony: numer stacjonarny|Przychodnia: 00 123 45 67, urząd: 00 765 43 21, biblioteka: 00 111 22 33.
+Telefony: numery alarmowe|112 112 112 997 997 997 998 998 998 999 999 999
+Poczta e-mail: pierwszy adres|jan@example.com jan@example.com anna@example.com anna@example.com piotr@example.com piotr@example.com
+Poczta e-mail: kropki i myślniki|jan.kowalski@example.com jan.kowalski@example.com anna-nowak@example.org anna-nowak@example.org piotr_zielinski@example.org piotr_zielinski@example.org
+Poczta e-mail: wiadomość|Temat: Zebranie w czwartek. Dzień dobry, w czwartek o 17:30 spotykamy się w sali numer 5. Proszę o odpowiedź na adres zebranie@example.com. Z pozdrowieniami, Anna.
+Poczta e-mail: adres strony|www.example.com www.example.com www.przyklad.pl www.przyklad.pl example.org/kontakt example.org/kontakt
+NVDA: klawisz NVDA|NVDA plus T czyta tytuł okna. NVDA plus B czyta całe okno. NVDA plus F12 podaje godzinę.
+NVDA: czytanie tekstu|NVDA plus strzałka w dół czyta od miejsca kursora. NVDA plus strzałka w górę czyta bieżącą linię. NVDA plus Control plus N otwiera menu NVDA.
+NVDA: zatrzymanie mowy|Control zatrzymuje mowę. Shift plus Control wstrzymuje i wznawia czytanie. NVDA plus Q zamyka czytnik ekranu.
+NVDA: nawigacja po stronie|Na stronie internetowej H przechodzi do następnego nagłówka, K do następnego linku, F do następnego pola formularza, T do następnej tabeli.
+NVDA: lista elementów|NVDA plus F7 otwiera listę linków, nagłówków i pól na stronie. Tab przechodzi do następnego elementu, a Shift plus Tab do poprzedniego.
+Windows: skróty podstawowe|Control plus C kopiuje. Control plus V wkleja. Control plus X wycina. Control plus Z cofa. Control plus A zaznacza wszystko.
+Windows: okna i programy|Alt plus Tab przełącza programy. Windows plus D pokazuje pulpit. Windows plus E otwiera Eksplorator plików. Alt plus F4 zamyka okno.
+Windows: Eksplorator plików|F2 zmienia nazwę pliku. Delete przenosi go do kosza. Enter go otwiera. Backspace wraca do folderu wyżej.

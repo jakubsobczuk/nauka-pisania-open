@@ -1,0 +1,9 @@
+# Znaki specjalne do haseł, adresów i plików.
+Cudzysłów i apostrof|"" '' "tak" "nie" 'a' 'b' Czytam "Lalkę" i "Potop". To jest 'klucz', nie 'zamek'. Joanna d'Arc.
+Małpa, podkreślnik i łącznik|@@ __ -- jan_nowak@example.com ola-kot@example.com biuro_2@example.com plik_1 e-mail a_b@c-d
+Krzyżyk, gwiazdka i znak and|## ** && #dom #las pokój #7 zadzwoń *99# i *121# 2*3 Jan & Ola, kawa & ciastko, A&B
+Ukośniki i ścieżki plików|// \\ C:\Users\Ala\list.txt D:\foto\lato\plaża.jpg example.com/pomoc/start 1/2 3/4 i/lub
+Nawiasy okrągłe i kwadratowe|() [] (tak) [nie] (1) [2] punkt (a), przypis [3], Ola (lat 7), lista [mleko, chleb] (dziś) [x]
+Nawiasy klamrowe i ostre|{} <> {imie} {data} {miasto} <ola@example.com> <tytuł> <koniec> {2} <3> 4<5 6>1
+Równa się, plus, procent i dolar|== ++ %% $$ 2+2=4 5+3=8 x=1 rabat 20% i 50%, VAT 8%, cena 10$ lub 25$, 5$, tel. +48 000 100 200
+Powtórka znaków specjalnych|"Ala" <ala_k@example.com> #1 *2 & {3} [4] (5) 6+7=13 8% 9$ C:\dom/las 'ok' a-b

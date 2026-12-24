@@ -1,0 +1,85 @@
+# Python i testy
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Budowanie exe i kopie zapasowe
+build/
+dist/
+kopie/
+
+# Dane użytkownika i dzienniki (nigdy do repo)
+ustawienia.json
+postepy.jsonl
+wyniki.json
+wyniki.jsonl
+moje_lekcje.txt
+PODRECZNIK.html
+postepy-*.zip
+przed-wczytaniem-*.zip
+dziennik*.log
+*.log
+*.tmp
+
+# Sterowanie pracą agentów na tym komputerze
+HEARTBEAT.txt
+PRZELACZNIK.txt
+kontrola.ps1
+
+# Hasła i klucze, gdyby kiedyś powstały
+.env
+*.pem
+*.key
+*.pfx
+
+# Logowanie i pliki Wartownika: nigdy do repo
+gh-login*
+*token*.txt
+limit-log.csv
+zakladki.json
+
+# Lokalne profile i raporty uczniów
+profile_uczniow.json
+profile/
+raport_uczniow*.txt
+
+# Dokumenty wewnętrzne i dane robocze
+BLEDY.md
+DO-SPRAWDZENIA-PRZEZ-JAKUBA.md
+GOTOWE-SRODA.txt
+GOTOWE.txt
+INTEGRACJA-KONSTRUKTOR.md
+KOLEJKA-ARCHITEKTA.md
+NADZOR-LOG.txt
+NOC.md
+PODSUMOWANIE-SRODA.md
+POSTEP-NOC.md
+POSTEP-SRODA.md
+POSTEP.md
+RAPORT-DOSTEPNOSC.md
+RAPORT-PRZEGLAD.md
+RECENZJA-ARCHITEKTA.md
+RECENZJA-CLAUDE.md
+ULEPSZENIA.md
+ZADANIA-DO-SRODY.md
+ZADANIE.md
+prefiksy.txt
+sekc76.txt
+sekc76_console.txt
+gotowy_kod/
+.venv/
+
+# Oddzielna kompilacja testowego wariantu publicznego
+/dist-publiczne/
+/build-publiczne/
+/.venv-publiczna/
+/nvda-sdk/
+/layout-publiczne/
+/publiczna-toc.txt
+
+# Pozostałości lokalne
+*.uszkodzony*
+*.zip
+*.exe
+*.msix
+*.dll

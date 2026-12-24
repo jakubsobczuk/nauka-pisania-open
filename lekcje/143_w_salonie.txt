@@ -1,0 +1,4 @@
+W salonie: wejście|Wchodzę do salonu mebli i wita mnie ciepłe światło. Pan sprzedawca podchodzi i pyta, czego szukam. Pokazuje mi katalog z różnymi kolorami tkanin.
+W salonie: kanapa|Siadam na kanapie i sprawdzam, czy jest wygodna. Sprzedawca pokazuje próbki tkanin i mówi o cenach. Wybieram jasny kolor, bo pasuje do podłogi.
+W salonie: telewizor|W salonie RTV oglądam duży telewizor wieszany na ścianie. Sprzedawca opowiada o różnicach między ekranami i o cenach. Wybieram mniejszy model, bo mam mały pokój.
+W salonie: zakup|Płacę kartą za kanapę i proszę o paragon. Dostawca przywiezie mebel do domu za dwa dni. Wychodzę z salonu zadowolony z zakupu.

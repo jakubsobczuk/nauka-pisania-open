@@ -1,0 +1,4 @@
+Na budowie: hełm|Na budowie każdy musi mieć hełm i kamizelkę. Teren budowy jest otoczony siatką i tablicą z zasadami. Wchodzę tylko w towarzystwie kierownika.
+Na budowie: praca|Robotnicy murują ścianę z cegieł i sprawdzają ją poziomicą. Dźwig unosi belki na dach. Z daleka słychać odgłos piły i betoniarki.
+Na budowie: bezpieczeństwo|Bezpieczeństwo jest tu najważniejsze. Kaski i buty chronią głowę i stopy. Nikt nie wchodzi na surowe schody bez poręczy.
+Na budowie: koniec|Gdy budynek jest gotowy, ekipa sprząta teren i wywozi gruz. Inwestor ogląda pomieszczenie i podpisuje protokół. Potem maluje się ściany na jasno.

@@ -1,0 +1,5 @@
+Wielkie litery: nazwy własne|Warszawa Warszawa Wisła Wisła Polska Polska Jan Jan
+Wielkie litery: początek zdania|Kot śpi na kanapie. Kot śpi na kanapie. Pies biega po parku. Pies biega po parku. Ryba pływa w stawie. Ryba pływa w stawie.
+Wielkie litery: po kropce i wykrzykniku|Pisz powoli. Czy zdążysz? Zdobędziesz cel! Pisz powoli. Czy zdążysz? Zdobędziesz cel!
+Wielkie litery: honoryfikatywa|Zwracam się z prośbą, Proszę Pana o zgodę. Zwracam się z prośbą, Proszę Pana o zgodę. Dziękuję Państwu za zaproszenie. Dziękuję Państwu za zaproszenie.
+Wielkie litery: imiona i nazwiska|Adam Mickiewicz Adam Mickiewicz Maria Skłodowska-Curie Maria Skłodowska-Curie

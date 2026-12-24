@@ -1,0 +1,16 @@
+name: Propozycja ulepszenia
+description: Zaproponuj nową funkcję lub usprawnienie.
+title: "[Pomysł] "
+body:
+  - type: textarea
+    id: need
+    attributes:
+      label: Potrzeba użytkownika
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: Proponowane rozwiązanie i dostępność
+    validations:
+      required: true

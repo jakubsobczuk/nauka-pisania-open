@@ -1,0 +1,4 @@
+Kolory i kształty: kolory|czerwony czerwony czerwony niebieski niebieski niebieski zielony zielony zielony żółty żółty żółty
+Kolory i kształty: kształty|koło koło koło kwadrat kwadrat kwadrat trójkąt trójkąt trójkąt prostokąt prostokąt prostokąt
+Kolory i kształty: kolory przedmiotów|Banan jest żółty. Banan jest żółty. Niebo jest błękitne. Niebo jest błękitne. Trawa jest zielona. Trawa jest zielona.
+Kolory i kształty: w zdaniach|Mam czerwony rower. Mam czerwony rower. Pokój ma kwadratowe okno. Pokój ma kwadratowe okno. Kot śpi na okrągłej macie. Kot śpi na okrągłej macie.

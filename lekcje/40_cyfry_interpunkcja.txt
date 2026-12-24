@@ -1,0 +1,6 @@
+Cyfry parami|12 34 56 78 90 | 13 24 57 68 | 90 87 65 43 21
+Liczby trzycyfrowe|123 456 789 | 987 654 321 | 100 200 300 400
+Znaki interpunkcyjne|raz, dwa, trzy. | kto? co? | stop! uwaga! | tak; nie: może | (nawias) biało-czarny
+Cyfry i interpunkcja w zdaniach|Kupiłem 3 chleby, zapłaciłem 20 zł. | Miał 24 lata; był młody. | Ile to 5 i 5? To 10.
+Adres i data|ulica Polna 15, 00-001 Warszawa | 21 grudnia 2026 | godzina 14:30
+Adres e-mail|jan@example.com | biuro@example.org | anna.nowak@example.com

@@ -1,0 +1,4 @@
+W pasiece: powitanie|Przychodzę do pasieki i wchodzę powoli między ule. Pszczoły gęsto latają wśród kwiatów. Zakładam kapelusz pszczelarski i otwieram pierwszy ul.
+W pasiece: dym|Zapalam podkurzacz i wpuszczam trochę dymu do ula. Psy stoją z daleka i patrzą. Pszczoły spokojniej wchodzą do środka i pracują nad ramkami.
+W pasiece: ramki|Wyciągam ramkę z miodem i stawiam ją nisko. Widzę rzędy komórek wypełnionych miodem. Ostrożnie oglądam komórki plastra.
+W pasiece: koniec|Zamykam ul z powrotem i sprawdzam ramki. Zmywam wosk z rąk i żegnam pszczoły. Wracam do domu z małym słoikiem miodu.

@@ -1,0 +1,4 @@
+W garażu: otwieranie bramy|Otwieram bramę garażową i wjeżdżam rowerem do środka. Włączam światło i szukam miejsca na rowery. Sprzątam kąt przy ścianie i ustawiam wszystko prosto.
+W garażu: narzędzia|Na półce leżą młotek, śrubokręt i szpachelka. Siadam na krześle i odkręcam jedną śrubę od roweru. Potem wkręcam ją z powrotem i sprawdzam, czy trzyma.
+W garażu: rower|Szukam roweru ojca i pompuję mu opony. Pompka stoi przy ścianie obok wiadra. Napompowuję koła i sprawdzam hamulce przed jazdą.
+W garażu: porządek|Na koniec zamiatam podłogę i składam narzędzia na półkę. Zamykam skrzynię z narzędziami i wyjmuję klucze z zamka. Brama garażowa znów jest zamknięta.

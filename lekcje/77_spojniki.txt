@@ -1,0 +1,5 @@
+Spójniki: współrzędne|Kupiłem chleb i masło. Kupiłem chleb i masło. Wypiję herbatę lub kawę. Wypiję herbatę lub kawę. Pojadę rowerem albo pociągiem. Pojadę rowerem albo pociągiem.
+Spójniki: przeciwne|Chcę iść, ale pada. Chcę iść, ale pada. Jest zimno, lecz słonecznie. Jest zimno, lecz słonecznie. Ania śpiewa, natomiast Ola tańczy. Ania śpiewa, natomiast Ola tańczy.
+Spójniki: wynikowe|Pada, więc zostaję w domu. Pada, więc zostaję w domu. Pada, więc zostaję w domu. Jest późno, zatem idę spać. Jest późno, zatem idę spać. Jest późno, zatem idę spać.
+Spójniki: podrzędne|Wiem, że przyjdziesz. Wiem, że przyjdziesz. Uczę się, żeby zdać. Uczę się, żeby zdać. Pójdziemy, jeśli nie będzie padać. Pójdziemy, jeśli nie będzie padać.
+Spójniki: nie tylko|Pies jest nie tylko szybki, ale i zwinny. Pies jest nie tylko szybki, ale i zwinny. Ola jest nie tylko miła, ale i mądra. Ola jest nie tylko miła, ale i mądra.

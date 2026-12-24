@@ -1,0 +1,4 @@
+W piekarni: zakupy|W piekarni kupuję chleb, bułki i drożdżówki. Piekarz kroi chleb na kromki na moją prośbę. Płacę za zakupy gotówką lub kartą.
+W piekarni: wybór|W witrynie stoi półka z pieczywem. Wybieram świeży chleb razowy albo drożdżówkę z cukrem. Sprzedawca podaje torebkę papierową.
+W piekarni: rozmowa|Pytam piekarza, czy chleb razowy jest świeży. Mówię, że poproszę pół bochenka i herbatę na wynos. Dziękuję za zakupy i życzę miłego dnia.
+W piekarni: zapach|Z piekarni dochodzi zapach świeżego chleba. Ciepłe bochenki pachną drożdżami i mąką. Rano kolejka stoi już przed drzwiami.

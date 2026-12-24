@@ -1,0 +1,4 @@
+U tapicera: wizyta|Wchodzę do warsztatu tapicerskiego. Pachnie tu drewnem i klejem. Tapicer w rękawiczkach obejmuje wzrokiem starą kanapę.
+U tapicera: miara|Tapicer mierzy siedzisko miarką krawiecką. Zapisuje wymiary w zeszycie w kratkę. Pokazuje mi zardzewiałą sprężynę wystającą spod tkaniny.
+U tapicera: wybór|Wybieram tkaninę z wielkiego katalogu kolorów. Podoba mi się wzór w grochy i w paski. Tapicer kładzie próbki na blacie.
+U tapicera: odbiór|Po miesiącu odbieram naprawioną kanapę. Nowa tkanina pachnie świeżością. Płacę za usługę i żegnam się z warsztatem.

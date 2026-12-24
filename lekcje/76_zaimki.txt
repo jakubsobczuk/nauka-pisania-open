@@ -1,0 +1,5 @@
+Zaimki: osobowe|ja ja ty ty on on ona ona ono ono my my wy wy oni oni one one
+Zaimki: dzierżawcze|mój mój twój twój swój swój nasz nasz wasz wasz ich ich
+Zaimki: wskaźniki|ten ten ta ta to to tamten tamten tamta tamta tamto tamto
+Zaimki: pytające|kto kto co co który który czyj czyj gdzie gdzie dokąd dokąd kiedy kiedy
+Zaimki: nieokreślone|ktoś ktoś coś coś kilka kilka dużo dużo mało mało wiele wiele

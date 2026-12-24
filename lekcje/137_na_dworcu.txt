@@ -1,0 +1,4 @@
+Na dworcu: peron|Stoję na peronie i czekam na pociąg. Ogłoszenia brzmią z głośników, a podróżni sprawdzają tablicę odjazdów. Wiatr porusza flagami przy budynku dworca.
+Na dworcu: bilety|Kupuję bilet w automacie i zachowuję go do kontroli. Konduktor sprawdza dokument w przedziale. Podróżuje ze mną starsza pani z walizką.
+Na dworcu: poczekalnia|Siedzę w poczekalni na twardym krześle. Sprawdzam godzinę odjazdu i czekam na komunikat. Za oknem widzę perony i tory.
+Na dworcu: przyjazd|Pociąg zwalnia i wjeżdża na mój dworzec. Wsiadają inni pasażerowie i siadają w rzędach. Wychodzę na peron i idę do wyjścia.

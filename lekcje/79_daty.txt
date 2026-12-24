@@ -1,0 +1,4 @@
+Daty: dni tygodnia|poniedziałek poniedziałek wtorek wtorek środa środa czwartek czwartek piątek piątek sobota sobota niedziela niedziela
+Daty: miesiące|styczeń styczeń luty luty marzec marzec kwiecień kwiecień maj maj czerwiec czerwiec lipiec lipiec sierpień sierpień wrzesień wrzesień październik październik listopad listopad grudzień grudzień
+Daty: pełne daty|1 stycznia 2027 1 stycznia 2027 1 stycznia 2027 23 grudnia 2026 23 grudnia 2026 23 grudnia 2026 11 listopada 1918 11 listopada 1918 11 listopada 1918 15 sierpnia 1920 15 sierpnia 1920 15 sierpnia 1920
+Daty: w zdaniach|Spotkanie jest w środę o 17:00. Spotkanie jest w środę o 17:00. Urodziny mam 3 maja. Urodziny mam 3 maja. Rok 2027 będzie ciekawy. Rok 2027 będzie ciekawy.

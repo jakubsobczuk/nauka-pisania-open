@@ -1,0 +1,4 @@
+Farma i wieś: zwierzęta|krowa krowa świnia świnia owca owca kura kura koza koza kogut kogut
+Farma i wieś: na polu|pszenica pszenica ziemniak ziemniak marchew marchew burak burak kukurydza kukurydza
+Farma i wieś: zabudowania|stodoła stodoła obora obora kurnik kurnik studnia studnia chlew chlew
+Farma i wieś: w zdaniach|Jadę do wsi do babci. Jadę do wsi do babci. Krowa pasie się na łące. Krowa pasie się na łące. Zbieram jajka do koszyka. Zbieram jajka do koszyka.

@@ -1,0 +1,4 @@
+Kuchnia i jedzenie: nazwy potraw|rosół rosół rosół zupa pomidorowa zupa pomidorowa zupa pomidorowa schabowy schabowy schabowy placki ziemniaczane placki ziemniaczane placki ziemniaczane sałatka sałatka sałatka owsianka owsianka owsianka
+Kuchnia i jedzenie: składniki|mąka mąka mąka jajka jajka jajka mleko mleko mleko cukier cukier cukier sól sól sól pieprz pieprz pieprz masło masło masło oliwa oliwa oliwa
+Kuchnia i jedzenie: gotowanie|Gotuję obiad na kuchni. Gotuję obiad na kuchni. Piekę placki na patelni. Piekę placki na patelni. Zalewam herbatę wrzątkiem. Zalewam herbatę wrzątkiem.
+Kuchnia i jedzenie: przy stole|Nakryj do stołu. Nakryj do stołu. Podaj sól i pieprz. Podaj sól i pieprz. Smacznego! Smacznego!

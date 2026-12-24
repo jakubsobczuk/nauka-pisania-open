@@ -1,0 +1,4 @@
+Pogoda i pory roku: cztery pory|wiosna wiosna wiosna lato lato lato jesień jesień jesień zima zima zima
+Pogoda i pory roku: zjawiska|deszcz deszcz śnieg śnieg wiatr wiatr mgła mgła burza burza tęcza tęcza
+Pogoda i pory roku: temperatury|Jest +25 stopni. Jest +25 stopni. Na dworze jest -5. Na dworze jest -5. Wiatr ma 40 km/h. Wiatr ma 40 km/h.
+Pogoda i pory roku: w zdaniach|Jutro będzie słonecznie. Jutro będzie słonecznie. Deszcz pada cały dzień. Deszcz pada cały dzień. Wiosna przychodzi wcześnie. Wiosna przychodzi wcześnie.

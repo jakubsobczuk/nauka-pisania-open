@@ -1,0 +1,4 @@
+Rzemiosła i narzędzia: narzędzia|młotek młotek młotek piła piła piła śrubokręt śrubokręt śrubokręt szczypce szczypce szczypce
+Rzemiosła i narzędzia: materiały|drewno drewno drewno metal metal metal szkło szkło szkło plastik plastik plastik
+Rzemiosła i narzędzia: zawody rzemieślnicze|cieśla cieśla kowal kowal piekarz piekarz szewc szewc
+Rzemiosła i narzędzia: w zdaniach|Robię półkę z drewna. Robię półkę z drewna. Młotek leży na blacie. Młotek leży na blacie. Uważaj na piłę. Uważaj na piłę.

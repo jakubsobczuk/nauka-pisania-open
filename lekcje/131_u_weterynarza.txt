@@ -1,0 +1,4 @@
+U weterynarza: wizyta|Prowadzę psa do weterynarza na regularne szczepienie. Weterynarz waży zwierzaka i sprawdza jego uszy i zęby. Pies jest spokojny przy dobrym lekarzu.
+U weterynarza: ból|Kot kuleje na łapę po zadrapaniu. Weterynarz zakłada mu opatrunek i podaje lek przeciwbólowy. Po tygodniu kot biega bez bólu.
+U weterynarza: higiena|Weterynarz strzyże sierść królikowi i obcina pazurki. Myje psa odpowiednim szamponem przed wystawą. Środki na pchły stosuję zgodnie z zaleceniami weterynarza.
+U weterynarza: dokumenty|W dokumentach zwierzęcia wpisany jest numer mikroczipu i szczepienia. Weterynarz wystawia paszport dla kota. Przed podróżą ze zwierzęciem sprawdzam wymagane dokumenty.

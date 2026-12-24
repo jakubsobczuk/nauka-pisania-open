@@ -1,0 +1,5 @@
+Domknięcia: końcówki -ka|kotka kotka kotka kotki kotki kotki kotce kotce kotce kotkę kotkę kotkę
+Domknięcia: końcówka -ek|bochenek bochenek bochenka bochenka domek domek domku domku
+Domknięcia: liczba mnoga|kot koty kot koty dom domy dom domy nauczyciel nauczyciele nauczyciel nauczyciele
+Domknięcia: przymiotniki|duży kot duży kot duża kotka duża kotka duże koty duże koty
+Domknięcia: czasowniki|piszę piszę piszę piszesz piszesz piszesz pisze pisze pisze piszemy piszemy piszemy

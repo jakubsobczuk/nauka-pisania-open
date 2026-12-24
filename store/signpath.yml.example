@@ -1,0 +1,100 @@
+# Włącz dopiero po akceptacji SignPath, audycie licencji i publicznym wydaniu.
+name: Podpisywanie wydania przez SignPath
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  sign:
+    # Wymaga ochrony gałęzi main i akceptacji środowiska signpath-release.
+    if: github.ref == 'refs/heads/main' && github.event.repository.private == false && vars.SIGNPATH_APPROVED == 'true'
+    environment: signpath-release
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Izolowane środowisko wariantu NVDA
+        shell: pwsh
+        run: |
+          python -m venv .venv-publiczna
+          .\.venv-publiczna\Scripts\python.exe -m pip install -r requirements.txt
+          .\.venv-publiczna\Scripts\python.exe -c "import importlib.util; assert importlib.util.find_spec('accessible_output2') is None"
+      - name: Pełne testy Windows
+        run: .\.venv-publiczna\Scripts\python.exe scripts/test_windows.py
+      - name: Pobierz SDK NV Access
+        run: ./store/pobierz-nvda.ps1
+      - run: .\.venv-publiczna\Scripts\python.exe store/publiczna.py nvda-sdk/controller.zip nvda-sdk/license.txt
+      - uses: actions/upload-artifact@v4
+        id: unsigned_app
+        with:
+          name: unsigned-app
+          path: dist-publiczne/NaukaPisania.exe
+          if-no-files-found: error
+      - uses: SignPath/github-action-submit-signing-request@v3
+        with:
+          api-token: ${{ secrets.SIGNPATH_API_TOKEN }}
+          organization-id: ${{ vars.SIGNPATH_ORGANIZATION_ID }}
+          project-slug: ${{ vars.SIGNPATH_PROJECT_SLUG }}
+          signing-policy-slug: ${{ vars.SIGNPATH_POLICY_SLUG }}
+          artifact-configuration-slug: ${{ vars.SIGNPATH_EXE_CONFIG }}
+          github-artifact-id: ${{ steps.unsigned_app.outputs.artifact-id }}
+          wait-for-completion: true
+          output-artifact-directory: signed-app
+      - name: Sprawdź podpis EXE, przygotuj ZIP i instalator
+        shell: pwsh
+        run: |
+          $signed = @(Get-ChildItem signed-app -Recurse -Filter NaukaPisania.exe)
+          if ($signed.Count -ne 1) { throw 'Nie znaleziono dokładnie jednego EXE.' }
+          if ((Get-AuthenticodeSignature $signed[0].FullName).Status -ne 'Valid') { throw 'Nieprawidłowy podpis EXE.' }
+          Copy-Item $signed[0].FullName dist-publiczne/NaukaPisania.exe -Force
+          .\.venv-publiczna\Scripts\python.exe -c "import sys; sys.path.insert(0,'store'); import publiczna; publiczna.pakiet('dist-publiczne')"
+          $version = python -c "import sys; sys.path.insert(0,'src'); from wersja_exe import WERSJA_PUBLICZNA; print(WERSJA_PUBLICZNA)"
+          $iscc = Join-Path ${env:ProgramFiles(x86)} 'Inno Setup 6\ISCC.exe'
+          & $iscc "/DAppVersion=$version" instalator/NaukaPisaniaPubliczna.iss
+          if ($LASTEXITCODE -ne 0) { throw 'Błąd instalatora.' }
+      - uses: actions/upload-artifact@v4
+        id: unsigned_setup
+        with:
+          name: unsigned-setup
+          path: dist-publiczne/NaukaPisania-Publiczna-TEST-Setup-x64.exe
+          if-no-files-found: error
+      - uses: SignPath/github-action-submit-signing-request@v3
+        with:
+          api-token: ${{ secrets.SIGNPATH_API_TOKEN }}
+          organization-id: ${{ vars.SIGNPATH_ORGANIZATION_ID }}
+          project-slug: ${{ vars.SIGNPATH_PROJECT_SLUG }}
+          signing-policy-slug: ${{ vars.SIGNPATH_POLICY_SLUG }}
+          artifact-configuration-slug: ${{ vars.SIGNPATH_SETUP_CONFIG }}
+          github-artifact-id: ${{ steps.unsigned_setup.outputs.artifact-id }}
+          wait-for-completion: true
+          output-artifact-directory: signed-setup
+      - name: Sprawdź podpis instalatora i oblicz sumy
+        shell: pwsh
+        run: |
+          $signed = @(Get-ChildItem signed-setup -Recurse -Filter NaukaPisania-Publiczna-TEST-Setup-x64.exe)
+          if ($signed.Count -ne 1) { throw 'Nie znaleziono dokładnie jednego instalatora.' }
+          $app = Get-AuthenticodeSignature dist-publiczne/NaukaPisania.exe
+          $setup = Get-AuthenticodeSignature $signed[0].FullName
+          if ($setup.Status -ne 'Valid' -or $app.Status -ne 'Valid' -or $setup.SignerCertificate.Subject -ne $app.SignerCertificate.Subject) { throw 'Niepoprawny podpis wydania.' }
+          Copy-Item $signed[0].FullName dist-publiczne/NaukaPisania-Publiczna-TEST-Setup-x64.exe -Force
+          $version = python -c "import sys; sys.path.insert(0,'src'); from wersja_exe import WERSJA_PUBLICZNA; print(WERSJA_PUBLICZNA)"
+          git archive --format=zip --prefix=NaukaPisania-$version/ -o dist-publiczne/NaukaPisania-Source.zip HEAD
+          if ($LASTEXITCODE -ne 0) { throw 'Błąd archiwum źródeł.' }
+          Copy-Item nvda-sdk/NVDA-2026.3.3-upstream-source.zip dist-publiczne
+          $names = @('NaukaPisania-Publiczna-TEST.zip','NaukaPisania-Publiczna-TEST-Setup-x64.exe','NVDA-2026.3.3-upstream-source.zip','NaukaPisania-Source.zip')
+          $names | ForEach-Object { ("{0}  {1}" -f (Get-FileHash "dist-publiczne/$_" -Algorithm SHA256).Hash.ToLowerInvariant(), $_) } | Set-Content dist-publiczne/SHA256SUMS.txt -Encoding ascii
+      - uses: actions/upload-artifact@v4
+        with:
+          name: signed-release-review
+          path: |
+            dist-publiczne/NaukaPisania-Publiczna-TEST-Setup-x64.exe
+            dist-publiczne/NaukaPisania-Publiczna-TEST.zip
+            dist-publiczne/NaukaPisania-Source.zip
+            dist-publiczne/NVDA-2026.3.3-upstream-source.zip
+            dist-publiczne/SHA256SUMS.txt
+          if-no-files-found: error

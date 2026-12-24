@@ -1,0 +1,4 @@
+Sklep i zakupy: produkty|chleb chleb chleb mleko mleko mleko jajka jajka jajka masło masło masło ser ser ser pomidory pomidory pomidory jabłka jabłka jabłka woda woda woda
+Sklep i zakupy: przy kasie|Poproszę bochenek chleba. Poproszę bochenek chleba. Ile to kosztuje? Ile to kosztuje? Czy mogę zapłacić kartą? Czy mogę zapłacić kartą?
+Sklep i zakupy: liczby i wagi|2 kg jabłek po 4 zł. 2 kg jabłek po 4 zł. Litr mleka kosztuje 3,50 zł. Litr mleka kosztuje 3,50 zł. Kupuję 3 bochenki chleba. Kupuję 3 bochenki chleba.
+Sklep i zakupy: lista|Kupuję chleb, mleko, jajka i masło. Kupuję chleb, mleko, jajka i masło. Dodam jeszcze ser i pomidory. Dodam jeszcze ser i pomidory.
