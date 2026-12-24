@@ -2,11 +2,12 @@ name: Windows – testy, EXE, instalator i Defender
 on:
   push:
     branches: [main]
+    tags: ['v*']
   pull_request:
     branches: [main]
   workflow_dispatch:
 permissions:
-  contents: read
+  contents: write
 jobs:
   publiczny:
     runs-on: windows-latest
@@ -100,3 +101,17 @@ jobs:
             dist-publiczne/defender-report.json
           if-no-files-found: error
           retention-days: 30
+      - name: Publikacja wydania (GitHub Release)
+        if: startsWith(github.ref, 'refs/tags/v')
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $tag = $env:GITHUB_REF_NAME
+          gh release create $tag `
+            dist-publiczne/NaukaPisania.exe `
+            dist-publiczne/NaukaPisania-Publiczna-TEST-Setup-x64.exe `
+            dist-publiczne/NaukaPisania-Publiczna-TEST.zip `
+            dist-publiczne/SHA256SUMS.txt `
+            --title "Nauka Pisania $tag" `
+            --generate-notes
