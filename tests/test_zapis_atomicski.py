@@ -41,5 +41,8 @@ def test_zapis_atomicski_nowy_katalog(tmp_path):
 
 def test_zapis_atomicski_zly_katalog_zwraca_false(tmp_path):
     """Nie może zapisać w złej lokalizacji — zwraca False, nie rzuca."""
-    sciezka = Path("Z:/niema/takiego/katalogu/plik.txt")
+    # Plik zamiast katalogu rodzica daje deterministyczny błąd na każdym systemie.
+    rodzic = tmp_path / "plik"
+    rodzic.write_text("x", encoding="utf-8")
+    sciezka = rodzic / "pod" / "plik.txt"
     assert logika.zapis_atomicski(sciezka, "x") is False
