@@ -77,7 +77,8 @@ def main(folder):
     }
     tekst = json.dumps(raport, ensure_ascii=False, indent=2, sort_keys=True)
     (folder / "raport-wydania.json").write_text(tekst + "\n", encoding="utf-8")
-    print(tekst)
+    # Plik pozostaje czytelny w UTF-8. Log Windows może używać CP1252.
+    print(json.dumps(raport, ensure_ascii=True, indent=2, sort_keys=True))
 
 
 if __name__ == "__main__":

@@ -43,3 +43,21 @@ def test_manifest_nie_obejmuje_prywatnych_plikow(tmp_path):
 def test_brak_pliku_blokuje_raport(tmp_path):
     with pytest.raises(FileNotFoundError):
         r.spis_plikow(tmp_path)
+
+
+def test_raport_utf8_i_konsola_windows(tmp_path, monkeypatch):
+    import io
+    import json
+    for nazwa in r.PLIKI:
+        (tmp_path / nazwa).write_bytes(b"test")
+    monkeypatch.setattr(r, "zmierz", lambda *a: [1.0, 1.1, 1.2])
+    bufor = io.BytesIO()
+    konsola = io.TextIOWrapper(bufor, encoding="cp1252")
+    with monkeypatch.context() as m:
+        m.setattr(sys, "stdout", konsola)
+        r.main(tmp_path)
+        konsola.flush()
+    plik = json.loads((tmp_path / "raport-wydania.json").read_text(encoding="utf-8"))
+    log = json.loads(bufor.getvalue().decode("cp1252"))
+    assert plik == log
+    assert "pojawienia się" in plik["diagnostyka_exe"]["zakres"]
