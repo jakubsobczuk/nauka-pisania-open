@@ -1,8 +1,5 @@
 """Monitor brajlowski ma zwykle 40 pól: najważniejsze musi być na początku."""
 
-import sys
-import types
-
 import pytest
 
 import moje_lekcje

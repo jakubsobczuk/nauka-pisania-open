@@ -10,6 +10,7 @@ jest uszkodzony. Te same lekcje są w plikach, we właściwym miejscu kursu.
 """
 
 import moje_lekcje
+import odczyt
 import re
 import sys
 from pathlib import Path
@@ -76,11 +77,15 @@ def _czytaj_plik_lekcji(sciezka):
     z pustą nazwą/tekstem jest pomijana. Obsługiwane kodowania: utf-8,
     potem cp1250 (legacy z Windows).
     """
+    try:
+        dane = odczyt.bajty(sciezka)
+    except OSError:
+        return []
     for kodowanie in ("utf-8-sig", "cp1250"):
         try:
-            tresc = sciezka.read_text(encoding=kodowanie)
+            tresc = dane.decode(kodowanie)
             break
-        except (OSError, UnicodeDecodeError):
+        except UnicodeDecodeError:
             continue
     else:
         return []

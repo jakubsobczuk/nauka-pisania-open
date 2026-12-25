@@ -7,6 +7,7 @@ lekcje, więc nie przesłania lekcji dołączonych do programu.
 
 from pathlib import Path
 
+import odczyt
 import tekst_wlasny
 
 NAZWA_PLIKU = "moje_lekcje.txt"
@@ -20,7 +21,7 @@ class BladPliku(Exception):
 
 def _odczytaj(sciezka):
     """Treść pliku w UTF-8 albo w cp1250 (stary Notatnik)."""
-    dane = Path(sciezka).read_bytes()
+    dane = odczyt.bajty(sciezka)
     try:
         return dane.decode("utf-8-sig")
     except UnicodeDecodeError as blad:

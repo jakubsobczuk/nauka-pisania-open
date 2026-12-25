@@ -1,0 +1,10 @@
+# Kontrola kodu: błędy składni oraz nieznane i nieużywane nazwy.
+# Uruchom: ruff check .
+target-version = "py312"
+
+[lint]
+select = ["E9", "F"]
+
+[lint.per-file-ignores]
+# okno.py bierze z menu.py wszystkie numery ID_, a testy szukają ich w okno.py.
+"src/okno.py" = ["F403", "F405"]

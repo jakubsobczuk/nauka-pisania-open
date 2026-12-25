@@ -3,9 +3,6 @@
 Uruchom: python -m pytest
 """
 
-import sys
-import types
-
 import pytest
 import wx
 

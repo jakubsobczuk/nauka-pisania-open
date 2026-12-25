@@ -3,7 +3,6 @@
 import os
 import random
 import shutil
-import sys
 import time
 import traceback
 from pathlib import Path
@@ -199,7 +198,6 @@ def wady_stanu(okno, app):
 def przebieg(ziarno, kroki, katalog, app):
     """Jeden pełny przebieg; zwraca listę vadów."""
     wady = []
-    los = random.Random(ziarno)
     mowa.MOWIE = True
     dzwieki.WYCISZ = True
     logika.ustaw_katalog_danych(katalog)

@@ -15,7 +15,8 @@ Uwaga przy imporcie obok logika.py, gdzie jest funkcja statystyki():
 import json
 import math
 from datetime import date, datetime, timedelta
-from pathlib import Path
+
+import odczyt
 
 import wymowa
 
@@ -110,7 +111,7 @@ def _na_liczbe(wartosc, domyslna=None):
 def wczytaj(sciezka):
     """Lista słowników z pliku JSON Lines; złe linie i brak pliku pomija."""
     try:
-        tresc = Path(sciezka).read_text(encoding="utf-8", errors="replace")
+        tresc = odczyt.tekst(sciezka, bledy="replace")
     except OSError:
         return []
     wpisy = []

@@ -5,7 +5,8 @@ pendrive. Są jednak dwa miejsca, w których zapis by przepadł:
 - program uruchomiony prosto z zipa działa z folderu tymczasowego,
   który Windows później usuwa,
 - do Program Files nie wolno zapisywać bez uprawnień administratora.
-Wtedy dane trafiają do %APPDATA%\\NaukaPisania.
+Wtedy dane trafiają do %APPDATA%\\NaukaPisaniaPubliczna. Tam zapisuje
+też program z instalatora.
 """
 
 import os

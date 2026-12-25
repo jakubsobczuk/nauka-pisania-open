@@ -4,8 +4,6 @@ Pomijają się same, dopóki w okno.py nie ma metody otworz_ustawienia.
 """
 
 import json
-import sys
-import types
 
 import pytest
 import wx

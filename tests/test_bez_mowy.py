@@ -3,10 +3,8 @@
 Prawdziwa mowa i prawdziwe dźwięki nie są tu nigdy wywoływane: biblioteka
 mowy i winsound są podmienione na atrapy. Okno nie pojawia się na ekranie.
 """
-import sys
 import threading
 import time
-import types
 
 import pytest
 import wx

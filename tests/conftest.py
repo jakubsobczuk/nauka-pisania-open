@@ -4,7 +4,6 @@ wx tylko wypisuje taki wyjątek i idzie dalej, więc test był zielony, a progra
 u użytkownika milczał. Tu trafia do sys.excepthook i zatrzymuje test.
 """
 
-import os
 import sys
 import traceback
 

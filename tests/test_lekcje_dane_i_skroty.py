@@ -4,7 +4,6 @@ skróty NVDA i skróty Windows. Pilnują, że kategorie istnieją, są kompletne
 i mają sensowny układ na liście lekcji."""
 import re
 
-import lekcje
 from lekcje import LEKCJE, nazwy_lekcji
 
 KATEGORIE = ["Kody pocztowe", "Telefony", "Poczta e-mail", "NVDA", "Windows"]

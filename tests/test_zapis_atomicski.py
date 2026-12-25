@@ -5,8 +5,6 @@ Sprawdza trzy gwarancje `logika.zapis_atomicski` i `zapis_atomicski_bytes`:
 2. Plik docelowy ma pełną treść (nie pół).
 3. Nie zostawia pliku .tmp po zapisie.
 """
-from pathlib import Path
-
 import logika
 
 

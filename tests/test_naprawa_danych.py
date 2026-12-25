@@ -1,6 +1,5 @@
 """Ratowanie uszkodzonych plików przy starcie. Bez okien i mowy."""
 
-import json
 
 import pytest
 

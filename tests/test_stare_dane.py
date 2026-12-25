@@ -8,7 +8,6 @@ RAPORT-PRZEGLAD.md, dział "Stare dane", naprawiło P53.
 
 import collections
 import datetime as dt
-import importlib.util
 import json
 import os
 import sys

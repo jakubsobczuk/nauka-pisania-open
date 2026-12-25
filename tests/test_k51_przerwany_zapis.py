@@ -8,7 +8,6 @@ skutek: plik pozostaje stary albo znika, a naprawa_danych.sprawdz
 ratuje resztę.
 """
 
-import json
 import os
 from pathlib import Path
 

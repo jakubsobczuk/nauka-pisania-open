@@ -9,7 +9,6 @@ import dzwieki
 import klawiatura_widok as mapa
 import logika
 import menu
-import motyw
 import okno as okno_mod
 import start_okno
 import ustawienia

@@ -9,6 +9,7 @@ import json
 from pathlib import Path
 
 import logika
+import odczyt
 import plan_nauki
 import teksty_z_plikow
 import ustawienia
@@ -57,8 +58,7 @@ def rekordy_z_historii(historia):
 
 def _uszkodzony(sciezka):
     try:
-        return not isinstance(
-            json.loads(sciezka.read_text(encoding="utf-8-sig")), dict)
+        return not isinstance(json.loads(odczyt.tekst(sciezka)), dict)
     except OSError:
         return False  # brak pliku albo chwilowa blokada to nie uszkodzenie
     except (ValueError, RecursionError):
