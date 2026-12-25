@@ -281,7 +281,7 @@ def verify(folder, run_id):
 
 def unpack(folder, work):
     base = work / "portable"
-    with zipfile.ZipFile(folder / "NaukaPisania-Publiczna-TEST.zip") as z:
+    with zipfile.ZipFile(folder / "NaukaPisania-Windows-x64.zip") as z:
         for i in z.infolist():
             p = (base / i.filename).resolve()
             require(p.is_relative_to(base.resolve()), "Niedozwolona sciezka ZIP")
@@ -289,11 +289,50 @@ def unpack(folder, work):
     return base / "NaukaPisania" / "NaukaPisania.exe"
 
 
+def zainstaluj(instalator, env, *opcje):
+    subprocess.run([str(instalator), "/VERYSILENT", "/SUPPRESSMSGBOXES", "/NORESTART",
+                    *opcje], env=env, check=True, timeout=90)
+
+
 def setup(folder, target, env):
-    setup_exe = folder / "NaukaPisania-Publiczna-TEST-Setup-x64.exe"
-    subprocess.run([str(setup_exe), "/VERYSILENT", "/SUPPRESSMSGBOXES", "/NORESTART",
-                    "/NOICONS", "/DIR=" + str(target)], env=env, check=True, timeout=90)
+    zainstaluj(folder / "NaukaPisania-Setup-x64.exe", env, "/NOICONS", "/DIR=" + str(target))
     require((target / "NaukaPisania.exe").is_file(), "Brak zainstalowanego EXE")
+
+
+def odinstaluj(target, env):
+    un = next(target.glob("unins*.exe"))
+    subprocess.run([str(un), "/VERYSILENT", "/SUPPRESSMSGBOXES", "/NORESTART"],
+                   env=env, check=True, timeout=90)
+    wait(lambda: not (target / "NaukaPisania.exe").exists(), "odinstalowanie EXE", 30)
+
+
+def skroty(nazwa):
+    """Pliki .lnk o tej nazwie w menu Start i na pulpicie."""
+    foldery = win32com.client.Dispatch("WScript.Shell").SpecialFolders
+    return [p for f in ("Programs", "Desktop") for p in Path(foldery(f)).rglob(nazwa + ".lnk")]
+
+
+def aktualizacja(stary, folder, work, sha, report):
+    """Nowa wersja na wydanej 1.0.0: zostaja postepy, a skroty traca slowo test."""
+    env = dict(os.environ, APPDATA=str(work / "appdata-aktualizacja"))
+    Path(env["APPDATA"]).mkdir()
+    data = Path(env["APPDATA"]) / "NaukaPisaniaPubliczna"
+    target = work / "aktualizacja"
+    exe = target / "NaukaPisania.exe"
+    zainstaluj(stary, env, "/TASKS=desktopicon", "/DIR=" + str(target))
+    require(len(skroty("Nauka pisania NVDA test")) == 2, "Brak skrotow wersji 1.0.0")
+    historia = exercise(exe, env, data, report)
+    # Bez /DIR i /TASKS: instalator ma sam przejac folder i wybor skrotu.
+    zainstaluj(folder / "NaukaPisania-Setup-x64.exe", env)
+    require(digest(exe) == sha, "Aktualizacja nie podmienila programu")
+    require(not skroty("Nauka pisania NVDA test"), "Zostaly stare skroty")
+    require(len(skroty("Nauka pisania")) == 2, "Brak nowych skrotow")
+    report["skroty"] = "zaliczony"
+    report["start_po_aktualizacji_s"] = reopen(exe, env, data, historia)
+    odinstaluj(target, env)
+    wait(lambda: not skroty("Nauka pisania"), "usuniecie skrotow", 30)
+    require(load_history(data) == historia, "Aktualizacja zmienila historie")
+    report["dane"] = "zachowane"
 
 
 def main():
@@ -334,12 +373,12 @@ def main():
         require(not (target / "wyniki.jsonl").exists(), "Instalator nie izoluje historii w APPDATA")
         setup(folder, target, installed_env)
         installed["ponowienie_instalacji_s"] = reopen(installed_exe, installed_env, data, historia)
-        un = next(target.glob("unins*.exe"))
-        subprocess.run([str(un), "/VERYSILENT", "/SUPPRESSMSGBOXES", "/NORESTART"],
-                       env=installed_env, check=True, timeout=90)
-        wait(lambda: not installed_exe.exists(), "odinstalowanie EXE", 30)
+        odinstaluj(target, installed_env)
         require(load_history(data) == historia, "Odinstalowanie usunelo lub zmienilo historie")
         installed["dane_po_deinstalacji"] = "zachowane"
+        report["aktualizacja_z_1_0_0"] = {}
+        aktualizacja(Path(sys.argv[4]).resolve(), folder, work, digest(exe),
+                     report["aktualizacja_z_1_0_0"])
         report["status"] = "zaliczony"
     except Exception as e:
         report["blad"] = str(e)

@@ -44,7 +44,7 @@ def nvda(archiwum, dist):
 
 def pakiet(dist):
     dist = Path(dist)
-    out = dist / "NaukaPisania-Publiczna-TEST.zip"
+    out = dist / "NaukaPisania-Windows-x64.zip"
     with zipfile.ZipFile(out, "w", zipfile.ZIP_DEFLATED) as z:
         for name in ("NaukaPisania.exe", "nvdaControllerClient.dll", "PODRECZNIK.html", "CO-NOWEGO.html"):
             z.write(dist / name, "NaukaPisania/" + name)

@@ -7,16 +7,39 @@ on:
     branches: [main]
   workflow_dispatch:
 permissions:
-  contents: write
+  contents: read
 jobs:
+  kod:
+    name: Kod, słownik i kolejność lekcji
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.12'
+      - run: python -m pip install ruff==0.16.9 morfeusz2==1.99.16 pytest==9.2.0
+      - name: Składnia oraz nieznane i nieużywane nazwy
+        run: ruff check .
+      - name: Pisownia i kolejność lekcji
+        run: |
+          python -c "import morfeusz2"
+          python -m pytest -q tests/test_slownik_lekcji.py tests/test_kolejnosc_lekcji.py
+      - name: Tag zgodny z wersją programu i z CHANGELOG
+        if: startsWith(github.ref, 'refs/tags/v')
+        run: python scripts/przygotuj_wydanie.py sprawdz "$GITHUB_REF_NAME"
+
   publiczny:
+    name: Testy i budowa w Windows
     runs-on: windows-latest
     timeout-minutes: 40
     steps:
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: '3.12'
           architecture: x64
@@ -57,14 +80,14 @@ jobs:
           $version = python -c "import sys; sys.path.insert(0,'src'); import wersja_exe; print(wersja_exe.WERSJA_PUBLICZNA)"
           & $iscc "/DAppVersion=$version" instalator/NaukaPisaniaPubliczna.iss
           if ($LASTEXITCODE -ne 0) { throw 'Błąd instalatora.' }
-          .\.venv-publiczna\Scripts\python.exe store/msix.py dist-publiczne/NaukaPisania-Publiczna-TEST.zip layout-publiczne --version "$version.0"
+          .\.venv-publiczna\Scripts\python.exe store/msix.py dist-publiczne/NaukaPisania-Windows-x64.zip layout-publiczne --version "$version.0"
           if ($LASTEXITCODE -ne 0) { throw 'Błąd układu MSIX.' }
           $root = Join-Path ${env:ProgramFiles(x86)} 'Windows Kits\10\bin'
           $tool = Get-ChildItem "$root\*\x64\makeappx.exe" | Sort-Object FullName -Descending | Select-Object -First 1
-          & $tool.FullName pack /d layout-publiczne /p dist-publiczne/NaukaPisania-Publiczna-TEST.msix /o
+          & $tool.FullName pack /d layout-publiczne /p dist-publiczne/NaukaPisania-test.msix /o
           if ($LASTEXITCODE -ne 0) { throw 'Błąd MSIX.' }
           $dir = Join-Path $env:LOCALAPPDATA ("NaukaPisania-public-test-" + $env:GITHUB_RUN_ID)
-          $setup = (Resolve-Path dist-publiczne/NaukaPisania-Publiczna-TEST-Setup-x64.exe).Path
+          $setup = (Resolve-Path dist-publiczne/NaukaPisania-Setup-x64.exe).Path
           $p = Start-Process $setup -ArgumentList "/VERYSILENT /SUPPRESSMSGBOXES /NORESTART /DIR=`"$dir`"" -Wait -PassThru
           if ($p.ExitCode -ne 0 -or !(Test-Path "$dir\nvdaControllerClient.dll")) { throw 'Błąd instalacji.' }
           .\.venv-publiczna\Scripts\python.exe -c "import json,subprocess,sys; from pathlib import Path; d=Path(sys.argv[1]); p=Path('dist-publiczne/diagnostyka-instalacji.json').resolve(); subprocess.run([str(d/'NaukaPisania.exe'),'--sprawdz-pakiet',str(p)],timeout=90,check=True); assert json.loads(p.read_text(encoding='utf-8'))['ok']" "$dir"
@@ -74,8 +97,8 @@ jobs:
           if ($p.ExitCode -ne 0) { throw 'Błąd deinstalacji.' }
       - name: Skan Defender nowego EXE oraz instalatora
         shell: pwsh
-        run: ./store/defender.ps1 -Folder dist-publiczne -Report dist-publiczne/defender-report.json -Names @('NaukaPisania.exe','NaukaPisania-Publiczna-TEST-Setup-x64.exe')
-      - name: Sumy kontrolne prywatnego pakietu testowego
+        run: ./store/defender.ps1 -Folder dist-publiczne -Report dist-publiczne/defender-report.json -Names @('NaukaPisania.exe','NaukaPisania-Setup-x64.exe')
+      - name: Źródła, raport i sumy kontrolne pakietu
         shell: pwsh
         run: |
           Copy-Item nvda-sdk/NVDA-2026.3.3-upstream-source.zip dist-publiczne
@@ -83,15 +106,15 @@ jobs:
           if ($LASTEXITCODE -ne 0) { throw 'Błąd archiwum źródeł.' }
           .\.venv-publiczna\Scripts\python.exe scripts/raport_wydania.py dist-publiczne
           if ($LASTEXITCODE -ne 0) { throw 'Błąd raportu wydania.' }
-          $names = @('raport-wydania.json','NaukaPisania-Source.zip','NaukaPisania-Publiczna-TEST.zip','NaukaPisania-Publiczna-TEST-Setup-x64.exe','NaukaPisania-Publiczna-TEST.msix','NVDA-2026.3.3-upstream-source.zip')
+          $names = @('raport-wydania.json','NaukaPisania-Source.zip','NaukaPisania-Windows-x64.zip','NaukaPisania-Setup-x64.exe','NaukaPisania-test.msix','NVDA-2026.3.3-upstream-source.zip')
           $names | ForEach-Object { ("{0}  {1}" -f (Get-FileHash "dist-publiczne/$_" -Algorithm SHA256).Hash.ToLowerInvariant(), $_) } | Set-Content dist-publiczne/SHA256SUMS.txt -Encoding ascii
-      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: NaukaPisania-Publiczna-TEST
+          name: NaukaPisania-pakiet
           path: |
-            dist-publiczne/NaukaPisania-Publiczna-TEST.zip
-            dist-publiczne/NaukaPisania-Publiczna-TEST-Setup-x64.exe
-            dist-publiczne/NaukaPisania-Publiczna-TEST.msix
+            dist-publiczne/NaukaPisania-Windows-x64.zip
+            dist-publiczne/NaukaPisania-Setup-x64.exe
+            dist-publiczne/NaukaPisania-test.msix
             dist-publiczne/NVDA-2026.3.3-upstream-source.zip
             dist-publiczne/NaukaPisania-Source.zip
             dist-publiczne/SHA256SUMS.txt
@@ -101,17 +124,39 @@ jobs:
             dist-publiczne/defender-report.json
           if-no-files-found: error
           retention-days: 30
-      - name: Publikacja wydania (GitHub Release)
-        if: startsWith(github.ref, 'refs/tags/v')
-        shell: pwsh
+
+  gotowy-pakiet:
+    name: Praktyczne testy pakietu
+    needs: publiczny
+    permissions:
+      contents: read
+      actions: read
+    uses: ./.github/workflows/testy-gotowego-programu.yml
+    with:
+      run_id: ${{ github.run_id }}
+
+  wydanie:
+    name: Publikacja wydania
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: [kod, publiczny, gotowy-pakiet]
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: NaukaPisania-pakiet
+          path: pakiet
+      - name: Sprawdź pakiet, policz sumy i przygotuj opis
+        run: python scripts/przygotuj_wydanie.py zloz "$GITHUB_REF_NAME" pakiet wydanie opis.md
+      - name: Utwórz wydanie z tych samych plików, które przeszły testy
         env:
           GH_TOKEN: ${{ github.token }}
-        run: |
-          $tag = $env:GITHUB_REF_NAME
-          gh release create $tag `
-            dist-publiczne/NaukaPisania.exe `
-            dist-publiczne/NaukaPisania-Publiczna-TEST-Setup-x64.exe `
-            dist-publiczne/NaukaPisania-Publiczna-TEST.zip `
-            dist-publiczne/SHA256SUMS.txt `
-            --title "Nauka Pisania $tag" `
-            --generate-notes
+        run: gh release create "$GITHUB_REF_NAME" wydanie/* --repo "$GITHUB_REPOSITORY" --verify-tag --title "Nauka pisania ${GITHUB_REF_NAME#v}" --notes-file opis.md

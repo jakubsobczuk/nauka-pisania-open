@@ -4,7 +4,7 @@ Zgłoś błąd lub propozycję w Issues. Opisz wersję Windows, wersję programu
 
 1. Utwórz oddzielną gałąź.
 2. Dodaj test odtwarzający problem, a następnie popraw kod.
-3. Uruchom `python scripts/test_windows.py` na Windows.
+3. Uruchom `python scripts/test_windows.py` na Windows oraz `ruff check .`.
 4. Sprawdź Tab, Shift+Tab, Enter, Escape, skróty, etykiety, fokus i komunikaty NVDA.
 5. Zaktualizuj podręcznik i CHANGELOG, jeżeli zmienia się zachowanie.
 6. Otwórz pull request z opisem i wynikiem testów.

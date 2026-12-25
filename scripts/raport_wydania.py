@@ -14,13 +14,9 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 from wersja_exe import WERSJA_PUBLICZNA
 from lekcje import LEKCJE_PROGRAMU
+from przygotuj_wydanie import WYDANIE
 
-PLIKI = (
-    "NaukaPisania.exe", "NaukaPisania-Publiczna-TEST.zip",
-    "NaukaPisania-Publiczna-TEST-Setup-x64.exe",
-    "NaukaPisania-Publiczna-TEST.msix", "NaukaPisania-Source.zip",
-    "NVDA-2026.3.3-upstream-source.zip", "defender-report.json",
-)
+PLIKI = ("NaukaPisania.exe", "NaukaPisania-test.msix", "defender-report.json", *WYDANIE)
 
 
 def sprawdz_diagnostyke(dane, ile_lekcji):
@@ -61,7 +57,7 @@ def main(folder):
     czasy = zmierz(exe, len(LEKCJE_PROGRAMU))
     raport = {
         "wersja": WERSJA_PUBLICZNA,
-        "kanal": "test, bez podpisu i bez automatycznej publikacji",
+        "podpis_cyfrowy": "brak",
         "commit": os.environ.get("GITHUB_SHA"),
         "run_id": os.environ.get("GITHUB_RUN_ID"),
         "liczba_lekcji": len(LEKCJE_PROGRAMU),

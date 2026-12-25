@@ -16,6 +16,8 @@
 
 - Program ostrzega, gdy obok niego brakuje biblioteki NVDA, czyli pliku nvdaControllerClient.dll.
 - Skróty w menu Start i na pulpicie nazywają się „Nauka pisania”, bez słowa „test”. Instalator usuwa stare skróty.
+- Wydanie nie zawiera już osobnego pliku NaukaPisania.exe, bo bez biblioteki NVDA nie obsługuje on brajla. Dołączone są źródła tej biblioteki.
+- Wydanie powstaje dopiero po testach dokładnie tych plików, które się pobiera.
 
 ## 1.0.0 (24 grudnia 2026)
 

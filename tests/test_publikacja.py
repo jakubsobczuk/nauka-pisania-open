@@ -1,4 +1,3 @@
-import hashlib
 import io
 import json
 from urllib.error import HTTPError
@@ -7,7 +6,6 @@ import pytest
 
 import aktualizacje
 import miejsce_danych
-import pakiet_wydania
 from wersja_exe import WERSJA_PUBLICZNA
 
 
@@ -43,17 +41,6 @@ def test_zainstalowana_wersja(tmp_path, monkeypatch):
     assert miejsce_danych.wybierz(obok, profil) == profil
     (obok / "ustawienia.json").touch()
     assert miejsce_danych.wybierz(obok, profil) == obok
-
-
-def test_sumy_wydania(tmp_path):
-    for nazwa in pakiet_wydania.PLIKI:
-        (tmp_path / nazwa).write_bytes(nazwa.encode())
-    (tmp_path / "wyniki.json").write_text("prywatne")
-    pakiet_wydania.sumy(tmp_path)
-    tekst = (tmp_path / "SHA256SUMS.txt").read_text().splitlines()
-    assert len(tekst) == 4
-    for linia, nazwa in zip(tekst, pakiet_wydania.PLIKI):
-        assert linia == hashlib.sha256(nazwa.encode()).hexdigest() + "  " + nazwa
 
 
 def test_licencje_surowe_metadane(tmp_path, monkeypatch):

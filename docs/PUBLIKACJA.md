@@ -1,5 +1,7 @@
 # Budowanie i publikacja
 
+## Budowanie na własnym komputerze
+
 Na Windows 10/11 x64, Python 3.12 i Inno Setup 6:
 
 ```powershell
@@ -12,10 +14,24 @@ $version = .\.venv-publiczna\Scripts\python.exe -c "import sys; sys.path.insert(
 & "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe" "/DAppVersion=$version" instalator/NaukaPisaniaPubliczna.iss
 ```
 
-GitHub Actions tworzy pakiet i raport Defender, testuje instalację i deinstalację, oblicza SHA-256 i udostępnia artefakt testowy, bez automatycznego publikowania wydania. Nie uruchamiaj samodzielnego EXE bez jego DLL i plików licencyjnych.
+W folderze `dist-publiczne` powstają `NaukaPisania-Windows-x64.zip` i `NaukaPisania-Setup-x64.exe`. Nie udostępniaj samego `NaukaPisania.exe`. Bez biblioteki NVDA obok mówi głosem systemowym i nie obsługuje brajla.
 
-Przed pierwszym wydaniem: przetestuj na rzeczywistym Windows z NVDA i monitorem brajlowskim, sprawdź mowę SAPI, instalację i własne profile, zweryfikuj licencje oraz kompletność źródeł NVDA; po akceptacji właściciela przygotuj publiczne repozytorium i wniosek SignPath. Publikuj tylko wersję o nowym, jednoznacznym numerze. MSIX z tożsamością testową nie jest pakietem do Store.
+## Nowe wydanie
 
-Zobacz [procedurę podpisywania](../store/SIGNPATH.md), [licencje NVDA](../store/PRAWA-PUBLICZNE.md) i [testy ręczne](TESTY-RECZNE.md).
+1. Zmień numer w `src/wersja_exe.py`.
+2. Opisz zmiany w `CHANGELOG.md` pod nagłówkiem z tym numerem, na przykład `## 1.0.2`. Ten opis trafi na stronę wydania.
+3. Scal zmiany do `main`, poczekaj na zielone testy i przejdź [listę kontroli](KONTROLA-WYDANIA.md).
+4. Wyślij tag z tym samym numerem:
 
-Zobacz [listę kontroli wydania](KONTROLA-WYDANIA.md). Raport JSON w artefakcie identyfikuje konkretny build i zawiera pomiar uruchomienia diagnostyki, a nie czas pojawienia się GUI.
+```powershell
+git switch main
+git pull
+git tag v1.0.2
+git push origin v1.0.2
+```
+
+GitHub Actions jeszcze raz wszystko buduje i sprawdza. Gdy testy przejdą, sam tworzy wydanie z dokładnie tych plików, które je przeszły. Są w nim instalator, ZIP, źródła programu, źródła biblioteki NVDA i sumy SHA-256. Gdy coś się nie uda albo tag nie pasuje do numeru programu, wydanie nie powstaje.
+
+Nie używaj drugi raz tego samego numeru. MSIX z tożsamością testową nie jest pakietem do Store.
+
+Zobacz też [procedurę podpisywania](../store/SIGNPATH.md), [licencje NVDA](../store/PRAWA-PUBLICZNE.md) i [testy ręczne](TESTY-RECZNE.md).
