@@ -1,8 +1,8 @@
-﻿Przecinki: wyliczenie|Kupiłem chleb, masło i jajka. Kupiłem chleb, masło i jajka.
-Przecinki: przed spójnikiem ale|Jest zimno, ale świeci słońce. Jest zimno, ale świeci słońce.
-Przecinki: bez przecinka przed i|Ala ma kota, psa i chomika. Ala ma kota, psa i chomika.
-Przecinki: przed spójnikiem a|Padał deszcz, a ja zostałem w domu. Padał deszcz, a ja zostałem w domu.
-Przecinki: zdanie podrzędne|Wiem, że napiszesz to dobrze. Wiem, że napiszesz to dobrze.
-Przecinki: wołacz|Jasiu, pisz powoli. Jasiu, pisz powoli.
-Przecinki: imiesłów|Myjąc ręce, nie zachlap blatu. Myjąc ręce, nie zachlap blatu.
-Przecinki: pytanie podrzędne|Nie wiem, czy zdążysz. Nie wiem, czy zdążysz.
+﻿Przecinki: wyliczenie|Kupiłem chleb, masło i jajka. Mam psa, kota, chomika i rybki.
+Przecinki: przed spójnikiem ale|Jest zimno, ale świeci słońce. Chciałem wyjść, ale pada śnieg.
+Przecinki: bez przecinka przed i|Ala ma kota, psa i chomika. Ola śpiewa, gra i tańczy.
+Przecinki: przed spójnikiem a|Padał deszcz, a ja zostałem w domu. Ola czyta, a Jan gotuje obiad.
+Przecinki: zdanie podrzędne|Wiem, że napiszesz to dobrze. Dom, który stoi obok, jest pusty.
+Przecinki: wołacz|Jasiu, pisz powoli. Chodź, Olu, do nas.
+Przecinki: imiesłów|Myjąc ręce, nie zachlap blatu. Idąc do domu, kup chleb.
+Przecinki: pytanie podrzędne|Nie wiem, czy zdążysz. Powiedz, kto dzwonił.

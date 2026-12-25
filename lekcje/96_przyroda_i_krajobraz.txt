@@ -1,4 +1,4 @@
-Przyroda i krajobraz: las|drzewo drzewo drzewo choinka choinka choinka grzyb grzyb grzyb jagoda jagoda jagoda
-Przyroda i krajobraz: góry|szczyt szczyt dolina dolina skała skała potok potok
-Przyroda i krajobraz: woda|Rzeka płynie doliną. Rzeka płynie doliną. Morze jest szerokie. Morze jest szerokie. Strumień szumi w lesie. Strumień szumi w lesie.
-Przyroda i krajobraz: rośliny|kwiat kwiat trawa trawa liść liść korzeń korzeń
+Przyroda i krajobraz: las|Pod drzewem rośnie grzyb. Choinka pachnie żywicą. Jagoda barwi palce na fioletowo.
+Przyroda i krajobraz: góry|Ze szczytu widać dolinę, skały i srebrny potok.
+Przyroda i krajobraz: woda|Rzeka płynie doliną. Morze jest szerokie. Strumień szumi w lesie. Jezioro zamarza zimą. W studni woda jest zimna nawet latem.
+Przyroda i krajobraz: rośliny|Kwiat ma łodygę i liść, a trawa mocny korzeń.

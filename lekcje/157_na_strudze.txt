@@ -1,4 +1,4 @@
-Na strudze: strumień|Stoję nad małą strugą i patrzę, jak woda płynie po kamieniach. Woda jest chłodna i przezroczysta. Słyszę szum strumienia od strony zarośli.
-Na strudze: brzeg|Siadam na brzegu na dużym kamieniu i maczam stopy w wodzie. Wokół rosną olszynki i trzciny. Widzę mały wodospad tam, gdzie woda spada z kamienia.
-Na strudze: woda|W strudze żyje okoń i kilka srebrnych rybek. Nad wodą skaczą ważki i siadają na trzcinach. Przypatruję się im długo, siedząc bez ruchu na kamieniu.
-Na strudze: powrót|Zachód słońca barwi wodę na złoto i robi się chłodno. Wstaję powoli i obmywam stopy. Idę wzdłuż strumienia w stronę domu, słysząc jego szum za plecami.
+Nad strugą: strumień|Stoję nad małą strugą i patrzę, jak woda płynie po kamieniach. Woda jest chłodna i przezroczysta. Słyszę szum strumienia od strony zarośli.
+Nad strugą: brzeg|Siadam na brzegu na dużym kamieniu i maczam stopy w wodzie. Wokół rosną olszynki i trzciny. Widzę mały wodospad tam, gdzie woda spada z kamienia.
+Nad strugą: woda|W strudze żyje okoń i kilka srebrnych rybek. Nad wodą skaczą ważki i siadają na trzcinach. Przypatruję się im długo, siedząc bez ruchu na kamieniu.
+Nad strugą: powrót|Zachód słońca barwi wodę na złoto i robi się chłodno. Wstaję powoli i obmywam stopy. Idę wzdłuż strumienia w stronę domu, słysząc jego szum za plecami.

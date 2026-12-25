@@ -1,4 +1,4 @@
-Szkoła i klasa: przybory|ołówek ołówek ołówek zeszyt zeszyt zeszyt gumka gumka gumka plecak plecak plecak
-Szkoła i klasa: meble|ławka ławka krzesło krzesło tablica tablica półka półka
-Szkoła i klasa: w szkole|Idę do szkoły. Idę do szkoły. Lekcja się zaczyna. Lekcja się zaczyna. Otwieram zeszyt. Otwieram zeszyt.
-Szkoła i klasa: przedmioty|polski polski matematyka matematyka angielski angielski muzyka muzyka
+Szkoła i klasa: przybory|Ołówek i gumka są w piórniku. Zeszyt chowam do plecaka. Linijka leży na biurku.
+Szkoła i klasa: meble|Ławka i krzesło stoją pod oknem. Półka jest za tablicą.
+Szkoła i klasa: w szkole|Idę do szkoły. Lekcja się zaczyna. Otwieram zeszyt. Słucham pytania i zgłaszam się do odpowiedzi.
+Szkoła i klasa: przedmioty|Rano mam polski i matematykę, potem angielski, a na końcu muzykę.

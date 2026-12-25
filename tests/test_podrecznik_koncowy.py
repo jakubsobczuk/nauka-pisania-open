@@ -1,8 +1,4 @@
-"""Końcowy podręcznik (K34) zgodny z menu i czytelny po zamianie na stronę.
-
-Gdy zadanie P45 przeniesie plik na miejsce PODRECZNIK.md, testy są pomijane,
-a pilnują go test_podrecznik.py i test_wydanie.py.
-"""
+"""Podręcznik zgodny z menu i czytelny po zamianie na stronę."""
 import html
 import re
 from pathlib import Path
@@ -12,10 +8,7 @@ import pytest
 import menu
 import podrecznik
 
-PLIK = Path(__file__).with_name("PODRECZNIK-KONCOWY.md")
-
-pytestmark = pytest.mark.skipif(
-    not PLIK.exists(), reason="P45 przeniósł podręcznik końcowy")
+PLIK = Path(__file__).resolve().parents[1] / "PODRECZNIK.md"
 
 
 @pytest.fixture(scope="module")
@@ -54,8 +47,10 @@ def test_nie_ma_dzialu_w_przygotowaniu(tekst):
 
 
 def test_podrecznik_nazywa_wszystkie_czesci_menu(tekst):
-    for tytul, _ in menu.MENU:
-        assert tytul.replace("&", "") in tekst
+    nazwy = [tytul.replace("&", "") for tytul, _ in menu.MENU]
+    assert len(nazwy) == 7
+    assert "Ma siedem części: {} i {}.".format(
+        ", ".join(nazwy[:-1]), nazwy[-1]) in tekst
 
 
 def test_kolejnosc_dzialow(tekst):

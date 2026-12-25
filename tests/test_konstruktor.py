@@ -170,7 +170,7 @@ def test_dyktando_po_ukonczeniu_pokazuje_wzorzec(okno):
     okno.start_dyktando()
     okno.wejscie.SetValue(okno.aktualny_wzor)
     assert okno.wzor.GetValue() == okno.aktualny_wzor
-    assert okno.tryb_dyktanda is False
+    assert okno.cwiczenie.ze_sluchu is False
 
 
 def test_wlasny_tekst_same_spacje_anuluje(okno):
@@ -199,8 +199,8 @@ def test_ignorowanie_wielkosci_liter_pamietane_w_nowym_oknie(okno):
 def test_nastepna_lekcja_wychodzi_z_trybu(okno, tryb):
     getattr(okno, tryb)()
     okno.nastepna_lekcja()
-    assert okno.tryb_dyktanda is False
-    assert okno.timer_limit == 0
+    assert okno.cwiczenie.ze_sluchu is False
+    assert okno.cwiczenie.odliczanie == 0
     assert okno.wzor.GetValue() == okno.aktualny_wzor
 
 

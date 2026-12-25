@@ -57,18 +57,26 @@ jobs:
           github-token: ${{ github.token }}
       - name: Zależność automatu testowego
         run: python -m pip install pywin32==312
-      - name: Instalator wydanej wersji 1.0.0 do próby aktualizacji
+      - name: Instalatory wydanych wersji do próby aktualizacji
         shell: pwsh
         run: |
-          Invoke-WebRequest -Uri 'https://github.com/jakubsobczuk/nauka-pisania-open/releases/download/v1.0.0/NaukaPisania-Publiczna-TEST-Setup-x64.exe' -OutFile stara-wersja-setup.exe
-          if ((Get-FileHash stara-wersja-setup.exe -Algorithm SHA256).Hash -ne '7952b2c697cc8da6ab754b2520cb91d0860fd37734b23cffa935e6eb5eb72349') { throw 'Niezgodna suma instalatora 1.0.0.' }
+          $wydania = 'https://github.com/jakubsobczuk/nauka-pisania-open/releases/download'
+          $stare = @(
+            @{ wersja = '1.0.0'; plik = 'NaukaPisania-Publiczna-TEST-Setup-x64.exe'; sha = '7952b2c697cc8da6ab754b2520cb91d0860fd37734b23cffa935e6eb5eb72349' },
+            @{ wersja = '1.0.1'; plik = 'NaukaPisania-Setup-x64.exe'; sha = '3ac6a34b8590128b6d25ae269a0b0d0c52a53136d36af145ba5579f81d2ed467' }
+          )
+          foreach ($s in $stare) {
+            $cel = "stara-$($s.wersja).exe"
+            Invoke-WebRequest -Uri "$wydania/v$($s.wersja)/$($s.plik)" -OutFile $cel
+            if ((Get-FileHash $cel -Algorithm SHA256).Hash -ne $s.sha) { throw "Niezgodna suma instalatora $($s.wersja)." }
+          }
       - name: Test instalatora, aktualizacji, wersji przenośnej i faktycznego okna
         env:
           PYTHONUTF8: '1'
           PYTHONIOENCODING: utf-8
           BUILD_RUN: ${{ steps.build.outputs.id }}
         shell: pwsh
-        run: python scripts/test_pakietu_e2e.py pobrane e2e-test $env:BUILD_RUN stara-wersja-setup.exe
+        run: python scripts/test_pakietu_e2e.py pobrane e2e-test $env:BUILD_RUN 1.0.0=stara-1.0.0.exe 1.0.1=stara-1.0.1.exe
       - name: Rzeczywiste NVDA na przenośnej kopii
         if: matrix.system == 'windows-2025'
         env:

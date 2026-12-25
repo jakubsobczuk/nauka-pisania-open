@@ -13,10 +13,6 @@ import logika
 import okno as okno_mod
 import ustawienia_okno
 
-pytestmark = pytest.mark.skipif(
-    not hasattr(okno_mod.GlowneOkno, "otworz_ustawienia"),
-    reason="okno Ustawień nie jest jeszcze wpięte do okno.py (zadanie U1)")
-
 
 @pytest.fixture(scope="module")
 def app():
@@ -84,10 +80,10 @@ def test_zapis_nie_gubi_innych_ustawien(okno, dialog):
 def test_zapis_nie_kasuje_wpisanego_tekstu(okno, dialog):
     poczatek = okno.aktualny_wzor[:4]
     okno.wejscie.SetValue(poczatek)
-    start = okno.start_casu
+    start = okno.cwiczenie.start
     nacisnij(dialog.zapisz_btn)
     assert okno.wejscie.GetValue() == poczatek
-    assert okno.start_casu == start
+    assert okno.cwiczenie.start == start
 
 
 def test_wylaczona_mowa_milczy(okno, dialog, monkeypatch):

@@ -1,11 +1,11 @@
 # -*- coding: utf-8 -*-
-"""Kategoria lekcji 'Przystanki': podział wyrazów na sylaby."""
+"""Kategoria lekcji 'Sylaby': podział wyrazów na sylaby."""
 
 import lekcje
 
 
 def _teksty_przystankow():
-    return [t for n, t in lekcje.LEKCJE if n.startswith("Przystanki: ")]
+    return [t for n, t in lekcje.LEKCJE if n.startswith("Sylaby: ")]
 
 
 def test_kategoria_przystanki_ma_lekcje():
@@ -14,13 +14,13 @@ def test_kategoria_przystanki_ma_lekcje():
 
 def test_kazda_lekcja_nazywa_sie_z_kategorii():
     for nazwa, _ in lekcje.LEKCJE:
-        if nazwa.startswith("Przystanki: "):
+        if nazwa.startswith("Sylaby: "):
             assert nazwa.split(": ", 1)[1].strip(), nazwa
 
 
 def test_lekcje_przystankow_sa_czytelne():
     for nazwa, tekst in lekcje.LEKCJE:
-        if nazwa.startswith("Przystanki: "):
+        if nazwa.startswith("Sylaby: "):
             assert 10 <= len(tekst) <= 400, nazwa
             assert "|" not in tekst, nazwa
             assert "  " not in tekst, nazwa

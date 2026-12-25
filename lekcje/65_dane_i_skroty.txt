@@ -1,14 +1,14 @@
-Kody pocztowe: pierwszy adres|00-001 00-001 00-002 00-002 00-003 00-003 00-001 Nibylandia 00-001 Nibylandia
-Kody pocztowe: kilka miast|10-100 Wymyślona 10-100 Wymyślona 20-200 Przykładowo 20-200 Przykładowo 30-300 Nibylandia Mała 30-300 Nibylandia Mała 40-400 Zmyślowo 40-400 Zmyślowo
+Kody pocztowe: pierwszy adres|00-001 Nibylandia, 00-002 Zmyślowo, 00-003 Przykładowo, 00-010 Wymyślona.
+Kody pocztowe: kilka miast|10-100 Wymyślona, 20-200 Przykładowo, 30-300 Nibylandia Mała, 40-400 Zmyślowo. Kod ma pięć cyfr i łącznik. List do miasta Zmyślowo ma kod 40-400.
 Kody pocztowe: adres na kopercie|Odbiorca: Anna Zmyślona, ul. Zielona 5 m. 2, 00-010 Przykładowo. Nadawca: Jan Nieistniejący, ul. Polna 8, 00-020 Nibylandia.
-Telefony: numer komórkowy|000 111 222 000 111 222 000 333 444 000 333 444 000 555 666 000 555 666
-Telefony: numer z kierunkowym|+48 000 111 222 +48 000 111 222 +48 000 333 444 +48 000 333 444 +48 000 555 666 +48 000 555 666
+Telefony: numer komórkowy|Ola: 000 111 222, Jan: 000 333 444, sklep: 000 555 666, dom: 000 777 888.
+Telefony: numer z kierunkowym|Numer z kierunkowym: biuro +48 000 111 222, dom +48 000 333 444, Ewa +48 000 555 666.
 Telefony: numer stacjonarny|Przychodnia: 00 123 45 67, urząd: 00 765 43 21, biblioteka: 00 111 22 33.
-Telefony: numery alarmowe|112 112 112 997 997 997 998 998 998 999 999 999
-Poczta e-mail: pierwszy adres|jan@example.com jan@example.com anna@example.com anna@example.com piotr@example.com piotr@example.com
-Poczta e-mail: kropki i myślniki|jan.kowalski@example.com jan.kowalski@example.com anna-nowak@example.org anna-nowak@example.org piotr_zielinski@example.org piotr_zielinski@example.org
+Telefony: numery alarmowe|112 ogólny, 997 policja, 998 straż, 999 karetka.
+Poczta e-mail: pierwszy adres|Jan: jan@example.com, Anna: anna@example.com, Piotr: piotr@example.com, biuro: biuro@example.com.
+Poczta e-mail: kropki i myślniki|W adresach są kropki, łączniki i podkreślenia: jan.kowalski@example.com, anna-nowak@example.org, piotr_zielinski@example.org, biuro.nr-5@example.com.
 Poczta e-mail: wiadomość|Temat: Zebranie w czwartek. Dzień dobry, w czwartek o 17:30 spotykamy się w sali numer 5. Proszę o odpowiedź na adres zebranie@example.com. Z pozdrowieniami, Anna.
-Poczta e-mail: adres strony|www.example.com www.example.com www.przyklad.pl www.przyklad.pl example.org/kontakt example.org/kontakt
+Poczta e-mail: adres strony|Strona szkoły: www.example.com, kontakt: example.org/kontakt, plan lekcji: example.net/plan.
 NVDA: klawisz NVDA|NVDA plus T czyta tytuł okna. NVDA plus B czyta całe okno. NVDA plus F12 podaje godzinę.
 NVDA: czytanie tekstu|NVDA plus strzałka w dół czyta od miejsca kursora. NVDA plus strzałka w górę czyta bieżącą linię. NVDA plus N otwiera menu NVDA.
 NVDA: zatrzymanie mowy|Control zatrzymuje mowę. Shift wstrzymuje i wznawia czytanie. NVDA plus Q zamyka czytnik ekranu.

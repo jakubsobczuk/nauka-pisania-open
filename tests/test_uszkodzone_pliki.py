@@ -3,8 +3,7 @@
 Po awarii prądu albo ręcznej edycji pliki w katalogu danych bywają puste,
 ucięte albo pełne śmieci. Program ma się uruchomić, dać przejść całe menu
 i zaliczyć lekcję. Bez okien na ekranie, mowy i dźwięku. Inna kopia
-programu: zmienna KOPIA. Dopóki menu nie jest kompletne (kolejka zadań
-w toku, w tym odporność odczytu plików), testy są pomijane.
+programu: zmienna KOPIA.
 """
 
 import os
@@ -21,14 +20,7 @@ import wx  # noqa: E402
 
 import dzwieki  # noqa: E402
 import logika  # noqa: E402
-import menu  # noqa: E402
 import okno as okno_mod  # noqa: E402
-
-# Kompletne menu znaczy, że kolejka Programisty doszła do końca.
-pytestmark = pytest.mark.skipif(
-    not all(hasattr(okno_mod.GlowneOkno, pozycja[2])
-            for _, pozycje in menu.MENU for pozycja in pozycje if pozycja),
-    reason="program jeszcze w budowie: brakuje pozycji menu")
 
 PLIKI = ("ustawienia.json", "wyniki.json", "wyniki.jsonl", "postepy.jsonl",
          "moje_lekcje.txt", "zakladki.json", "osiagniecia.json")
@@ -113,5 +105,5 @@ def test_program_dziala_z_zepsutymi_plikami(program, rodzaj):
     okno.wczytaj_lekcje(0)
     for znak in okno.aktualny_wzor:
         okno.wejscie.AppendText(znak)
-    assert okno.uczynczona
+    assert okno.cwiczenie.ukonczone
     assert okno.komunikat_pole.GetValue()

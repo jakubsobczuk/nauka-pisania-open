@@ -14,7 +14,6 @@ import dzwieki
 import lekcje
 import logika
 import mowa
-from test_stare_dane import po_kolejce
 
 import dyktando_okno
 import gra_klawisze_okno
@@ -258,7 +257,6 @@ def przebieg(ziarno, kroki, katalog, app):
     return wady
 
 
-@po_kolejce
 @pytest.mark.parametrize("ziarno", _ziarna())
 def test_proba_okien(ziarno):
     app = wx.App.Get() or wx.App()

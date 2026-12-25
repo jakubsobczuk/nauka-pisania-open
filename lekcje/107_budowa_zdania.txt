@@ -1,4 +1,4 @@
-Budowa zdania: zdanie proste|Słońce świeci. Słońce świeci. Wiatr wieje. Wiatr wieje. Kot śpi. Kot śpi. Ptak śpiewa. Ptak śpiewa.
-Budowa zdania: zdanie powiększone|Mały kot śpi na miękkiej poduszce. Mały kot śpi na miękkiej poduszce. Zielone drzewo rośnie przy płocie. Zielone drzewo rośnie przy płocie.
-Budowa zdania: zdanie przeczące|Kot nie śpi. Kot nie śpi. Słońce nie świeci. Słońce nie świeci. Dziecko nie je zupy. Dziecko nie je zupy.
-Budowa zdania: pytanie i wykrzyknik|Czy piszesz szybko? Czy piszesz szybko? Jaka jest pogoda? Jaka jest pogoda? Jak się nazywasz? Jak się nazywasz? Uczy się łatwo! Uczy się łatwo!
+Budowa zdania: zdanie proste|Słońce świeci. Wiatr wieje. Kot śpi. Ptak śpiewa. Dziecko biegnie. Woda szumi. Dzwon bije. Ola czyta.
+Budowa zdania: zdanie rozwinięte|Mały kot śpi na miękkiej poduszce. Zielone drzewo rośnie przy płocie. Starsza siostra czyta młodszemu bratu długą bajkę na dobranoc.
+Budowa zdania: zdanie przeczące|Kot nie śpi. Słońce nie świeci. Dziecko nie je zupy. Nikt nie odbiera telefonu. Nie mam dziś czasu na kino.
+Budowa zdania: pytanie i wykrzyknik|Czy piszesz szybko? Jaka jest pogoda? Jak się nazywasz? Ale tu głośno! Uważaj, gorące! Gdzie byłeś wczoraj? Nareszcie wakacje!

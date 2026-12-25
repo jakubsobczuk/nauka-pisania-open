@@ -1,4 +1,4 @@
-Kino i teatr: w kinie|ekran ekran projektor projektor fotel fotel bilet bilet
-Kino i teatr: na scenie|aktor aktor kurtyna kurtyna scena scena brawa brawa
-Kino i teatr: w zdaniach|Film zaczyna się o siódmej. Film zaczyna się o siódmej. Lubię ten spektakl. Lubię ten spektakl. Aktorzy kłaniają się publiczności. Aktorzy kłaniają się publiczności.
-Kino i teatr: gatunki|komedia komedia dramat dramat bajka bajka koncert koncert
+Kino i teatr: w kinie|Pokazuję bilet i siadam w fotelu. Ekran rozbłyska.
+Kino i teatr: na scenie|Kurtyna w górę, aktor na scenie, a potem brawa.
+Kino i teatr: w zdaniach|Film zaczyna się o siódmej. Lubię ten spektakl. Aktorzy kłaniają się publiczności. W przerwie kupuję wodę. Audiodeskrypcja pomaga śledzić akcję filmu.
+Kino i teatr: gatunki|Wolę komedię niż dramat, a dzieci wolą bajkę i koncert.

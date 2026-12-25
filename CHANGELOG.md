@@ -1,5 +1,27 @@
 # Historia zmian
 
+## 1.1.0
+
+### Lekcje
+
+- Kurs ma siedem poziomów, a każdy dzieli się na tematy. W spisie lekcji (Ctrl+F) są listy „Poziom” i „Temat”. Ctrl+I podaje poziom i temat lekcji. Ctrl+P mówi, ile lekcji poziomu jest zaliczonych, a raport (Ctrl+Shift+B) podaje to dla wszystkich poziomów.
+- Podobne lekcje stoją obok siebie. Najpierw są klawisze, znaki i zdania, potem ortografia, słownictwo oraz miejsca i sytuacje, a na końcu długie teksty.
+- W 202 lekcjach zamiast par podwojonych słów są zwykłe zdania.
+- 36 lekcji ma jaśniejsze nazwy, na przykład „Sylaby” zamiast „Przystanki”. Zaliczenia i rekordy zostają.
+
+### Mowa bez NVDA
+
+- Program sam wybiera polski głos Windows, także gdy w systemie domyślny jest głos w innym języku.
+- W ustawieniach można wybrać głos i tempo mowy oraz od razu ich posłuchać.
+- Gdy w Windows nie ma polskiego głosu, program o tym mówi i podaje, jak go dodać.
+- Próba mowy (Ctrl+Shift+F1) mówi, czy słychać NVDA, czy głos Windows.
+
+### Aktualizacje i budowa programu
+
+- Sprawdzanie aktualizacji działa też wtedy, gdy wiele osób ma ten sam adres internetowy, na przykład w szkole.
+- Przed każdym wydaniem biblioteka NVDA jest budowana z dołączonych źródeł i porównywana z oficjalną. Potwierdza to, że źródła są kompletne.
+- Przebieg ćwiczenia jest oddzielony od głównego okna, więc łatwiej go rozwijać i sprawdzać.
+
 ## 1.0.1
 
 ### Lekcje

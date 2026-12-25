@@ -7,7 +7,8 @@ Każda zmiana na `main`, każdy pull request i każdy tag `v*` uruchamia te same
 - kod (ruff), pisownia i kolejność lekcji;
 - pełne testy w Windows;
 - budowa EXE, ZIP, instalatora i testowego MSIX, diagnostyka spakowanego programu, instalacja, odinstalowanie i skan Defender;
-- [praktyczne testy gotowego pakietu](TESTY-PAKIETU.md), także z prawdziwym NVDA i z aktualizacją z wersji 1.0.0.
+- [praktyczne testy gotowego pakietu](TESTY-PAKIETU.md), także z prawdziwym NVDA i z aktualizacją z wersji 1.0.0 i 1.0.1;
+- budowa biblioteki NVDA z samego archiwum źródeł dołączanego do wydania.
 
 Osobny workflow sprawdza podatności zależności przy każdej zmianie i raz w tygodniu. Wydanie powstaje samo po wysłaniu taga, ale dopiero gdy wszystkie kontrole się udadzą. [Jak wydać nową wersję](PUBLIKACJA.md).
 
@@ -24,16 +25,16 @@ Tych rzeczy automat nie sprawdza. Zaznacz je dopiero po wykonaniu.
 - [ ] Ręczne testy na Windows 10 i 11, z NVDA, rzeczywistym monitorem brajlowskim i bez NVDA (SAPI).
 - [ ] Instalacja i aktualizacja bez administratora, zachowanie danych, obsługa klawiaturą i działanie offline.
 - [ ] Wielkości czcionek, kontrast, odczyt kontrolek i kolejność fokusu.
-- [ ] Prawa do treści lekcji oraz wszystkich elementów wydania i kompletność źródeł bibliotek (zobacz niżej).
+- [ ] Prawa do treści lekcji oraz wszystkich elementów wydania.
 - [ ] Wybór procesu podpisania, a po podpisaniu sprawdzone podpisy Authenticode, SHA-256 i skan końcowych plików.
 
-## NVDA i kompletność odpowiadających źródeł
+## Źródła biblioteki NVDA
 
-Oficjalny SDK 2026.3.3 oraz DLL x64 pozostają niezmienione. Dokumentacja producenta dopuszcza dystrybucję DLL na zasadach LGPL 2.1: [README API dla przypiętego commitu](https://github.com/nvaccess/nvda/blob/aeb7ab8b3511808fcf4919dc8a08707957f6c8c3/extras/controllerClient/readme.md).
+Oficjalny SDK 2026.3.3 oraz DLL x64 pozostają niezmienione. Producent dopuszcza rozpowszechnianie DLL na zasadach LGPL 2.1: [README API dla przypiętego commitu](https://github.com/nvaccess/nvda/blob/aeb7ab8b3511808fcf4919dc8a08707957f6c8c3/extras/controllerClient/readme.md). Licencja wymaga, żeby odbiorca dostał też źródła biblioteki.
 
-Sprawdzono drzewo upstream o commicie aeb7ab8b3511808fcf4919dc8a08707957f6c8c3. Zawiera 14 wpisów podmodułów, których zawartości standardowy ZIP GitHub nie zawiera. Skrypt [nvdaHelper/client/sconscript](https://github.com/nvaccess/nvda/blob/aeb7ab8b3511808fcf4919dc8a08707957f6c8c3/nvdaHelper/client/sconscript) kompiluje client.cpp, winIPCUtils.cpp, stuby MSRPC z IDL/ACF oraz zasób projektu i linkuje user32/rpcrt4. Nie rozstrzyga to jeszcze wszystkich zależności procesu budowania opisanego przez producenta jako scons source client.
+Według [nvdaHelper/client/sconscript](https://github.com/nvaccess/nvda/blob/aeb7ab8b3511808fcf4919dc8a08707957f6c8c3/nvdaHelper/client/sconscript) biblioteka powstaje z plików client.cpp, winIPCUtils.cpp i winIPCUtils.h, z opisu interfejsu nvdaController.idl i nvdaController.acf, z listy funkcji nvdaControllerClient.def oraz z zasobu z numerem wersji. Wszystkie są w archiwum dołączanym do wydania. Nie ma w nim 14 podmodułów repozytorium NVDA, ale biblioteka z żadnego nie korzysta. Potrzebuje ich dopiero polecenie producenta scons source client, bo buduje też inne części NVDA.
 
-Do sprawdzenia zostają: przypięty checkout z podmodułami według [.gitmodules](https://github.com/nvaccess/nvda/blob/aeb7ab8b3511808fcf4919dc8a08707957f6c8c3/.gitmodules), lista faktycznie koniecznych zależności, możliwość odtworzenia oficjalnego klienta z tych źródeł oraz licencje komponentów Python, wx i pywin32. Repozytorium i wydanie 1.0.0 są publiczne od 24 grudnia 2026, więc warto zrobić to najpierw. Archiwum upstream dołączone do wydania nie potwierdza jeszcze kompletności źródeł. To przegląd techniczny, a nie opinia prawna.
+Sprawdza to [zbuduj_klienta_nvda.py](../store/zbuduj_klienta_nvda.py). Przy każdej zmianie GitHub Actions buduje nim bibliotekę z samego archiwum i porównuje ją z oficjalną: funkcje, biblioteki systemowe i odpowiedź na pytanie, czy NVDA działa. Bez tego wydanie nie powstanie. To sprawdzenie techniczne, a nie opinia prawna.
 
 ## Aktualizacja w przyszłości
 

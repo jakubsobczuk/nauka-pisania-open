@@ -71,6 +71,15 @@ class Mowca:
             except Exception:
                 pass
 
+    def odswiez(self):
+        """Następny komunikat użyje nowych ustawień głosu."""
+        self._wyjscie = None
+
+    def glos_windows(self):
+        """Głos Windows użyty zamiast NVDA; None, gdy mówi NVDA albo nic."""
+        pobierz = getattr(self._wyjscie, "glos_windows", None)
+        return pobierz() if pobierz else None
+
     def zapisuj_bledy(self, zapisz_blad):
         """Przekazuje tylko nazwę typu błędu, nigdy treść wypowiedzi."""
         self._zapisz_blad = zapisz_blad

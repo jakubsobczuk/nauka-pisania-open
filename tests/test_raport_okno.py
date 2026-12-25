@@ -41,6 +41,12 @@ def test_tekst_raportu_ma_dzialy_w_kolejnosci():
     assert "\n\n\n" not in tekst
 
 
+def test_poziomy_kursu_sa_blisko_poczatku():
+    tekst = raport_okno.tekst_raportu(HISTORIA, DZIS, "1. Klawisze: zaliczone 1 z 29.")
+    assert "\n\nPoziomy kursu\n1. Klawisze: zaliczone 1 z 29.\n\n" in tekst
+    assert tekst.index("Poziomy kursu") < tekst.index("Celność\n")
+
+
 def test_pole_tylko_do_odczytu_z_etykieta_przed_nim(okno):
     o = okno()
     dzieci = list(o.GetChildren())

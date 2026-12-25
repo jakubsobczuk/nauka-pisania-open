@@ -140,8 +140,7 @@ def _pozycja_menu(okno, skrot):
 
 def test_f2_czyta_bez_mowy_i_bez_wyjatku(ramka, atrapy):
     identyfikator = _pozycja_menu(ramka, "F2")
-    if identyfikator is None:
-        pytest.skip("F2 nie ma jeszcze w menu")
+    assert identyfikator is not None
     zdarzenie = wx.CommandEvent(wx.wxEVT_MENU, identyfikator)
     assert ramka.GetEventHandler().ProcessEvent(zdarzenie)
     # F2 tylko mówi; tekst do przepisania cały czas stoi w polu wzoru.

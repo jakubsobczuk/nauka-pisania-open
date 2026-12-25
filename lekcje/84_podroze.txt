@@ -1,4 +1,4 @@
-Podróże: środki transportu|pociąg pociąg pociąg autobus autobus autobus samochód samochód samochód rower rower rower samolot samolot samolot statek statek statek tramwaj tramwaj tramwaj
-Podróże: na dworcu|Pociąg odjeżdża o 8:15. Pociąg odjeżdża o 8:15. Bilet kosztuje 45 złotych. Bilet kosztuje 45 złotych. Peron numer trzy. Peron numer trzy.
-Podróże: walizka|walizka walizka plecak plecak paszport paszport kurtka kurtka butelka butelka okulary okulary kapelusz kapelusz
-Podróże: wakacje|Jadę do babci nad morze. Jadę do babci nad morze. Wakacje są krótkie. Wakacje są krótkie. Wracamy w piątek. Wracamy w piątek.
+Podróże: środki transportu|Pociąg jedzie szybciej niż autobus. Samochód stoi w korku, a rower mija go bokiem. Samolot leci nad morzem, po którym płynie statek. Tramwaj dojeżdża do pętli.
+Podróże: na dworcu|Pociąg odjeżdża o 8:15. Bilet kosztuje 45 złotych. Peron numer trzy. Kasa jest przy wejściu. Opóźnienie wynosi 10 minut. Proszę wsiadać.
+Podróże: walizka|Do walizki pakuję kurtkę i kapelusz. W plecaku mam paszport, butelkę wody i okulary. Nie zapomnij o ładowarce.
+Podróże: wakacje|Jadę do babci nad morze. Wakacje są krótkie. Wracamy w piątek. Zbieram muszle i bursztyny. Wieczorem słuchamy szumu fal.

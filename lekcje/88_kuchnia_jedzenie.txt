@@ -1,4 +1,4 @@
-Kuchnia i jedzenie: nazwy potraw|rosół rosół rosół zupa pomidorowa zupa pomidorowa zupa pomidorowa schabowy schabowy schabowy placki ziemniaczane placki ziemniaczane placki ziemniaczane sałatka sałatka sałatka owsianka owsianka owsianka
-Kuchnia i jedzenie: składniki|mąka mąka mąka jajka jajka jajka mleko mleko mleko cukier cukier cukier sól sól sól pieprz pieprz pieprz masło masło masło oliwa oliwa oliwa
-Kuchnia i jedzenie: gotowanie|Gotuję obiad na kuchni. Gotuję obiad na kuchni. Piekę placki na patelni. Piekę placki na patelni. Zalewam herbatę wrzątkiem. Zalewam herbatę wrzątkiem.
-Kuchnia i jedzenie: przy stole|Nakryj do stołu. Nakryj do stołu. Podaj sól i pieprz. Podaj sól i pieprz. Smacznego! Smacznego!
+Kuchnia i jedzenie: nazwy potraw|W niedzielę jest rosół, a w poniedziałek zupa pomidorowa. Schabowy smakuje z kapustą. Placki ziemniaczane jem ze śmietaną. Sałatka jest lekka, a owsianka dobra na śniadanie. Na deser będzie szarlotka.
+Kuchnia i jedzenie: składniki|Do miski wsypuję mąkę, cukier i szczyptę soli. Dodaję jajka, mleko i miękkie masło. Zupę doprawiam pieprzem, a sałatkę polewam oliwą.
+Kuchnia i jedzenie: gotowanie|Gotuję obiad. Smażę placki na patelni. Zalewam herbatę wrzątkiem. Kroję cebulę i mieszam sos. Ciasto piecze się czterdzieści minut. Wyłączam piekarnik.
+Kuchnia i jedzenie: przy stole|Nakryj do stołu. Podaj sól i pieprz. Smacznego! Czy chcesz dokładkę? Dziękuję, zupa była pyszna.

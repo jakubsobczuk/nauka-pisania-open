@@ -1,11 +1,11 @@
 # -*- coding: utf-8 -*-
-"""Kategoria lekcji 'Domknięcia': odmiana końcówek wyrazów."""
+"""Kategoria lekcji 'Końcówki': odmiana końcówek wyrazów."""
 
 import lekcje
 
 
 def _teksty_domkniec():
-    return [t for n, t in lekcje.LEKCJE if n.startswith("Domknięcia: ")]
+    return [t for n, t in lekcje.LEKCJE if n.startswith("Końcówki: ")]
 
 
 def test_kategoria_domkniecia_ma_lekcje():
@@ -14,13 +14,13 @@ def test_kategoria_domkniecia_ma_lekcje():
 
 def test_kazda_lekcja_nazywa_sie_z_kategorii():
     for nazwa, _ in lekcje.LEKCJE:
-        if nazwa.startswith("Domknięcia: "):
+        if nazwa.startswith("Końcówki: "):
             assert nazwa.split(": ", 1)[1].strip(), nazwa
 
 
 def test_lekcje_domkniec_sa_czytelne():
     for nazwa, tekst in lekcje.LEKCJE:
-        if nazwa.startswith("Domknięcia: "):
+        if nazwa.startswith("Końcówki: "):
             assert 10 <= len(tekst) <= 400, nazwa
             assert "|" not in tekst, nazwa
             assert "  " not in tekst, nazwa

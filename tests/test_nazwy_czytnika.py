@@ -23,12 +23,14 @@ import okno as okno_mod
 import pierwsze_kroki_okno
 import po_kawalku_okno
 import skroty_trening_okno
+import spis_lekcji_okno
 import plan_nauki
 import plan_okno
 import pomoc_okno
 import raport_okno
 import tekst_z_pliku_okno
 import teksty_z_plikow
+import ustawienia_okno
 
 pytestmark = pytest.mark.skipif(sys.platform != "win32",
                                 reason="MSAA jest tylko w Windows")
@@ -132,10 +134,17 @@ def _milcz(*args, **kwargs):
      ["Etap:", "Wpisz:", "Komunikat:"]),
     (lambda: gra_klawisze_okno.OknoGry(None, _milcz),
      ["Pole ćwiczenia:", "Zestaw:", "Komunikat:"]),
+    (lambda: spis_lekcji_okno.OknoSpisuLekcji(None, _milcz, [], [("A", "aaa")]),
+     ["Szukaj:", "Poziom:", "Temat:", "Lekcje:"]),
+    (lambda: ustawienia_okno.UstawieniaOkno(None),
+     ["Co mówić podczas pisania:", "Głos, gdy NVDA nie działa:",
+      "Tempo mowy, gdy NVDA nie działa:", "Kolory:", "Wielkość czcionki:",
+      "Cel na dzień:"]),
 ], ids=["dyktando", "klawiatura", "pomoc", "raport", "moje_lekcje", "plan",
         "z_pliku", "kroki", "po_slowie",
-        "skroty", "numeryczna", "zlap_klawisz"])
-def test_nowe_okna_maja_nazwy_pol(app, utworz, oczekiwane):
+        "skroty", "numeryczna", "zlap_klawisz", "spis_lekcji", "ustawienia"])
+def test_nowe_okna_maja_nazwy_pol(app, tmp_path, utworz, oczekiwane):
+    logika.ustaw_katalog_danych(tmp_path)
     dialog = utworz()
     try:
         assert [nazwa_dla_czytnika(k) for k in pola_i_listy(dialog)] \
@@ -143,6 +152,7 @@ def test_nowe_okna_maja_nazwy_pol(app, utworz, oczekiwane):
     finally:
         dialog.Destroy()
         wx.Yield()
+        logika.ustaw_katalog_danych(None)
 
 
 def test_pole_pisania_i_komunikat_maja_nazwy(glowne):
@@ -155,7 +165,6 @@ def test_pole_pisania_i_komunikat_maja_nazwy(glowne):
 def test_p1_lista_i_wzorzec_maja_nazwy(glowne, pole, nazwa):
     kontrolka = getattr(glowne, pole)
     poprzednik = kontrolka.GetPrevSibling()
-    if not (isinstance(poprzednik, wx.StaticText)
-            and poprzednik.GetLabel() == nazwa):
-        pytest.skip("P1 jeszcze niezrobione: brak etykiety " + nazwa)
+    assert isinstance(poprzednik, wx.StaticText)
+    assert poprzednik.GetLabel() == nazwa
     assert nazwa_dla_czytnika(kontrolka) == nazwa

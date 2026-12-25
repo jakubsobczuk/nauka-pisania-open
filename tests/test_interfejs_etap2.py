@@ -107,7 +107,7 @@ def test_wyjscie_z_menu_zachowuje_tekst(okno, monkeypatch, wybor):
     okno.wejscie.SetValue(tekst)
     okno.pokaz_start()
     assert okno.wejscie.GetValue() == tekst
-    assert okno.przerwa_od is None
+    assert okno.cwiczenie.przerwa_od is None
 
 
 def test_wylaczony_ekran_startowy(okno, monkeypatch):

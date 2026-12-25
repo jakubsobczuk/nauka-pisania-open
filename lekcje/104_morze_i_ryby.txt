@@ -1,4 +1,4 @@
-Morze i ryby: zwierzęta|ryba ryba wieloryb wieloryb rozgwiazda rozgwiazda krab krab
-Morze i ryby: na plaży|morze morze fala fala piasek piasek muszla muszla
-Morze i ryby: w wodzie|Morze jest spokojne. Morze jest spokojne. Pływam w morzu. Pływam w morzu. Ryba wyskoczyła z wody. Ryba wyskoczyła z wody.
-Morze i ryby: ryby|karp karp okoń okoń dorsz dorsz śledź śledź
+Morze i ryby: zwierzęta|Ryba ucieka, wieloryb śpiewa, a krab mija rozgwiazdę.
+Morze i ryby: na plaży|Morze szumi, fala zmywa piasek i niesie muszlę.
+Morze i ryby: w wodzie|Morze jest spokojne. Pływam blisko brzegu. Ryba wyskoczyła z wody. Fala niesie mnie do plaży. Woda jest słona i chłodna.
+Morze i ryby: ryby|Śledź i dorsz żyją w morzu, a karp w stawie.

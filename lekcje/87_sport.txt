@@ -1,4 +1,4 @@
-Sport: dyscypliny|piłka nożna piłka nożna piłka nożna koszykówka koszykówka koszykówka lekkoatletyka lekkoatletyka lekkoatletyka pływanie pływanie pływanie narciarstwo narciarstwo narciarstwo szachy szachy szachy
-Sport: czasowniki sportowe|Biegam codziennie rano. Biegam codziennie rano. Gramy w piłkę w parku. Gramy w piłkę w parku. Pływam w basenie. Pływam w basenie.
-Sport: nazwy boisk i obiektów|boisko boisko basen basen stadion stadion siłownia siłownia tor tor kort kort hala sportowa hala sportowa
-Sport: wyniki i cele|Mój cel to 5 kilometrów. Mój cel to 5 kilometrów. Wynik meczu to 2:1. Wynik meczu to 2:1. Trenuję trzy razy w tygodniu. Trenuję trzy razy w tygodniu.
+Sport: dyscypliny|Piłka nożna ma najwięcej kibiców. Koszykówka wymaga skoczności, a lekkoatletyka wytrzymałości. Pływanie wzmacnia plecy. Narciarstwo to sport zimowy. Szachy ćwiczą pamięć i cierpliwość.
+Sport: czasowniki sportowe|Biegam codziennie rano. Gramy w piłkę w parku. Pływam w basenie. Ona skacze w dal. Oni rzucają do kosza. Wy jeździcie na nartach.
+Sport: nazwy boisk i obiektów|Boisko jest za szkołą, a basen obok stadionu. Siłownia działa do nocy. Tor, kort i hala sportowa są w remoncie.
+Sport: wyniki i cele|Mój cel to 5 kilometrów. Wynik meczu to 2:1. Trenuję trzy razy w tygodniu. Wczoraj przebiegłem 3 kilometry w 18 minut. Medal dostała nasza drużyna.

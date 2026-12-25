@@ -98,18 +98,15 @@ def test_pozycja_bez_metody_jest_pomijana():
 
 
 def test_okno_programu_bierze_numery_z_menu():
-    """Po P32 okno bierze menu stąd."""
+    """Okno nie ma własnych numerów."""
     import okno as okno_mod
-    if getattr(okno_mod, "menu", None) is not menu:
-        pytest.skip("okno.py nie używa jeszcze menu.py (zadanie P32)")
+    assert okno_mod.menu is menu
     for nazwa in menu.__all__:
         assert getattr(okno_mod, nazwa) == getattr(menu, nazwa)
 
 
 def test_kazda_pozycja_menu_ma_metode_w_programie():
-    """Po P20 wszystkie funkcje są gotowe, więc żadnej nie może brakować."""
+    """Pozycja bez metody znika z menu bez śladu, więc żadnej nie może brakować."""
     import okno as okno_mod
-    if not hasattr(okno_mod, "OknaDodatkowe"):
-        pytest.skip("menu jest pełne dopiero po P20")
     for _, _, metoda in pozycje():
         assert callable(getattr(okno_mod.GlowneOkno, metoda)), metoda

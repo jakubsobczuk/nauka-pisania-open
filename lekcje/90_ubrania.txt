@@ -1,4 +1,4 @@
-Ubrania: części ubrania|koszula koszula koszula spodnie spodnie spodnie sweter sweter sweter kurtka kurtka kurtka buty buty buty czapka czapka czapka
-Ubrania: kolory i materiały|Ta koszula jest biała. Ta koszula jest biała. Sweter jest wełniany. Sweter jest wełniany. Buty są skórzane. Buty są skórzane.
-Ubrania: rozmiary|Rozmiar M. Rozmiar M. Rozmiar 42. Rozmiar 42. Buty w rozmiarze 39. Buty w rozmiarze 39.
-Ubrania: zdania o ubraniach|Zakładam kurtkę, bo jest zimno. Zakładam kurtkę, bo jest zimno. Składam ubrania do szafy. Składam ubrania do szafy. Kupuję nowe buty. Kupuję nowe buty.
+Ubrania: części ubrania|Koszula wisi w szafie, a spodnie leżą na krześle. Do kurtki pasuje ciepły sweter. Buty stoją przy drzwiach. Czapka jest w kieszeni.
+Ubrania: kolory i materiały|Ta koszula jest biała. Sweter jest wełniany. Buty są skórzane. Czapka ma miękkie futerko. Jedwabny szal jest śliski i lekki.
+Ubrania: rozmiary|Rozmiar M jest dobry. Spodnie mają rozmiar 42, a buty 39. Ta kurtka jest za duża o numer.
+Ubrania: zdania o ubraniach|Zakładam kurtkę, bo jest zimno. Składam ubrania do szafy. Kupuję nowe buty. Prasuję koszulę na jutro. Guzik się urwał, więc szukam igły i nici.

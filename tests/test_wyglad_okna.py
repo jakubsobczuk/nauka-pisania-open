@@ -14,10 +14,6 @@ import logika
 import motyw
 import okno as okno_mod
 
-pytestmark = pytest.mark.skipif(
-    not hasattr(okno_mod.GlowneOkno, "zastosuj_wyglad"),
-    reason="wygląd nie jest jeszcze wpięty do okno.py (zadanie W1)")
-
 
 @pytest.fixture(scope="module")
 def app():
@@ -117,11 +113,11 @@ def test_zmiana_wygladu_nie_przerywa_pisania(otworz):
     okno = otworz()
     poczatek = okno.aktualny_wzor[:4]
     okno.wejscie.SetValue(poczatek)
-    start = okno.start_casu
+    start = okno.cwiczenie.start
     menu(okno, okno_mod.ID_WIEKSZE)
     menu(okno, okno_mod.ID_MOTYWY + 3)
     assert okno.wejscie.GetValue() == poczatek
-    assert okno.start_casu == start
+    assert okno.cwiczenie.start == start
 
 
 def test_podglad_idzie_za_pisaniem(otworz):

@@ -1,4 +1,4 @@
-Zwierzęta: domowe|pies pies pies kot kot kot królik królik królik chomik chomik chomik papuga papuga papuga kanarek kanarek kanarek
-Zwierzęta: dzikie|wilk wilk niedźwiedź niedźwiedź lis lis jeleń jeleń sarna sarna dzik dzik
-Zwierzęta: ptaki|sikorka sikorka dzięcioł dzięcioł bocian bocian wróbel wróbel jastrząb jastrząb sowa sowa
-Zwierzęta: zdania o zwierzętach|Kot śpi na kanapie. Kot śpi na kanapie. Pies biega po lesie. Pies biega po lesie. Ptaki świergocą rano. Ptaki świergocą rano.
+Zwierzęta: domowe|Pies pilnuje domu, a kot łapie myszy. Królik chrupie marchew. Chomik biega w kółku. Papuga gada, a kanarek śpiewa.
+Zwierzęta: dzikie|Wilk i niedźwiedź żyją w lesie. Lis goni zająca. Jeleń, sarna i dzik śpią.
+Zwierzęta: ptaki|Sikorka i wróbel jedzą ziarno. Dzięcioł stuka, bocian klekocze, jastrząb krąży, a sowa śpi.
+Zwierzęta: zdania o zwierzętach|Kot śpi na kanapie. Pies biega po lesie. Ptaki świergocą rano. Koń skubie trawę na łące. Jeż zwija się w kulkę. Żółw idzie powoli.

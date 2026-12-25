@@ -10,8 +10,10 @@ ustawień (ostatnia_lekcja itp.).
 
 import wx
 
+import glosy
 import logika
 import motyw
+import mowa_publiczna
 import przewijanie
 import ustawienia as ust
 import wyglad_dialogu
@@ -48,6 +50,13 @@ class UstawieniaOkno(wx.Dialog):
         # Etykieta tuż przed polem, bo z niej NVDA bierze nazwę.
         etykieta_ogl = wx.StaticText(panel, label="Co mówić podczas pisania:")
         self.oglaszanie_wybor = wx.Choice(panel, choices=[n for _, n in OGLASZANIE])
+        etykieta_glosu = wx.StaticText(panel, label="Głos, gdy NVDA nie działa:")
+        self.glosy = [("", "Automatycznie, polski")] + [
+            (g.ident, g.nazwa) for g in glosy.spis()]
+        self.glos_wybor = wx.Choice(panel, choices=[n for _, n in self.glosy])
+        etykieta_tempa = wx.StaticText(panel, label="Tempo mowy, gdy NVDA nie działa:")
+        self.tempo_wybor = wx.Choice(panel, choices=[t[1] for t in glosy.TEMPA])
+        self.posluchaj_btn = wx.Button(panel, label="&Posłuchaj tego głosu")
         etykieta_motywu = wx.StaticText(panel, label="Kolory:")
         self.motyw_wybor = wx.Choice(panel, choices=[n for _, n in motyw.NAZWY])
         etykieta_skali = wx.StaticText(panel, label="Wielkość czcionki:")
@@ -71,6 +80,8 @@ class UstawieniaOkno(wx.Dialog):
                           self.mowa_check, self.ignoruj_check,
                           self.ekran_startowy_check, self.wizualna_klawiatura_check,
                          self.tryb_radio, etykieta_ogl, self.oglaszanie_wybor,
+                         etykieta_glosu, self.glos_wybor, etykieta_tempa,
+                         self.tempo_wybor, self.posluchaj_btn,
                          etykieta_motywu, self.motyw_wybor, etykieta_skali,
                          self.skala_wybor, etykieta_celu, self.cel_wybor):
             main_sizer.Add(kontrolka, 0, wx.ALL | wx.EXPAND, 6)
@@ -86,6 +97,7 @@ class UstawieniaOkno(wx.Dialog):
 
         self.zapisz_btn.Bind(wx.EVT_BUTTON, self._zapisz)
         self.anuluj_btn.Bind(wx.EVT_BUTTON, self._anuluj)
+        self.posluchaj_btn.Bind(wx.EVT_BUTTON, self.posluchaj)
 
     def _wypelnij(self, ustawienia):
         """Ustawia kontrolki ze słownika ustawień; brak klucza -> domyślny."""
@@ -99,6 +111,11 @@ class UstawieniaOkno(wx.Dialog):
         self.tryb_radio.SetSelection(TRYBY.index(ustawienia["domyslny_tryb"]))
         self.oglaszanie_wybor.SetSelection(
             [k for k, _ in OGLASZANIE].index(ustawienia["oglaszanie"]))
+        idents = [ident for ident, _ in self.glosy]
+        glos = ustawienia["glos_windows"]
+        self.glos_wybor.SetSelection(idents.index(glos) if glos in idents else 0)
+        self.tempo_wybor.SetSelection(
+            [t[0] for t in glosy.TEMPA].index(ustawienia["tempo_mowy"]))
         self.motyw_wybor.SetSelection(
             [k for k, _ in motyw.NAZWY].index(ustawienia["motyw"]))
         self.skala_wybor.SetSelection(SKALE.index(ustawienia["skala"]))
@@ -116,10 +133,24 @@ class UstawieniaOkno(wx.Dialog):
             "wizualna_klawiatura": self.wizualna_klawiatura_check.GetValue(),
             "domyslny_tryb": TRYBY[self.tryb_radio.GetSelection()],
             "oglaszanie": OGLASZANIE[self.oglaszanie_wybor.GetSelection()][0],
+            "glos_windows": self.glosy[self.glos_wybor.GetSelection()][0],
+            "tempo_mowy": glosy.TEMPA[self.tempo_wybor.GetSelection()][0],
             "motyw": motyw.NAZWY[self.motyw_wybor.GetSelection()][0],
             "skala": SKALE[self.skala_wybor.GetSelection()],
             "cel_minut": ust.CELE_MINUT[self.cel_wybor.GetSelection()],
         }
+
+    def posluchaj(self, event=None):
+        """Próbka wybranego głosu, także wtedy, gdy działa NVDA."""
+        wybrane = self.odczytaj()
+        try:
+            # W polu obiektu, bo mowa trwa jeszcze po wyjściu z tej funkcji.
+            self.probka = mowa_publiczna.sapi(
+                wybrane["glos_windows"], wybrane["tempo_mowy"])
+            self.probka.output(glosy.PROBKA, interrupt=True)
+        except Exception:  # com_error: brak głosów albo urządzenia dźwiękowego
+            wx.MessageBox("Nie udało się użyć tego głosu. Sprawdź, czy dźwięk "
+                          "w Windows działa.", "Ustawienia", wx.OK, self)
 
     def zapisz(self):
         """Zapisuje ustawienia i woła callback; działa też dla P15."""

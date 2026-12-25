@@ -1,4 +1,4 @@
-"""Okno „Znajdź lekcję”: lista lekcji z filtrem i stanem każdej z nich.
+"""Okno „Znajdź lekcję”: lista z poziomem, tematem i stanem każdej lekcji.
 
 Okno niczego samo nie uruchamia: po zamknięciu program czyta atrybut
 wybrana (nazwa lekcji albo None).
@@ -11,9 +11,12 @@ import wx
 import plan_nauki
 import statystyki
 import wyglad_dialogu
+from kategorie import MOJE
 
 PRZERWA_MS = 600  # tyle ciszy w polu, zanim padnie liczba znalezionych
 BRAK = "Nie ma takiej lekcji."
+WSZYSTKIE_POZIOMY = "Wszystkie poziomy"
+WSZYSTKIE_TEMATY = "Wszystkie tematy"
 ZALICZONA = ". Zaliczona"
 
 
@@ -55,15 +58,25 @@ def _uprosc(tekst):
                    if not unicodedata.combining(z)).replace("ł", "l")
 
 
-def filtruj(spis, szukane, tylko_nowe):
+def filtruj(spis, szukane, tylko_nowe, dzial=None, poziom=None, temat=None):
     """Pozycje, których nazwa zawiera każde z wpisanych słów.
 
-    tylko_nowe: bez zaliczonych. Kolejność lekcji się nie zmienia.
+    tylko_nowe: bez zaliczonych. dzial(nazwa) zwraca (poziom, temat), a None
+    zamiast poziomu lub tematu znaczy: wszystkie. Kolejność się nie zmienia.
     """
     slowa = _uprosc(szukane).split()
     return [(nazwa, tekst) for nazwa, tekst in spis
             if all(s in _uprosc(nazwa) for s in slowa)
-            and not (tylko_nowe and tekst.startswith(nazwa + ZALICZONA))]
+            and not (tylko_nowe and tekst.startswith(nazwa + ZALICZONA))
+            and (poziom is None or dzial(nazwa)[0] == poziom)
+            and (temat is None or dzial(nazwa)[1] == temat)]
+
+
+def tematy(nazwy, dzial, poziom=None):
+    """Tematy poziomu w kolejności kursu, a wszystkich poziomów alfabetycznie."""
+    wynik = list(dict.fromkeys(dzial(n)[1] for n in nazwy
+                               if poziom in (None, dzial(n)[0])))
+    return wynik if poziom else sorted(wynik, key=_uprosc)
 
 
 def zdanie_o_wyniku(widoczne):
@@ -81,16 +94,24 @@ class OknoSpisuLekcji(wx.Dialog):
     """Użycie: with OknoSpisuLekcji(...) as o: o.ShowModal(); o.wybrana"""
 
     def __init__(self, rodzic, powiedz, historia, lekcje, biezaca=None,
-                 wyglad=None):
+                 wyglad=None, dzial=lambda nazwa: (MOJE, MOJE)):
         super().__init__(rodzic, title="Znajdź lekcję",
                          style=wx.DEFAULT_DIALOG_STYLE | wx.RESIZE_BORDER)
         self.powiedz = powiedz
         self.spis = pozycje(historia, lekcje)
+        self.dzial = dzial
         self.widoczne = []
         self.wybrana = None
         # Etykieta musi powstać przed polem: z niej NVDA bierze nazwę.
         etykieta_szukania = wx.StaticText(self, label="Szukaj:")
         self.szukaj = wx.TextCtrl(self)
+        etykieta_poziomu = wx.StaticText(self, label="Poziom:")
+        self.poziom = wx.Choice(self, choices=[WSZYSTKIE_POZIOMY] + list(
+            dict.fromkeys(dzial(nazwa)[0] for nazwa, _ in self.spis)))
+        etykieta_tematu = wx.StaticText(self, label="Temat:")
+        self.temat = wx.Choice(self)
+        self.poziom.SetSelection(0)
+        self._wypelnij_tematy()
         self.tylko_nowe = wx.CheckBox(self, label="Tylko niezaliczone")
         etykieta_listy = wx.StaticText(self, label="Lekcje:")
         self.lista = wx.ListBox(self, style=wx.LB_SINGLE | wx.LB_HSCROLL)
@@ -103,6 +124,14 @@ class OknoSpisuLekcji(wx.Dialog):
         uklad = wx.BoxSizer(wx.VERTICAL)
         uklad.Add(etykieta_szukania, 0, wx.LEFT | wx.TOP, 8)
         uklad.Add(self.szukaj, 0, wx.EXPAND | wx.ALL, 8)
+        siatka = wx.FlexGridSizer(2, 8, 8)
+        siatka.AddGrowableCol(1)
+        for etykieta, wybor in ((etykieta_poziomu, self.poziom),
+                                (etykieta_tematu, self.temat)):
+            wybor.SetMinSize(self.FromDIP(wx.Size(200, -1)))
+            siatka.Add(etykieta, 0, wx.ALIGN_CENTER_VERTICAL)
+            siatka.Add(wybor, 0, wx.EXPAND)
+        uklad.Add(siatka, 0, wx.EXPAND | wx.LEFT | wx.RIGHT | wx.BOTTOM, 8)
         uklad.Add(self.tylko_nowe, 0, wx.LEFT | wx.BOTTOM, 8)
         uklad.Add(etykieta_listy, 0, wx.LEFT, 8)
         uklad.Add(self.lista, 1, wx.EXPAND | wx.ALL, 8)
@@ -115,6 +144,8 @@ class OknoSpisuLekcji(wx.Dialog):
         self.Bind(wx.EVT_TIMER, self._powiedz_wynik, self.zegar)
         self.szukaj.Bind(wx.EVT_TEXT, self._zmiana_filtra)
         self.szukaj.Bind(wx.EVT_KEY_DOWN, self._klawisz_w_polu)
+        self.poziom.Bind(wx.EVT_CHOICE, self._zmiana_poziomu)
+        self.temat.Bind(wx.EVT_CHOICE, self._zmiana_filtra)
         self.tylko_nowe.Bind(wx.EVT_CHECKBOX, self._zmiana_filtra)
         self.zacznij_btn.Bind(wx.EVT_BUTTON, self.zacznij)
         self.zamknij_btn.Bind(wx.EVT_BUTTON, self.zamknij)
@@ -127,8 +158,9 @@ class OknoSpisuLekcji(wx.Dialog):
 
     def _odswiez(self, zaznacz=None):
         """Lista według filtra; zaznacza lekcję `zaznacz`, jeśli ją widać."""
-        self.widoczne = filtruj(self.spis, self.szukaj.GetValue(),
-                                self.tylko_nowe.GetValue())
+        self.widoczne = filtruj(
+            self.spis, self.szukaj.GetValue(), self.tylko_nowe.GetValue(),
+            self.dzial, self._wybrany(self.poziom), self._wybrany(self.temat))
         self.lista.Freeze()  # bez tego 500 pozycji wypełnia się 2 sekundy
         self.lista.Set([tekst for _, tekst in self.widoczne])
         self.lista.Thaw()
@@ -138,6 +170,21 @@ class OknoSpisuLekcji(wx.Dialog):
             self.lista.SetSelection(numer)
             self.lista.EnsureVisible(numer)
         self.zacznij_btn.Enable(bool(self.widoczne))
+
+    @staticmethod
+    def _wybrany(lista):
+        """Pierwsza pozycja listy znaczy „wszystkie”, czyli None."""
+        return lista.GetStringSelection() if lista.GetSelection() > 0 else None
+
+    def _wypelnij_tematy(self):
+        self.temat.Set([WSZYSTKIE_TEMATY] + tematy(
+            [nazwa for nazwa, _ in self.spis], self.dzial,
+            self._wybrany(self.poziom)))
+        self.temat.SetSelection(0)
+
+    def _zmiana_poziomu(self, event=None):
+        self._wypelnij_tematy()
+        self._zmiana_filtra()
 
     def _zaznaczona(self):
         numer = self.lista.GetSelection()

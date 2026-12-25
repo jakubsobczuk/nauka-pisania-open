@@ -1,4 +1,4 @@
-Transport i komunikacja: środki transportu|tramwaj tramwaj metro metro taksówka taksówka motocykl motocykl hulajnoga hulajnoga prom prom
-Transport i komunikacja: na lotnisku|paszport paszport bilet bilet walizka walizka bramka bramka odprawa odprawa samolot samolot
-Transport i komunikacja: w mieście|Autobus jedzie. Autobus jedzie. Gdzie jest przystanek? Gdzie jest przystanek? Jadę tramwajem. Jadę tramwajem.
-Transport i komunikacja: znaki i sygnały|Światło jest czerwone. Światło jest czerwone. Czekam na zielone. Czekam na zielone. Uważaj na drogę. Uważaj na drogę.
+Transport i komunikacja: środki transportu|Tramwaj i metro jeżdżą często. Taksówka czeka, motocykl warczy, hulajnoga stoi, a prom płynie.
+Transport i komunikacja: na lotnisku|Paszport i bilet mam w kieszeni. Przy odprawie oddaję walizkę. Za bramką czeka samolot.
+Transport i komunikacja: w mieście|Gdzie jest przystanek? Jadę tramwajem do centrum. Autobus spóźnia się pięć minut. Kasuję bilet i siadam.
+Transport i komunikacja: znaki i sygnały|Światło jest czerwone. Czekam na zielone. Uważaj na drogę. Sygnał dźwiękowy mówi, że można przejść. Rowerzysta dzwoni.

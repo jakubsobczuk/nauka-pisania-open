@@ -1,4 +1,4 @@
-Czyny dnia: poranek|Budzik dzwoni o siódmej. Budzik dzwoni o siódmej. Wstaję i myję twarz. Wstaję i myję twarz. Śniadanie jest gotowe. Śniadanie jest gotowe.
-Czyny dnia: dzień w szkole|Dzwonek woła do klasy. Dzwonek woła do klasy. Piszę w zeszycie. Piszę w zeszycie. Na przerwie biegam na dwór. Na przerwie biegam na dwór.
-Czyny dnia: wieczór|Kolacja pachnie pyszną zupą. Kolacja pachnie pyszną zupą. Czytam książkę przed snem. Czytam książkę przed snem. Myję zęby i idę spać. Myję zęby i idę spać.
-Czyny dnia: weekend|W sobotę idę do sklepu. W sobotę idę do sklepu. W niedzielę odpoczywam w domu. W niedzielę odpoczywam w domu. Wieczorem oglądam film. Wieczorem oglądam film.
+Codzienne czynności: poranek|Budzik dzwoni o siódmej. Wstaję i myję twarz. Śniadanie jest gotowe. Parzę herbatę i pakuję plecak. Wychodzę z domu przed ósmą.
+Codzienne czynności: dzień w szkole|Dzwonek woła do klasy. Piszę w zeszycie. Na przerwie wychodzę na dwór. Po lekcjach idę na obiad. Odrabiam zadania w świetlicy.
+Codzienne czynności: wieczór|Kolacja pachnie świeżym chlebem. Czytam książkę przed snem. Myję zęby i idę spać. Gaszę lampkę i nastawiam budzik. W domu robi się zupełnie cicho.
+Codzienne czynności: weekend|W sobotę idę do sklepu. W niedzielę odpoczywam w domu. Wieczorem oglądam film. Dzwonię do przyjaciół i planuję wycieczkę. Poniedziałek przychodzi za szybko.

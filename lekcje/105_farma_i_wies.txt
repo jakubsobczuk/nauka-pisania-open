@@ -1,4 +1,4 @@
-Farma i wieś: zwierzęta|krowa krowa świnia świnia owca owca kura kura koza koza kogut kogut
-Farma i wieś: na polu|pszenica pszenica ziemniak ziemniak marchew marchew burak burak kukurydza kukurydza
-Farma i wieś: zabudowania|stodoła stodoła obora obora kurnik kurnik studnia studnia chlew chlew
-Farma i wieś: w zdaniach|Jadę do wsi do babci. Jadę do wsi do babci. Krowa pasie się na łące. Krowa pasie się na łące. Zbieram jajka do koszyka. Zbieram jajka do koszyka.
+Farma i wieś: zwierzęta|Krowa i koza dają mleko, owca wełnę, kura jajka, a kogut budzi wieś.
+Farma i wieś: na polu|Pszenica złoci się w lipcu. Kukurydza jest wysoka. Burak i marchew rosną w rzędach.
+Farma i wieś: zabudowania|Siano leży w stodole, krowy stoją w oborze, a kury śpią w kurniku.
+Farma i wieś: w zdaniach|Jadę na wieś do babci. Krowa pasie się na łące. Zbieram jajka do koszyka. Traktor wraca z pola. Wieczorem pijemy świeże mleko na ganku.

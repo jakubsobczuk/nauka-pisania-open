@@ -10,6 +10,7 @@ import json
 import math
 from pathlib import Path
 
+import glosy
 import odczyt
 
 
@@ -54,6 +55,8 @@ POLA = {
     "mowa": (True, _logiczna, "mówienie komunikatów"),
     "oglaszanie": ("bledy", _wybor("bledy", "znaki", "nic"),
                    "co ogłaszać"),
+    "glos_windows": ("", _napis, "głos bez NVDA"),
+    "tempo_mowy": ("systemowe", _wybor(*[t[0] for t in glosy.TEMPA]), "tempo mowy"),
     "domyslny_tryb": (0, _wybor(0, 60, 120), "domyślny tryb"),
     "ekran_startowy": (True, _logiczna, "ekran startowy"),
     "wizualna_klawiatura": (True, _logiczna, "wizualna klawiatura"),

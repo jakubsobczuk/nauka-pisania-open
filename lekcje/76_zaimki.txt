@@ -1,5 +1,5 @@
-Zaimki: osobowe|ja ja ty ty on on ona ona ono ono my my wy wy oni oni one one
-Zaimki: dzierżawcze|mój mój twój twój swój swój nasz nasz wasz wasz ich ich
-Zaimki: wskaźniki|ten ten ta ta to to tamten tamten tamta tamta tamto tamto
-Zaimki: pytające|kto kto co co który który czyj czyj gdzie gdzie dokąd dokąd kiedy kiedy
-Zaimki: nieokreślone|ktoś ktoś coś coś kilka kilka dużo dużo mało mało wiele wiele
+Zaimki: osobowe|Ja piszę, ty czytasz, on śpi, ona gra, a oni i one idą.
+Zaimki: dzierżawcze|To mój kot, twój pies, nasz ogród, wasz dom i ich auto.
+Zaimki: wskaźniki|Ten stół, ta lampa, to krzesło, tamten dom i tamta ulica.
+Zaimki: pytające|Kto dzwoni? Co słychać? Czyj to klucz? Dokąd idziesz? Kiedy wrócisz?
+Zaimki: nieokreślone|Ktoś zostawił coś na stole. Mam kilka pytań i dużo czasu.

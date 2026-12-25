@@ -34,16 +34,13 @@ def test_nowe_kategorie_sa_jeden_spolyty_blok():
         assert pierwsza[-1] < druga[0], "kategorie nie idą po sobie"
 
 
-def test_nowe_kategorie_sa_pomiedzy_zyciem_a_finalem():
+def test_nowe_kategorie_sa_po_znakach_specjalnych_a_przed_dlugimi_tekstami():
     nazwy = nazwy_lekcji()
-    ostatnie_zycia = max(i for i, n in enumerate(nazwy)
-                         if n.startswith("Z życia"))
-    pierwszy_finał = min(i for i, n in enumerate(nazwy)
-                         if n.startswith("Finał"))
+    znaki = nazwy.index("Powtórka znaków specjalnych")
+    dlugie = min(i for i, n in enumerate(nazwy) if n.startswith("Z życia"))
     for kat in KATEGORIE:
         idx = _pozycje_kategorii(kat)
-        assert ostatnie_zycia < idx[0]
-        assert idx[-1] < pierwszy_finał
+        assert znaki < idx[0] and idx[-1] < dlugie
 
 
 def test_kody_pocztowe_maja_format_dd_ddd():

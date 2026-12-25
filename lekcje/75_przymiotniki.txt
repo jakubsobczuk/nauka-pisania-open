@@ -1,5 +1,5 @@
-Przymiotniki: rodzaje|duży kot duży kot duży kot duża kotka duża kotka duża kotka duże koty duże koty duże koty
-Przymiotniki: liczby|jeden duży kot jeden duży kot dwa duże koty dwa duże koty
-Przymiotniki: stopień wyższy|szybki szybszy szybki szybszy mądry mądrzejszy mądry mądrzejszy wysoki wyższy wysoki wyższy
-Przymiotniki: miejsce w zdaniu|duży dom duży dom dom duży dom duży mała kotka mała kotka kotka mała kotka mała
-Przymiotniki: końcówki żeńskie|wysoki wysoka wysoki wysoka łagodny łagodna łagodny łagodna miły miła miły miła piękny piękna piękny piękna dobry dobra dobry dobra
+Przymiotniki: rodzaje|Duży kot śpi, duża kotka je, a duże koty biegają. Mały pies, mała mysz, małe myszy.
+Przymiotniki: liczby|Jeden duży kot, dwa duże koty, pięć dużych kotów.
+Przymiotniki: stopień wyższy|Zając jest szybki, a pies szybszy. Ola jest mądra, Ewa mądrzejsza. Dąb jest wyższy.
+Przymiotniki: miejsce w zdaniu|Stoi tu duży dom. Ten dom jest duży. Mała kotka śpi. Ta kotka jest mała.
+Przymiotniki: końcówki żeńskie|Wysoki brat i wysoka siostra. Łagodny pies i łagodna kotka. Miły dzień i miła noc. Piękny ogród i piękna róża. Dobry obiad i dobra zupa.

@@ -1,4 +1,4 @@
-Bezpieczeństwo: w domu|klucz klucz zamek zamek czujnik dymu czujnik dymu apteczka apteczka
-Bezpieczeństwo: na ulicy|Patrz w lewo i w prawo. Patrz w lewo i w prawo. Nie biegaj przez ulicę. Nie biegaj przez ulicę. Czekaj na sygnał. Czekaj na sygnał.
-Bezpieczeństwo: numery alarmowe|Numer 112. Numer 112. Numer 999. Numer 999. Numer 998. Numer 998. Numer 997. Numer 997.
-Bezpieczeństwo: w szkole|ćwiczenia ćwiczenia ewakuacja ewakuacja kontrola kontrola miejsce zbiórki miejsce zbiórki
+Bezpieczeństwo: w domu|Klucz jest w zamku, czujnik dymu w kuchni, a apteczka w łazience.
+Bezpieczeństwo: na ulicy|Zatrzymaj się przed jezdnią. Posłuchaj, czy nic nie jedzie. Czekaj na sygnał. Nie biegaj przez ulicę. Po zmroku noś odblask.
+Bezpieczeństwo: numery alarmowe|Numer 112 działa w całej Unii. Pogotowie to 999, straż pożarna 998, a policja 997.
+Bezpieczeństwo: w szkole|Dziś są ćwiczenia: ewakuacja całej szkoły. Miejsce zbiórki to boisko, potem kontrola obecności.

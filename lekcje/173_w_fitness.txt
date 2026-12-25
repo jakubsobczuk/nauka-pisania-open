@@ -1,4 +1,4 @@
-W fitness: zapisy|Decyduję się zapisać do klubu fitness. Pani w recepcji zakłada mi kartę. Dostaję kluczyk do szafki.
-W fitness: rozgrzewka|Trener prowadzi grupową rozgrzewkę. Skaczę wolno skakanką przy ławce. Rozciągam mięśnie nóg przy poręczy.
-W fitness: trening|Ćwiczę przysiady z wolnymi ciężarami. Trener poprawia moją postawę przy ławce. Potem odpoczywam dwie minuty na ławce.
-W fitness: powrót|Po miesiącu mam więcej siły w rękach. Pani z recepcji mówi mi dzień dobry. Trener układa nowy plan na przyszły miesiąc.
+W klubie fitness: zapisy|Decyduję się zapisać do klubu fitness. Pani w recepcji zakłada mi kartę. Dostaję kluczyk do szafki.
+W klubie fitness: rozgrzewka|Trener prowadzi grupową rozgrzewkę. Skaczę wolno skakanką przy ławce. Rozciągam mięśnie nóg przy poręczy.
+W klubie fitness: trening|Ćwiczę przysiady z wolnymi ciężarami. Trener poprawia moją postawę przy ławce. Potem odpoczywam dwie minuty na ławce.
+W klubie fitness: powrót|Po miesiącu mam więcej siły w rękach. Pani z recepcji mówi mi dzień dobry. Trener układa nowy plan na przyszły miesiąc.

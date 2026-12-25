@@ -1,5 +1,5 @@
-Czasowniki: czas przeszły|pisał pisał pisał pisała pisała pisała pisało pisało pisało pisali pisali pisali
-Czasowniki: czas teraźniejszy|piszę piszę piszesz piszesz pisze pisze piszemy piszemy
-Czasowniki: czas przyszły|będę pisał będę pisał będziesz pisała będziesz pisała będziemy pisać będziemy pisać
-Czasowniki: przeczenie|Nie piszę. Nie piszę. Nie pisałem. Nie pisałem. Nie będę pisał. Nie będę pisał.
-Czasowniki: pytanie|Czy piszesz? Czy piszesz? Czy piszesz? Czy pisałeś? Czy pisałeś? Czy pisałeś?
+Czasowniki: czas przeszły|Tomek pisał list, Ola pisała wiersz, dziecko pisało kredą, a rodzice pisali kartki.
+Czasowniki: czas teraźniejszy|Teraz ja piszę, ty piszesz, ona pisze, a razem piszemy.
+Czasowniki: czas przyszły|Jutro będę pisał list. Ty będziesz pisała wiersz. Potem będziemy pisać pocztówki.
+Czasowniki: przeczenie|Nie piszę dziś listu. Nie pisałem go wczoraj. Jutro też nie będę pisał.
+Czasowniki: pytanie|Czy piszesz teraz list? Czy pisałeś już do babci? Czy napiszesz do mnie jutro?

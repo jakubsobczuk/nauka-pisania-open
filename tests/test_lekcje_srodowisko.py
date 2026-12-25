@@ -5,7 +5,7 @@ import lekcje
 
 
 def _teksty_srodowiska():
-    return [t for n, t in lekcje.LEKCJE if n.startswith("Środowisko przyrody: ")]
+    return [t for n, t in lekcje.LEKCJE if n.startswith("Środowisko: ")]
 
 
 def test_kategoria_srodowisko_ma_lekcje():
@@ -14,13 +14,13 @@ def test_kategoria_srodowisko_ma_lekcje():
 
 def test_kazda_lekcja_nazywa_sie_z_kategorii():
     for nazwa, _ in lekcje.LEKCJE:
-        if nazwa.startswith("Środowisko przyrody: "):
+        if nazwa.startswith("Środowisko: "):
             assert nazwa.split(": ", 1)[1].strip(), nazwa
 
 
 def test_lekcje_srodowiska_sa_czytelne():
     for nazwa, tekst in lekcje.LEKCJE:
-        if nazwa.startswith("Środowisko przyrody: "):
+        if nazwa.startswith("Środowisko: "):
             assert 10 <= len(tekst) <= 400, nazwa
             assert "|" not in tekst, nazwa
             assert "  " not in tekst, nazwa

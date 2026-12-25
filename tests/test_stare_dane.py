@@ -1,9 +1,7 @@
-"""K41: dane zapisane dzisiejszym programem czytane przez program po kolejce.
+"""Dane zapisane dawną wersją czytane przez dzisiejszy program.
 
-Wzory mają format programu z 22.12 (przed kolejką), więc test nie zależy od
-starej wersji. Bez okien na ekranie, mowy i dźwięku. Inny folder programu:
-zmienna KOPIA. Testy okna czekają na całą kolejkę (@po_kolejce); wady z
-RAPORT-PRZEGLAD.md, dział "Stare dane", naprawiło P53.
+Wzory mają format programu z 22.12.2026, więc test nie zależy od starej wersji. Bez okien na ekranie, mowy i dźwięku. Inny folder programu:
+zmienna KOPIA.
 """
 
 import collections
@@ -22,18 +20,11 @@ import wx  # noqa: E402
 import dzwieki  # noqa: E402
 import lekcje  # noqa: E402
 import logika  # noqa: E402
-import menu  # noqa: E402
 import moje_lekcje  # noqa: E402
 import motyw  # noqa: E402
 import okno as m  # noqa: E402
 import osiagniecia  # noqa: E402
 import plan_nauki  # noqa: E402
-
-# Okno sprawdzamy dopiero, gdy program ma już całą kolejkę.
-po_kolejce = pytest.mark.skipif(
-    not all(hasattr(m.GlowneOkno, pozycja[2])
-            for _, pozycje in menu.MENU for pozycja in pozycje if pozycja),
-    reason="kolejka jeszcze nie jest cała w tym folderze")
 
 
 # Dzisiejsze lekcje: nazwa i długość. Sześć pierwszych zmienia nazwę albo
@@ -90,6 +81,12 @@ PLIKI = {
 class Mowca:
     def powiedz(self, tekst, przerwij=True):
         MOWA.append(tekst)
+
+    def glos_windows(self):
+        return None
+
+    def odswiez(self):
+        pass
 
 
 MOWA = []
@@ -159,7 +156,6 @@ def test_wlasne_lekcje_bez_zmian(dane):
     assert moje_lekcje.wczytaj(dane / "moje_lekcje.txt") == MOJE_DZIS
 
 
-@po_kolejce
 def test_start_okna_niczego_nie_gubi(dane):
     m.GlowneOkno()
     for nazwa, tresc in PLIKI.items():
@@ -167,7 +163,7 @@ def test_start_okna_niczego_nie_gubi(dane):
             assert (dane / nazwa).read_bytes() == tresc, nazwa
     # Rekord przechodzi pod nową nazwę lekcji, wartości zostają te same.
     assert json.loads((dane / "wyniki.json").read_text(encoding="utf-8")) == {
-        plan_nauki.DAWNE_NAZWY.get(nazwa, nazwa): wynik
+        plan_nauki.nowa_nazwa(nazwa) or nazwa: wynik
         for nazwa, wynik in REKORDY_DZIS.items()}
     po = json.loads((dane / "ustawienia.json").read_text(encoding="utf-8"))
     for klucz, wartosc in USTAWIENIA_DZIS.items():
@@ -176,7 +172,6 @@ def test_start_okna_niczego_nie_gubi(dane):
     assert [n for n, _ in lekcje.LEKCJE[-2:]] == ["Imiona", "Miasta"]
 
 
-@po_kolejce
 def test_start_na_tej_samej_lekcji_co_przed_aktualizacja():
     okno = m.GlowneOkno()
     nazwa = okno.wybor.GetStringSelection()
@@ -195,7 +190,6 @@ USZKODZENIA = {
 }
 
 
-@po_kolejce
 @pytest.mark.parametrize("nazwa", sorted(PLIKI))
 @pytest.mark.parametrize("jak", sorted(USZKODZENIA))
 def test_program_startuje_z_uszkodzonym_plikiem(dane, nazwa, jak):
@@ -205,7 +199,6 @@ def test_program_startuje_z_uszkodzonym_plikiem(dane, nazwa, jak):
     assert okno.komunikat_pole.GetValue()
 
 
-@po_kolejce
 @pytest.mark.parametrize("nazwa", ["ustawienia.json", "wyniki.json"])
 def test_o_uszkodzonym_pliku_slychac(dane, nazwa):
     (dane / nazwa).write_bytes(USZKODZENIA["ucięty"](PLIKI[nazwa]))
@@ -213,7 +206,6 @@ def test_o_uszkodzonym_pliku_slychac(dane, nazwa):
     assert slychac_o_uszkodzeniu()
 
 
-@po_kolejce
 @pytest.mark.parametrize("nazwa", ["ustawienia.json", "wyniki.json"])
 def test_uszkodzony_plik_zostaje_w_kopii(dane, nazwa):
     tresc = USZKODZENIA["ucięty"](PLIKI[nazwa])
@@ -223,7 +215,6 @@ def test_uszkodzony_plik_zostaje_w_kopii(dane, nazwa):
     assert ma_kopie(dane, nazwa, tresc)
 
 
-@po_kolejce
 def test_po_ucietej_historii_nowy_wynik_sie_zapisuje(dane):
     (dane / "wyniki.jsonl").write_bytes(OSTATNIA[:-20])
     assert len(logika.wczytaj_historie()) == DNI - 1
@@ -238,7 +229,6 @@ def test_uciete_wlasne_lekcje_nie_zamieniaja_liter(dane):
     assert moje_lekcje.wczytaj(plik)[0] == MOJE_DZIS[1]
 
 
-@po_kolejce
 @pytest.mark.parametrize("nazwa", sorted(PLIKI))
 def test_plik_z_bom_czyta_sie_w_calosci(dane, nazwa):
     (dane / nazwa).write_bytes(b"\xef\xbb\xbf" + PLIKI[nazwa])
@@ -249,7 +239,6 @@ def test_plik_z_bom_czyta_sie_w_calosci(dane, nazwa):
     m.GlowneOkno()
 
 
-@po_kolejce
 def test_nieznane_pole_zostaje_w_ustawieniach(dane):
     (dane / "ustawienia.json").write_bytes(
         bajty(dict(USTAWIENIA_DZIS, z_przyszlosci=[1, 2])))
@@ -258,7 +247,6 @@ def test_nieznane_pole_zostaje_w_ustawieniach(dane):
     assert po["z_przyszlosci"] == [1, 2] and po["skala"] == 150
 
 
-@po_kolejce
 def test_ustawienie_spoza_listy_nie_rusza_pozostalych(dane):
     (dane / "ustawienia.json").write_bytes(
         bajty(dict(USTAWIENIA_DZIS, motyw="różowy")))
@@ -268,7 +256,6 @@ def test_ustawienie_spoza_listy_nie_rusza_pozostalych(dane):
     assert u["skala"] == 150 and u["cel_minut"] == 20
 
 
-@po_kolejce
 def test_o_zlym_ustawieniu_slychac(dane):
     (dane / "ustawienia.json").write_bytes(
         bajty(dict(USTAWIENIA_DZIS, motyw="różowy")))
@@ -278,7 +265,6 @@ def test_o_zlym_ustawieniu_slychac(dane):
 
 # 3. Droga powrotna: to, co zapisuje nowa wersja, przeczyta dzisiejsza
 
-@po_kolejce
 def test_nowe_pliki_maja_dzisiejszy_ksztalt(dane):
     okno = m.GlowneOkno()
     dopisz_lekcje(okno)
