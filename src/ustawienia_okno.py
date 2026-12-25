@@ -28,6 +28,7 @@ class UstawieniaOkno(wx.Dialog):
         # style dialogu, nie ramy: Escape zamyka, brak paska powiększania
         super().__init__(parent, style=wx.DEFAULT_DIALOG_STYLE)
         self.callback = callback
+        self.problemy = []  # zdania o tym, czego nie udało się zapisać
         self.SetTitle("Ustawienia")
         self.SetEscapeId(wx.ID_CANCEL)
         ustawienia, _ = ust.wczytaj(logika.sciezka_ustawien())
@@ -122,7 +123,7 @@ class UstawieniaOkno(wx.Dialog):
 
     def zapisz(self):
         """Zapisuje ustawienia i woła callback; działa też dla P15."""
-        ust.zmien(logika.sciezka_ustawien(), **self.odczytaj())
+        _, self.problemy = ust.zmien(logika.sciezka_ustawien(), **self.odczytaj())
         if self.callback is not None:
             self.callback(self)
 

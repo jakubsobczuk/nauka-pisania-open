@@ -120,12 +120,16 @@ class OknaDodatkowe:
     def przelacz_klawiature(self, event=None):
         u = logika.wczytaj_ustawienia()
         pokaz = not u["wizualna_klawiatura"]
-        ust.zmien(logika.sciezka_ustawien(), wizualna_klawiatura=pokaz)
-        self.zastosuj_wyglad()
-        komunikat = ("Klawiatura na ekranie włączona." if pokaz
-                     else "Klawiatura na ekranie wyłączona.")
-        self.komunikat(komunikat, mow=True)
+        self._zmien_wyglad("Klawiatura na ekranie włączona." if pokaz
+                           else "Klawiatura na ekranie wyłączona.",
+                           wizualna_klawiatura=pokaz)
         self.wejscie.SetFocus()
+
+    def _zmien_wyglad(self, komunikat, **zmiany):
+        """Zapisuje ustawienie i mówi, co się zmieniło albo czemu się nie udało."""
+        _, problemy = ust.zmien(logika.sciezka_ustawien(), **zmiany)
+        self.zastosuj_wyglad()
+        self.komunikat(" ".join(problemy) or komunikat, mow=True)
 
     def przelacz_pelny_ekran(self, event=None):
         """Pełny ekran zachowuje menu i wszystkie skróty klawiaturowe."""
@@ -145,15 +149,11 @@ class OknaDodatkowe:
         krok = {ID_WIEKSZE: 1, ID_MNIEJSZE: -1}.get(event.GetId())
         u, _ = ust.wczytaj(logika.sciezka_ustawien())
         skala = motyw.zmien_skale(u["skala"], krok) if krok else 100
-        ust.zmien(logika.sciezka_ustawien(), skala=skala)
-        self.zastosuj_wyglad()
-        self.komunikat("Czcionka {} procent.".format(skala), mow=True)
+        self._zmien_wyglad("Czcionka {} procent.".format(skala), skala=skala)
 
     def zmien_motyw(self, event):
         klucz, nazwa = motyw.NAZWY[event.GetId() - ID_MOTYWY]
-        ust.zmien(logika.sciezka_ustawien(), motyw=klucz)
-        self.zastosuj_wyglad()
-        self.komunikat("Kolory: {}.".format(nazwa), mow=True)
+        self._zmien_wyglad("Kolory: {}.".format(nazwa), motyw=klucz)
 
     def dyktando_z_poziomami(self, event=None):
         """Ctrl+Shift+Y: dyktando w krótkich częściach, w osobnym oknie."""
@@ -323,7 +323,8 @@ class OknaDodatkowe:
         if self.wejscie.GetValue():
             self.sprawdz()
         if self.uczynczona == przed:  # wynik lekcji jest ważniejszy
-            self.komunikat("Ustawienia zapisane.", mow=True)
+            self.komunikat(" ".join(dialog.problemy) or "Ustawienia zapisane.",
+                           mow=True)
 
     def _profile_uczniow(self):
         return getattr(self, "profile_uczniow", None) or profile_ucznia.Profile(

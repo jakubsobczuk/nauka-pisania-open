@@ -8,6 +8,7 @@ import os
 import json
 import math
 import miejsce_danych
+import odczyt
 import sys
 import ustawienia as ust
 import wymowa
@@ -206,19 +207,26 @@ def komunikat_bledu(pozycja, oczekiwano, wpisano):
         pozycja + 1, oczekiwano, wpisano)
 
 
+def _czytaj_wyniki(sciezka):
+    """Rekordy z pliku. OSError: plik jest, ale nie da się go teraz odczytać."""
+    try:
+        dane = json.loads(odczyt.tekst(sciezka))
+    except (FileNotFoundError, ValueError, RecursionError):
+        return {}
+    if not isinstance(dane, dict):
+        return {}
+    return {n: tuple(w) for n, w in dane.items() if _poprawny_rekord(w)}
+
+
 def wczytaj_wyniki(sciezka=None):
     """Słownik rekordów: nazwa lekcji -> (celność, prędkość).
 
     Brak pliku daje pusty słownik, zły rekord jest pomijany.
     """
-    sciezka = Path(sciezka) if sciezka else sciezka_wynikow()
     try:
-        dane = json.loads(sciezka.read_text(encoding="utf-8-sig"))
-    except (OSError, ValueError, RecursionError):
+        return _czytaj_wyniki(Path(sciezka) if sciezka else sciezka_wynikow())
+    except OSError:
         return {}
-    if not isinstance(dane, dict):
-        return {}
-    return {n: tuple(w) for n, w in dane.items() if _poprawny_rekord(w)}
 
 
 def zapisz_najlepszy_wynik(nazwa_lekcji, celnosc, na_minute, sciezka=None):
@@ -227,16 +235,19 @@ def zapisz_najlepszy_wynik(nazwa_lekcji, celnosc, na_minute, sciezka=None):
     Lepszy znaczy wyższa celność; przy równej celności - wyższa prędkość.
     Wynik 0% celności i 0 znak/min (np. po wklejeniu całego tekstu) nie jest
     nigdy zapisywany jako rekord. Zwraca True gdy zapisano nowy rekord,
-    False w przeciwnym razie.
+    False w przeciwnym razie, także gdy pliku nie da się teraz odczytać.
     """
     if celnosc <= 0.0 and na_minute <= 0.0:
         return False
-    wyniki = wczytaj_wyniki(sciezka)
+    sciezka = Path(sciezka) if sciezka else sciezka_wynikow()
+    try:
+        wyniki = _czytaj_wyniki(sciezka)
+    except OSError:
+        return False  # zapis skasowałby rekordy, których teraz nie widać
     poprzedni = wyniki.get(nazwa_lekcji)
     if poprzedni is not None and (celnosc, na_minute) <= poprzedni:
         return False
     wyniki[nazwa_lekcji] = (celnosc, na_minute)
-    sciezka = Path(sciezka) if sciezka else sciezka_wynikow()
     return _zapisz_calosc(sciezka, json.dumps(wyniki, ensure_ascii=False))
 
 
@@ -248,7 +259,7 @@ def dodaj_postep(wpis, sciezka=None):
 def _czytaj_jsonl(sciezka):
     """Lista słowników z pliku JSON Lines; złe linie są pomijane."""
     try:
-        tresc = Path(sciezka).read_text(encoding="utf-8-sig", errors="replace")
+        tresc = odczyt.tekst(sciezka, bledy="replace")
     except OSError:
         return []
     wpisy = []

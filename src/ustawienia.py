@@ -8,9 +8,9 @@ Nieznane klucze są zachowywane. Plik jest ten sam co w logika.py
 
 import json
 import math
-import os
-import tempfile
 from pathlib import Path
+
+import odczyt
 
 
 def _logiczna(wartosc):
@@ -71,6 +71,11 @@ POLA = {
 }
 
 USZKODZONY = ("Plik ustawień jest uszkodzony, używam ustawień domyślnych.")
+NIEDOSTEPNY = ("Nie mogę teraz odczytać pliku ustawień, bo blokuje go inny "
+               "program. Niczego w nim nie zmieniam.")
+
+_ostatnie = {}  # ścieżka: ustawienia z ostatniego udanego odczytu albo zapisu
+_nieodczytane = set()  # tych plików nie wolno nadpisać do udanego odczytu
 
 
 def domyslne():
@@ -109,16 +114,25 @@ def cel_minut(dane):
 def wczytaj(sciezka):
     """Zwraca (ustawienia, problemy). Brak pliku to nie problem.
 
-    Czyta też pliki z BOM, które zapisuje Notatnik w Windows.
+    Czyta też pliki z BOM, które zapisuje Notatnik w Windows. Gdy pliku nie
+    da się teraz odczytać, zwraca ustawienia, które ostatnio w nim były,
+    a zapisz() odmawia, dopóki odczyt się nie uda.
     """
+    sciezka = Path(sciezka)
     try:
-        tresc = Path(sciezka).read_text(encoding="utf-8-sig")
-        dane = json.loads(tresc)
+        dane = json.loads(odczyt.tekst(sciezka))
     except FileNotFoundError:
-        return domyslne(), []
-    except (OSError, ValueError, RecursionError):
-        return domyslne(), [USZKODZONY]
-    return waliduj(dane)
+        wynik = domyslne(), []
+    except OSError:
+        _nieodczytane.add(sciezka)
+        return dict(_ostatnie.get(sciezka) or domyslne()), [NIEDOSTEPNY]
+    except (ValueError, RecursionError):
+        wynik = domyslne(), [USZKODZONY]
+    else:
+        wynik = waliduj(dane)
+    _nieodczytane.discard(sciezka)
+    _ostatnie[sciezka] = dict(wynik[0])
+    return wynik
 
 
 def zapisz(ustawienia, sciezka):
@@ -127,13 +141,19 @@ def zapisz(ustawienia, sciezka):
     Najpierw plik tymczasowy, potem podmiana, więc przerwany zapis nie
     zostawia połowy pliku.
     """
+    sciezka = Path(sciezka)
+    if sciezka in _nieodczytane:
+        return False  # nie wiemy, co jest w pliku, więc zapis by to skasował
     try:
         poprawne, _ = waliduj(ustawienia)
         tresc = json.dumps(poprawne, ensure_ascii=False, indent=2)
         import logika  # lokalny import: logika importuje ustawienia (cykl)
-        return logika.zapis_atomicski(Path(sciezka), tresc)
+        if not logika.zapis_atomicski(sciezka, tresc):
+            return False
     except (OSError, TypeError, ValueError, RecursionError):
         return False
+    _ostatnie[sciezka] = poprawne
+    return True
 
 
 def zmien(sciezka, **zmiany):

@@ -6,6 +6,7 @@ import uuid
 from pathlib import Path
 
 import logika
+import odczyt
 
 PLIK = "profile_uczniow.json"
 DOMYSLNY = "domyslny"
@@ -34,7 +35,7 @@ class Profile:
         self.nazwy = {DOMYSLNY: NAZWA_DOMYSLNA}
         self.blad = None
         try:
-            dane = json.loads(self.plik.read_text(encoding="utf-8-sig"))
+            dane = json.loads(odczyt.tekst(self.plik))
             if not isinstance(dane, dict) or dane.get("wersja") != 1:
                 raise BladProfilu("Nieznany format profili.")
             nazwy = dane["profile"]

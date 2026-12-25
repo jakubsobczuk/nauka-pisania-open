@@ -8,13 +8,13 @@ w pliku zakladki.json obok wyników. Sam tekst nie jest nigdzie kopiowany.
 import datetime
 import hashlib
 import json
-import os
 import re
 import zipfile
 import zlib
 from pathlib import Path
 from xml.etree import ElementTree
 
+import odczyt
 import tekst_wlasny
 
 NAJWIECEJ_BAJTOW = 5 * 1024 * 1024
@@ -158,10 +158,15 @@ class Zakladki:
     def __init__(self, katalog):
         self.sciezka = Path(katalog) / PLIK_ZAKLADEK
 
-    def _czytaj(self):
+    def _czytaj(self, do_zapisu=False):
+        """do_zapisu: przy zablokowanym pliku rzuca OSError zamiast udawać pusty."""
         try:
-            dane = json.loads(self.sciezka.read_text(encoding="utf-8-sig"))
-        except (OSError, ValueError, RecursionError):
+            dane = json.loads(odczyt.tekst(self.sciezka))
+        except (FileNotFoundError, ValueError, RecursionError):
+            return {}
+        except OSError:
+            if do_zapisu:
+                raise
             return {}
         if not isinstance(dane, dict):
             return {}
@@ -174,7 +179,10 @@ class Zakladki:
 
     def zapisz(self, klucz, plik, przepisane, kiedy=None):
         """Zapisuje miejsce; cofnięcie się do starego fragmentu go nie psuje."""
-        dane = self._czytaj()
+        try:
+            dane = self._czytaj(do_zapisu=True)
+        except OSError:
+            return False  # zapis skasowałby zakładki innych tekstów
         kiedy = kiedy or datetime.datetime.now()
         dane[klucz] = {
             "plik": str(plik),
