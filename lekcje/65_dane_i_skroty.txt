@@ -10,10 +10,10 @@ Poczta e-mail: kropki i myślniki|jan.kowalski@example.com jan.kowalski@example.
 Poczta e-mail: wiadomość|Temat: Zebranie w czwartek. Dzień dobry, w czwartek o 17:30 spotykamy się w sali numer 5. Proszę o odpowiedź na adres zebranie@example.com. Z pozdrowieniami, Anna.
 Poczta e-mail: adres strony|www.example.com www.example.com www.przyklad.pl www.przyklad.pl example.org/kontakt example.org/kontakt
 NVDA: klawisz NVDA|NVDA plus T czyta tytuł okna. NVDA plus B czyta całe okno. NVDA plus F12 podaje godzinę.
-NVDA: czytanie tekstu|NVDA plus strzałka w dół czyta od miejsca kursora. NVDA plus strzałka w górę czyta bieżącą linię. NVDA plus Control plus N otwiera menu NVDA.
-NVDA: zatrzymanie mowy|Control zatrzymuje mowę. Shift plus Control wstrzymuje i wznawia czytanie. NVDA plus Q zamyka czytnik ekranu.
+NVDA: czytanie tekstu|NVDA plus strzałka w dół czyta od miejsca kursora. NVDA plus strzałka w górę czyta bieżącą linię. NVDA plus N otwiera menu NVDA.
+NVDA: zatrzymanie mowy|Control zatrzymuje mowę. Shift wstrzymuje i wznawia czytanie. NVDA plus Q zamyka czytnik ekranu.
 NVDA: nawigacja po stronie|Na stronie internetowej H przechodzi do następnego nagłówka, K do następnego linku, F do następnego pola formularza, T do następnej tabeli.
 NVDA: lista elementów|NVDA plus F7 otwiera listę linków, nagłówków i pól na stronie. Tab przechodzi do następnego elementu, a Shift plus Tab do poprzedniego.
 Windows: skróty podstawowe|Control plus C kopiuje. Control plus V wkleja. Control plus X wycina. Control plus Z cofa. Control plus A zaznacza wszystko.
 Windows: okna i programy|Alt plus Tab przełącza programy. Windows plus D pokazuje pulpit. Windows plus E otwiera Eksplorator plików. Alt plus F4 zamyka okno.
-Windows: Eksplorator plików|F2 zmienia nazwę pliku. Delete przenosi go do kosza. Enter go otwiera. Backspace wraca do folderu wyżej.
+Windows: Eksplorator plików|F2 zmienia nazwę pliku. Delete przenosi go do kosza. Enter go otwiera. Backspace wraca do poprzedniego folderu. Alt plus strzałka w górę otwiera folder wyżej.

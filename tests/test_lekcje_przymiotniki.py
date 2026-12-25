@@ -25,9 +25,3 @@ def test_lekcje_przymnikow_sa_czytelne():
             assert "|" not in tekst, nazwa
             assert "  " not in tekst, nazwa
             assert tekst.isprintable(), nazwa
-
-
-def test_kategoria_przymnikow_nie_psuje_konca_listy():
-    nazwy = lekcje.nazwy_lekcji()
-    assert nazwy[-3:] == ["Słowa z ogonkami", "Zdania z ogonkami",
-                          "Cyfry w zdaniach"]

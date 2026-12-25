@@ -1,3 +1,4 @@
+Cyfry|1234567890 1234567890 | 019 283 746 501 | 111 222 333 444 555
 Cyfry parami|12 34 56 78 90 | 13 24 57 68 | 90 87 65 43 21
 Liczby trzycyfrowe|123 456 789 | 987 654 321 | 100 200 300 400
 Znaki interpunkcyjne|raz, dwa, trzy. | kto? co? | stop! uwaga! | tak; nie: może | (nawias) biało-czarny

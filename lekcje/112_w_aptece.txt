@@ -1,4 +1,4 @@
 W aptece: recepta|Recepta na leki jest ważna trzydzieści dni. Lekarz wypisuje receptę elektronicznie na konto pacjenta. W aptece numer recepty sprawdzają w systemie. Farmaceutka podaje dawkę rano i wieczorem.
-W aptece: dawkowanie|Tablekę połykam po posiłku, popijając wodą. Krople odmierza się kroplami do miseczki. Syrop odmierzam miarką. Potem powoli go przelewam. Leku nie zmieniam bez zgody lekarza.
+W aptece: dawkowanie|Tabletkę połykam po posiłku, popijając wodą. Krople odmierzam na łyżeczkę. Syrop odmierzam miarką. Potem powoli go przelewam. Leku nie zmieniam bez zgody lekarza.
 W aptece: zakupy|W aptece kupuję witaminę D i plastry z opatrunkiem. Paragon zachowuję do rozliczenia. Receptę oddaję farmaceutce po wydaniu leku. Pytam o ceny preparatów bez recepty.
 W aptece: pytania o lek|Pytam farmaceutkę o interakcje przyjmowanych leków. Skład leku czytam powoli, litera po literze. Przechowywanie leku opisuje ulotka w pudełku. Termin ważności sprawdzam przed przyjęciem dawki.

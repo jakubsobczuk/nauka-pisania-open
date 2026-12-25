@@ -1,4 +1,4 @@
-W pociagu: bilet|Kupuję bilet kolejowy w automacie lub w aplikacji. Bilet skanuje się przy wejściu do wagonu. Numer miejsca zapisuję na kartce. Bilet zwrotne kupuję z wyprzedzeniem.
-W pociagu: wagon|W wagonu siadam przy oknie i szukam numeru miejsca. Bagaż odkładam na półkę nad siedzeniem. Konducent pasażerów sprawdza bilety w pociągu. Wagon restauracyjny znajduje się w środku składu.
-W pociagu: przesiadka|Na dworcu szukam peronu i tablicy odjazdu. Pociąg do Warszawy odjeżdża z peronu drugiego. Zmiana rozkładu jazdy obejmuje nowe godziny. Przesiadam się w Krakowie na inny peron.
-W pociagu: opoznienie|Pociąg ma dwie godziny opóźnienia. Przewoźnik informuje o zmianie na tablicy. Bilet na inny pociąg wymagam w kasie. Opłata za zwrot biletu wynosi pięćdziesiąt procent.
+W pociągu: bilet|Kupuję bilet kolejowy w automacie lub w aplikacji. Bilet skanuje się przy wejściu do wagonu. Numer miejsca zapisuję na kartce. Bilet powrotny kupuję z wyprzedzeniem.
+W pociągu: wagon|W wagonie siadam przy oknie i szukam numeru miejsca. Bagaż odkładam na półkę nad siedzeniem. Konduktor sprawdza bilety w pociągu. Wagon restauracyjny znajduje się w środku składu.
+W pociągu: przesiadka|Na dworcu szukam peronu i tablicy odjazdów. Pociąg do Warszawy odjeżdża z peronu drugiego. Zmiana rozkładu jazdy obejmuje nowe godziny. Przesiadam się w Krakowie na inny peron.
+W pociągu: opóźnienie|Pociąg ma dwie godziny opóźnienia. Przewoźnik informuje o zmianie na tablicy. Bilet na inny pociąg wymieniam w kasie. Opłata za zwrot biletu wynosi pięćdziesiąt procent.

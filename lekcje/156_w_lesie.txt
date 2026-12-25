@@ -1,4 +1,4 @@
 W lesie: wejście|Wchodzę do lasu wąską ścieżką między drzewami. Korony nad głową są gęste, a światło pada na ziemię smugami. Wdycham żywiczny zapach sosny.
 W lesie: runo|Paprocie rosną tu gęsto, a mech pokrywa kamienie. Ostrożnie przekraczam korzenie drzew i szukam miejsc osłoniętych od wiatru. Liczę, ile gatunków mchu widzę.
 W lesie: drzewa|Dotykam kory starego dębu i gładkiej kory buka. Rozpoznaję brzozy, sosny i świerki wokół siebie. Wiatr szumi w koronach nad moją głową.
-W lesie: powrót|Las cichnie wieczorem i robi się chłodno. Patrzę w górę przez rozłożyste konary. Wracam powoli tę samą ścieżką, zapamiętując dźwięki lasu.
+W lesie: powrót|Las cichnie wieczorem i robi się chłodno. Patrzę w górę przez rozłożyste konary. Wracam powoli tą samą ścieżką, zapamiętując dźwięki lasu.

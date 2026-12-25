@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Kategoria lekcji 'W hotelu': rezerwacja, zameldowanie, usluga, wymeldowanie."""
+"""Kategoria lekcji 'W hotelu': rezerwacja, zameldowanie, obsługa, wymeldowanie."""
 
 import lekcje
 
@@ -25,9 +25,3 @@ def test_lekcje_hotelu_sa_czytelne():
             assert "|" not in tekst, nazwa
             assert "  " not in tekst, nazwa
             assert tekst.isprintable(), nazwa
-
-
-def test_kategoria_hotel_nie_psuje_konca_listy():
-    nazwy = lekcje.nazwy_lekcji()
-    assert nazwy[-3:] == ["Słowa z ogonkami", "Zdania z ogonkami",
-                          "Cyfry w zdaniach"]

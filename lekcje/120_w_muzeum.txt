@@ -1,4 +1,4 @@
 W muzeum: bilety|Bilet wstępu kupuję w kasie lub przez internet. Ulga dla studenta obowiązuje w wybrane dni. Godziny otwarcia sprawdzam na stronie muzeum. Bilet skasowany zachowam do końca zwiedzania.
-W muzeum: eksponaty|Obrazy w muzeum wiszą w salach o ciepłym świetle. Etykiety przy eksponatach podają autora i datę. Gabinet rzadkich map chroni szkło przed dotknięciem. Fotografie wykonuję bez flesza i bez oparcia o gablotę.
+W muzeum: eksponaty|Obrazy w muzeum wiszą w salach o ciepłym świetle. Etykiety przy eksponatach podają autora i datę. Szklana gablota chroni rzadkie mapy przed dotykiem. Fotografie wykonuję bez flesza i bez oparcia o gablotę.
 W muzeum: zwiedzanie|Zwiedzanie zaczynam od mapy parteru i planu sal. Przewodnik prowadzi grupę przez wystawę czasową. Audioprzewodnik odbieram w punkcie informacji. Karta muzealna daje wstęp do kilku placówek w mieście.
-W muzeum: zachowanie|W salach wystawowych mówimy ciszej niż na korytarzu. Plecak zostawiam w szatni, żeby nie zasłaniać gablot. Nie dotykuję eksponatów nawet przez szybę. Grupy szkolne poruszają się wyznaczonym traktem.
+W muzeum: zachowanie|W salach wystawowych mówimy ciszej niż na korytarzu. Plecak zostawiam w szatni, żeby nie zasłaniać gablot. Nie dotykam eksponatów nawet przez szybę. Grupy szkolne poruszają się wyznaczonym traktem.

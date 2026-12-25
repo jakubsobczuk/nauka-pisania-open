@@ -19,12 +19,6 @@ def test_kazda_lekcja_ma_niepusty_tekst():
         assert len(tekst_lekcji(i).strip()) > 0
 
 
-def test_nowe_lekcje_sa_na_koncu():
-    nazwy = nazwy_lekcji()
-    assert nazwy[-3:] == ["Słowa z ogonkami", "Zdania z ogonkami",
-                          "Cyfry w zdaniach"]
-
-
 def test_tekst_lekcji_zawiera_polskie_znaki():
     tekst = tekst_lekcji(nazwy_lekcji().index("Słowa z ogonkami"))
     ogonki = set("ąćęłńóśźż")

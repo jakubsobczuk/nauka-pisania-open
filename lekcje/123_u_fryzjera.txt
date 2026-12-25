@@ -1,4 +1,4 @@
-U fryzjera: strzyzenie|Strzyżenie włosów zaczyna się od ustalenia długości. Fryzjer dopytuje, jak wyglądać mają włosy po wycięciu. Nożyce i maszynka pracują spokojnie, bez pośpiechu. Efekt podglądam w lustrze przed zapłaceniem.
+U fryzjera: strzyżenie|Strzyżenie włosów zaczyna się od ustalenia długości. Fryzjer dopytuje, jak mają wyglądać włosy po strzyżeniu. Nożyce i maszynka pracują spokojnie, bez pośpiechu. Efekt podglądam w lustrze przed zapłaceniem.
 U fryzjera: kolor|Koloryzacja włosów wymaga testu uczuleniowego wykonanego wcześniej. Farba nakładana jest równomiernie od nasady do końcówek. Czas działania farby mierzę według zaleceń producenta. Po umyciu włosy są miękkie i błyszczą.
 U fryzjera: broda|Broda przybiera kształt po trymowaniu regularnym. Fryzjer wyrównuje kontur szyi i policzków. Olejek natłuszcza skórę pod zarostem. Zarośnięta broda wymaga pielęgnacji szczoteczką.
-U fryzjera: usluga|Wizytę u fryzjera umawiam telefonicznie lub online. Płatność przyjmowana jest gotówką i kartą. Tip dla fryzjera zostawiam z wdzięczności, jeśli usługa spodobała. Ostatnia klientka wyszła zadowolona z nową fryzurą.
+U fryzjera: usługa|Wizytę u fryzjera umawiam telefonicznie lub online. Płatność przyjmowana jest gotówką i kartą. Napiwek dla fryzjera zostawiam, jeśli usługa mi się spodobała. Ostatnia klientka wyszła zadowolona z nową fryzurą.

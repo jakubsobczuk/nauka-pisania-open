@@ -43,7 +43,7 @@ POZIOMY = (
         "dziadek hoduje pomidory w ogrodzie.",
         "autobus czeka na przystanku.",
         "po obiedzie idziemy na lody.",
-        "bocian wraca wiosna do gniazda.",
+        "bocian wraca w marcu do gniazda.",
         "siostra gra na pianinie. brat gra na flecie.",
         "po pracy tata odpoczywa na kanapie.",
         "sowa poluje nocami na myszy.",

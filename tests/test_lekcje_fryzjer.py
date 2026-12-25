@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Kategoria lekcji 'U fryzjera': strzyzenie, kolor, broda, usluga."""
+"""Kategoria lekcji 'U fryzjera': strzyżenie, kolor, broda, usługa."""
 
 import lekcje
 
@@ -25,9 +25,3 @@ def test_lekcje_fryzjer_sa_czytelne():
             assert "|" not in tekst, nazwa
             assert "  " not in tekst, nazwa
             assert tekst.isprintable(), nazwa
-
-
-def test_kategoria_fryzjer_nie_psuje_konca_listy():
-    nazwy = lekcje.nazwy_lekcji()
-    assert nazwy[-3:] == ["Słowa z ogonkami", "Zdania z ogonkami",
-                          "Cyfry w zdaniach"]

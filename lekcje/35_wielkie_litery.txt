@@ -2,7 +2,9 @@
 Wielkie litery lewej ręki|A S D F G Q W E R T Z X C V B Ala Sala Dom Fala Góra Waga Ewa Rok Tata Cel Baza Zero Xero Quiz Viola
 Wielkie litery prawej ręki|H J K L M N U I O P Y Hala Jola Kot Lis Mama Nos Ula Igor Ola Piotr Yeti York Kuba Lena Hugo Jurek
 Shift raz lewy, raz prawy|Ala Kot Ewa Julek Filip Hania Ola Tomek Basia Maria Daria Nina Zosia Igor Celina Paweł
+Wielkie litery|AAA SSS DDD FFF QWER TYUI OP ZASD FGH JKL
 Wielkie polskie litery|Ą Ć Ę Ł Ń Ó Ś Ź Ż Łódź Śląsk Żory Źródło Ćma Ósemka Święta Łąka Żaba Źrebak
+Polskie znaki|ą ć ę ł ń ó ś ź ż ą ć ę ł ń ó ś ź ż Zażółć gęślą jaźń.
 Całe słowa wielkimi literami|KSIĄŻKA PĄCZEK MĘŻCZYZNA GĘŚ KOŃ DŁOŃ GÓRA LIŚĆ ŹDŹBŁO ĆWIERĆ ŻÓŁĆ
 Wielkie litery: imiona i miasta|Anna z Gdańska, Wojtek z Łodzi, Ula z Krakowa, Henryk z Bydgoszczy, Dorota z Torunia, Filip z Elbląga.
 Wielkie litery: skróty|PKP ZUS NIP PESEL VAT SMS PDF USB TV IQ XL XXL UE USA PIN GUS NFZ PKO BHP RTV AGD

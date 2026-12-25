@@ -1,30 +1,39 @@
-# -*- coding: utf-8 -*-
-"""Kategoria lekcji 'Przecinki': każda zasada z przecinki ma lekcję."""
+"""Kategoria „Przecinki”: zdania pokazują zasadę, o której mówi nazwa."""
+
+import re
+
+import pytest
 
 import lekcje
-import przecinki
 
-
-def _teksty_przecinkow():
-    return [t for n, t in lekcje.LEKCJE if n.startswith("Przecinki: ")]
+TRESC = {nazwa: tekst for nazwa, tekst in lekcje.LEKCJE_PROGRAMU
+         if nazwa.startswith("Przecinki: ")}
 
 
 def test_kategoria_przecinki_ma_lekcje():
-    assert len(_teksty_przecinkow()) >= 5
+    assert len(TRESC) >= 5
 
 
-def test_kazda_zasada_ma_lekcje():
-    nazwy = " ".join(n for n, _ in lekcje.LEKCJE).lower()
-    teksty = " ".join(_teksty_przecinkow()).lower()
-    for nazwa, tresc, przyklad in przecinki.ZASADY:
-        assert nazwa.lower() in nazwy or nazwa.lower() in teksty, nazwa
-        assert przyklad.lower() in teksty, przyklad
+@pytest.mark.parametrize("nazwa", TRESC)
+def test_kazde_zdanie_ma_przecinek(nazwa):
+    for zdanie in re.findall(r"[^.!?]+[.!?]", TRESC[nazwa]):
+        assert "," in zdanie, zdanie
 
 
-def test_lekcje_przecinkow_sa_czytelne():
-    for nazwa, tekst in lekcje.LEKCJE:
-        if nazwa.startswith("Przecinki: "):
-            assert 10 <= len(tekst) <= 400, nazwa
-            assert "|" not in tekst, nazwa
-            assert "  " not in tekst, nazwa
-            assert tekst.isprintable(), nazwa
+@pytest.mark.parametrize("spojnik", ["ale", "a"])
+def test_przecinek_przed_spojnikiem(spojnik):
+    tekst = TRESC["Przecinki: przed spójnikiem " + spojnik]
+    assert ", {} ".format(spojnik) in tekst
+
+
+def test_bez_przecinka_przed_i():
+    tekst = TRESC["Przecinki: bez przecinka przed i"]
+    assert " i " in tekst and ", i " not in tekst
+
+
+@pytest.mark.parametrize("nazwa", TRESC)
+def test_lekcje_przecinkow_sa_czytelne(nazwa):
+    tekst = TRESC[nazwa]
+    assert 10 <= len(tekst) <= 400
+    assert "|" not in tekst and "  " not in tekst
+    assert tekst.isprintable()

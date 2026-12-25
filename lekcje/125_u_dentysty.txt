@@ -1,4 +1,4 @@
 U dentysty: wizyta|Idę do dentysty na kontrolę. Lekarz sprawdza zęby i dziąsła. Mówi, że wszystko jest w porządku.
 U dentysty: ból zęba|Boli mnie ząb i nie mogę spać. Idę do dentysty od razu. Lekarz leczy ząb i ból szybko ustępuje.
-U dentysty: wsad|Dentysta naprawia zepsuty ząb. Używa białego wypełnienia. Po zabiegu ząb znów wygląda dobrze.
+U dentysty: wypełnienie|Dentysta naprawia zepsuty ząb. Używa białego wypełnienia. Po zabiegu ząb znów wygląda dobrze.
 U dentysty: higiena|Myję zęby dwa razy dziennie. Stosuję pastę z fluorem i nitkę. Dentysta poleca regularne przeglądy.

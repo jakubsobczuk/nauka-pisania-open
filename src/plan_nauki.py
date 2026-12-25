@@ -34,6 +34,31 @@ DAWNE_NAZWY = {
     "Cyfry po trzycyfrowo": "Liczby trzycyfrowe",
     "Znoski w słowach": "Ogonki w słowach",
     "Znoski i kreski razem": "Ogonki i kreski razem",
+    "W pociagu: bilet": "W pociągu: bilet",
+    "W pociagu: wagon": "W pociągu: wagon",
+    "W pociagu: przesiadka": "W pociągu: przesiadka",
+    "W pociagu: opoznienie": "W pociągu: opóźnienie",
+    "W hotelu: usluga": "W hotelu: obsługa",
+    "Na basenie: bezpieczenstwo": "Na basenie: bezpieczeństwo",
+    "Na basenie: plywanie": "Na basenie: pływanie",
+    "Na basenie: sprzet": "Na basenie: sprzęt",
+    "U fryzjera: strzyzenie": "U fryzjera: strzyżenie",
+    "U fryzjera: usluga": "U fryzjera: usługa",
+    "U dentysty: wsad": "U dentysty: wypełnienie",
+    "Przecinki: przed spójnikiem i": "Przecinki: bez przecinka przed i",
+    "Wielkie litery: honoryfikatywa": "Wielkie litery: zwroty grzecznościowe",
+    "Finał 1: list od wnuczki": "Finał 1: list od wnuka",
+    "Ogonki: male e z ogonkiem": "Ogonki: małe e z ogonkiem",
+    "Ogonki: male a z ogonkiem": "Ogonki: małe a z ogonkiem",
+    "Ogonki: wielkie ogonki": "Polskie znaki: wielkie litery",
+    "Ogonki: ć": "Kreska: ć",
+    "Ogonki: ń": "Kreska: ń",
+    "Ogonki: ł": "Ukośna kreska: ł",
+    "Ogonki: ś": "Kreska: ś",
+    "Ogonki: ź": "Kreska: ź",
+    "Ogonki: ż": "Kropka: ż",
+    "Ogonki: ó": "Kreska: ó",
+    "Finka: dyktando z polskimi znakami": "Finał: dyktando z polskimi znakami",
 }
 # Długości tekstów sprzed zmiany, gdy nowy tekst pod tą nazwą jest dłuższy.
 DAWNE_DLUGOSCI = {
@@ -43,6 +68,7 @@ DAWNE_DLUGOSCI = {
     "Znaki interpunkcyjne": 50,
     "Najczęstsze polskie słowa": 49,
     "Krótkie słowa": 37,
+    "Windows: Eksplorator plików": 104,
 }
 
 

@@ -1,4 +1,4 @@
 W restauracji: zamówienie|Poproszę rosół, pieczoną marchewkę i wodę gazowaną. Poproszę rosół, pieczoną marchewkę i wodę gazowaną. Chleb podaję sam. Chleb podaję sam.
 W restauracji: rachunek|Rachunek wynosi osiemdziesiąt cztery złote pięćdziesiąt groszy. Rachunek wynosi osiemdziesiąt cztery złote pięćdziesiąt groszy. Reszty nie proszę. Reszty nie proszę. Napiwek zostawiam na talerzu. Napiwek zostawiam na talerzu.
-W restauracji: rezerwacja|Rezerwuję stolik na siedemnastą. Rezerwuję stolik na siedemnastą. Nazwisko: Kowalska. Nazwisko: Kowalska. Telefon podaję dyskretnie, litera po literze.
+W restauracji: rezerwacja|Rezerwuję stolik na siedemnastą. Rezerwuję stolik na siedemnastą. Nazwisko: Kowalska. Nazwisko: Kowalska. Numer telefonu podaję cyfra po cyfrze.
 W restauracji: alergie|W menu szukam pozycji bez orzechów. W menu szukam pozycji bez orzechów. Kelner potwierdza brak glutenu w zupie. Kelner potwierdza brak glutenu w zupie. Zamówienie składam wolno i wyraźnie.

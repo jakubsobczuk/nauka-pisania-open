@@ -1,4 +1,4 @@
-Na poczcie: list|Do wysłania listu potrzebna jest koperta i znaczek pocztowy. Adres odbiorcy wpisuję w środkowej części koperty. Znaczek umieszczam w prawym górnym rogu. Nadawca potwierdza wysyłkę na zwrotnym potwierdzeniu odbioru.
+Na poczcie: list|Do wysłania listu potrzebna jest koperta i znaczek pocztowy. Adres odbiorcy wpisuję w środkowej części koperty. Znaczek umieszczam w prawym górnym rogu. Odbiorca podpisuje zwrotne potwierdzenie odbioru.
 Na poczcie: paczka|Paczkę wysyłam w kartonie dobranym do wagi i wymiarów. Ceny przesyłek zależą od masy oraz odległości. Etykietę z adresem dokładam z wierzchu paczki. Urzędnik waży przesyłkę i nakleja stempel na etykiecie.
 Na poczcie: znaczki|Znaczki pocztowe mają różne wartości i wzory. Kolekcjoner przylepia znaczki do albumu zbiorczego. Kolekcja znaczków uczy cierpliwości i uwagi.
 Na poczcie: śledzenie|Przesyłkę śledzę według numeru nadania. Numer wpisuję na stronie przewoźnika. Status dostawy sprawdzam przed odbiorem. Paczka trafia do odbiorcy w wyznaczonym terminie.

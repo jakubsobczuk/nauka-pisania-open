@@ -1,20 +1,20 @@
 r"""Treści lekcji nauki pisania.
 
-Lekcje wczytywane są z plików tekstowych w folderze lekcje\ (format:
-nazwa|tekst, jedna lekcja na linię). Wbudowana lista poniżej jest zapasem:
-używana, gdy folder nie istnieje lub plik jest uszkodzony. Lekcje z plików
-są pierwszy, zapasowe dopisywane na końcu (z zapasem nie duplikujemy nazw).
+Lekcje są w plikach tekstowych w folderze lekcje\ (nazwa|tekst, jedna
+lekcja w linii). O kolejności kursu decyduje numer na początku nazwy pliku.
+Korzystają z niej Ctrl+N i „Co dalej?”, więc plik z nowymi lekcjami musi mieć
+numer większy niż lekcje, które uczą jego znaków.
 
-Lekcje ułożone rosnąco trudno: rząd podstawowy, górny, dolny, cyfry,
-polskie znaki, wielkie litery, słowa, zdania, test mikst, słowa z ogonkami,
-zdania z ogonkami, cyfry w zdaniach.
+Wbudowana lista poniżej to zapas na wypadek, gdy folderu brakuje albo plik
+jest uszkodzony. Te same lekcje są w plikach, we właściwym miejscu kursu.
 """
 
 import moje_lekcje
+import re
 import sys
 from pathlib import Path
 
-# Lekcje wbudowane - zapas, gdy folder lekcje\ jest pusty lub goes.
+# Lekcje wbudowane - zapas, gdy folderu lekcje\ nie ma albo jest pusty.
 _ZAPAS = [
     (
         "Rząd podstawowy",
@@ -97,13 +97,19 @@ def _czytaj_plik_lekcji(sciezka):
     return lekcje
 
 
+def _kolejnosc(sciezka):
+    """Numer z początku nazwy pliku jako liczba, żeby 10 było przed 100."""
+    numer = re.match(r"\d+", sciezka.name)
+    return (int(numer.group()) if numer else 10 ** 6, sciezka.name)
+
+
 def wczytaj_lekcje_z_katalogu(katalog=None):
     """Lista par (nazwa, tekst) z folderow lekcji, na koncu zapas."""
     lekcje = {}
     for folder in [Path(katalog)] if katalog else _katalogi_lekcji():
         z_folderu = {}
         if folder.is_dir():
-            for sciezka in sorted(folder.glob("*.txt")):
+            for sciezka in sorted(folder.glob("*.txt"), key=_kolejnosc):
                 for nazwa, tekst in _czytaj_plik_lekcji(sciezka):
                     z_folderu.setdefault(nazwa, tekst)
         lekcje.update(z_folderu)

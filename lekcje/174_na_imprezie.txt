@@ -1,4 +1,4 @@
-Na imprezie: przyjazd|Przychodzę na imprezę do znajomego. Na drzwiach wisi napis z imieniem gospodarza. Pani w przedpokoju podaje mi kartę z numerem szafki.
+Na imprezie: przyjazd|Przychodzę na imprezę do znajomego. Na drzwiach wisi napis z imieniem gospodarza. Kurtkę wieszam w przedpokoju.
 Na imprezie: powitanie|Życzę gospodarzom wszystkiego najlepszego. Ściskam dłoń cioci i pytam o zdrowie. Pani sąsiadka pyta mnie o lekcje pisania.
 Na imprezie: zabawa|Puszczam baloniki nad głowami gości. Wspólnie śpiewamy piosenkę urodzinową. Kroi się tort i wszyscy klaskają.
 Na imprezie: powrót|Zbieram swoje rzeczy i żegnam gospodynię. Pani żegna się ze mną i życzy miłej drogi. Wracam do domu i opowiadam o imprezie.

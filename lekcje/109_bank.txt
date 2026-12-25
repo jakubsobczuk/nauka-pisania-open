@@ -1,4 +1,4 @@
 Bank: konto|Konto otwieram w banku przy ulicy Szpaczej. Numer konta podaję ustnie: 00 1122 3344 5566 7788 9900. Wypłata wpływa pierwszego dnia miesiąca. Saldo sprawdzam w aplikacji bankowej.
 Bank: karta|Karta do płatności kończy się cyframi 1234. Płatność BLIK potwierdzam kodem z aplikacji. Karty nie podaję nikomu, kto się podszywa. Komunikat o płatności brzmi: transakcja zakończona.
-Bank: przelew|Tytuł przelewu: opłata za kurs majowy. Kwotę wpisuuję dokładnie, grosze na końcu. Adres odbiorcy przepisuję dwukrotnie, litera po literze. Przelew potwierdzam w aplikacji bankowej.
+Bank: przelew|Tytuł przelewu: opłata za kurs majowy. Kwotę wpisuję dokładnie, grosze na końcu. Adres odbiorcy przepisuję dwukrotnie, litera po literze. Przelew potwierdzam w aplikacji bankowej.
 Bank: opłaty|Opłaty za prąd i wodę płacę co miesiąc przelewem. Termin płatności mija dwunastego dnia miesiąca. Potwierdzenie zachowuję do czasu rozliczenia. Brak opłaty grozi odsetkami.
