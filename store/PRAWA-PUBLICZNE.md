@@ -7,7 +7,7 @@ NVDA Controller Client x64 pochodzi z oficjalnego SDK NV Access, wersja 2026.3.3
 - https://github.com/nvaccess/nvda/tree/aeb7ab8b3511808fcf4919dc8a08707957f6c8c3
 - https://download.nvaccess.org/releases/2026.3.3/
 
-Dokumentacja NV Access zezwala na dystrybucję DLL i opisuje procedurę kompilacji: scons source client. Zapewnij odbiorcom odpowiadające kompletne źródła zgodnie z LGPL 2.1, w tym zależności wymagane przez upstream. Do wydań od wersji 1.0.1 dołączone jest archiwum kodu upstream z tego samego commitu. Licencje pozostałych dystrybucji Python są w katalogu licencje.
+Dokumentacja NV Access zezwala na dystrybucję DLL. Do wydań od wersji 1.0.1 dołączone jest archiwum kodu NVDA z tego samego commitu. Są w nim wszystkie źródła tej biblioteki. Możesz ją zmienić, zbudować skryptem store/zbuduj_klienta_nvda.py ze źródeł programu i podmienić plik obok EXE. Licencje pozostałych dystrybucji Python są w katalogu licencje.
 
 SAPI wykorzystuje instalowane w Windows komponenty systemowe przez pywin32. Bez NVDA nie ma komunikatów brajlowskich. Mowa i brajl na pulpicie bezpiecznym są wstrzymywane. Przed wypuszczeniem tej wersji wykonaj rzeczywiste testy NVDA, monitorów brajlowskich i systemowej mowy oraz jeśli planujesz podpisywanie przez SignPath, uzyskaj zgodę usługi. Program nie jest podpisany cyfrowo.
 
