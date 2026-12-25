@@ -66,7 +66,7 @@ Kurs zaczyna się od dwóch klawiszy i dokłada po dwa. Ma siedem poziomów:
 
 Każdy poziom dzieli się na tematy, na przykład „Wielkie litery” albo „Pogoda i pory roku”. Nie musisz iść po kolei. Dowolny poziom i temat znajdziesz przez Ctrl+F.
 
-W oknie chodzisz klawiszem Tab. Kolejność pól to: lista lekcji, pole wyboru o wielkości liter, tekst do wpisania, pole na twój tekst, pole „Komunikat” i przyciski. Menu otwierasz klawiszem Alt. Ma sześć części: Lekcje, Ćwiczenia, Czytanie, Postępy, Widok i Pomoc.
+W oknie chodzisz klawiszem Tab. Kolejność pól to: lista lekcji, pole wyboru o wielkości liter, tekst do wpisania, pole na twój tekst, pole „Komunikat” i przyciski. Menu otwierasz klawiszem Alt. Ma siedem części: Lekcje, Ćwiczenia, Czytanie, Nauka, Postępy, Widok i Pomoc.
 
 Strzałki na liście tylko przeglądają lekcje, nie przenoszą cię nigdzie dalej. Ctrl+I mówi o wybranej lekcji: który to numer, jak jest długa i jakie nowe klawisze poznasz, którymi palcami. Na końcu podaje poziom i temat.
 

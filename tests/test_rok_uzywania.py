@@ -118,11 +118,9 @@ def test_start_okna(rok):
     ("Ctrl+G", "ID_TRENING"),
 ])
 def test_czynnosc_z_menu(rok, skrot, nazwa_id):
-    ident = getattr(menu, nazwa_id, None)
+    ident = getattr(menu, nazwa_id)
     o = nowe(rok)
-    pasek = o.GetMenuBar()
-    if ident is None or pasek is None or pasek.FindItemById(ident) is None:
-        pytest.skip("nie ma jeszcze {} w menu".format(skrot))
+    assert o.GetMenuBar().FindItemById(ident)
     przed = o.komunikat_pole.GetValue()
     zdarzenie = wx.CommandEvent(wx.EVT_MENU.evtType[0], ident)
     assert zmierz(skrot, lambda: o.GetEventHandler().ProcessEvent(zdarzenie))

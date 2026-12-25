@@ -19,11 +19,7 @@ def _skroty(tekst):
 
 
 def test_kazdy_skrot_jest_w_menu_albo_w_podreczniku():
-    # Po P45 podręcznik końcowy staje się zwykłym podręcznikiem.
-    nazwa = "PODRECZNIK-KONCOWY.md"
-    if not (FOLDER / nazwa).exists():
-        nazwa = "PODRECZNIK.md"
-    dzial = _czytaj(nazwa).split("## Skróty klawiszowe")[1]
+    dzial = _czytaj("PODRECZNIK.md").split("## Skróty klawiszowe")[1]
     dzial = dzial.split("\n## ")[0]
     znane = _skroty(_czytaj("src/menu.py")) | _skroty(dzial)
     podane = _skroty(_czytaj("CO-NOWEGO.md"))

@@ -14,10 +14,6 @@ import logika
 import motyw
 import okno as okno_mod
 
-pytestmark = pytest.mark.skipif(
-    not hasattr(okno_mod.GlowneOkno, "zastosuj_wyglad"),
-    reason="wygląd nie jest jeszcze wpięty do okno.py (zadanie W1)")
-
 
 @pytest.fixture(scope="module")
 def app():

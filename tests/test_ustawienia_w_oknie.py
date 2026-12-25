@@ -13,10 +13,6 @@ import logika
 import okno as okno_mod
 import ustawienia_okno
 
-pytestmark = pytest.mark.skipif(
-    not hasattr(okno_mod.GlowneOkno, "otworz_ustawienia"),
-    reason="okno Ustawień nie jest jeszcze wpięte do okno.py (zadanie U1)")
-
 
 @pytest.fixture(scope="module")
 def app():

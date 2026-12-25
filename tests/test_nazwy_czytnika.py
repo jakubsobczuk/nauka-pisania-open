@@ -155,7 +155,6 @@ def test_pole_pisania_i_komunikat_maja_nazwy(glowne):
 def test_p1_lista_i_wzorzec_maja_nazwy(glowne, pole, nazwa):
     kontrolka = getattr(glowne, pole)
     poprzednik = kontrolka.GetPrevSibling()
-    if not (isinstance(poprzednik, wx.StaticText)
-            and poprzednik.GetLabel() == nazwa):
-        pytest.skip("P1 jeszcze niezrobione: brak etykiety " + nazwa)
+    assert isinstance(poprzednik, wx.StaticText)
+    assert poprzednik.GetLabel() == nazwa
     assert nazwa_dla_czytnika(kontrolka) == nazwa

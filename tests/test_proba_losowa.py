@@ -25,7 +25,6 @@ import logika
 import menu
 import okno as m
 import podrecznik
-from test_stare_dane import po_kolejce
 
 CZAS_NA_ZIARNO_S = 60
 TEKSTY = ["a", "  ", "ala  ma kota", "ż" * 200, "Straße", "Łódź, żółw.",
@@ -320,7 +319,6 @@ def _ziarna():
     return range(int(od), int(do or od) + 1)
 
 
-@po_kolejce
 @pytest.mark.parametrize("ziarno", _ziarna())
 def test_proba_losowa(ziarno, tmp_path):
     app = wx.App.Get() or wx.App()  # noqa: F841

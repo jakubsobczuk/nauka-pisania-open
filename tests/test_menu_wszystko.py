@@ -100,8 +100,7 @@ def _ustaw_stan(okno, stan):
 @pytest.mark.parametrize("numer, nazwa, metoda", POZYCJE,
                          ids=[p[2] + "_" + str(p[0]) for p in POZYCJE])
 def test_pozycja_menu_dziala(ramka, otwarte, stan, numer, nazwa, metoda):
-    if ramka.GetMenuBar().FindItemById(numer) is None:
-        pytest.skip("pozycji „{}” nie ma jeszcze w oknie".format(nazwa))
+    assert ramka.GetMenuBar().FindItemById(numer), nazwa
     _ustaw_stan(ramka, stan)
     przed = len(wx.GetTopLevelWindows())
     zdarzenie = wx.CommandEvent(wx.wxEVT_MENU, numer)
