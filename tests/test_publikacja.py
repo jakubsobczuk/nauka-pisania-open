@@ -8,6 +8,7 @@ import pytest
 import aktualizacje
 import miejsce_danych
 import pakiet_wydania
+from wersja_exe import WERSJA_PUBLICZNA
 
 
 @pytest.mark.parametrize("tag", ["v1.0", "v1.0.0-rc1", "windows-1", "v01.0.0"])
@@ -16,7 +17,8 @@ def test_numer_wersji(tag):
         aktualizacje.numer(tag)
 
 
-@pytest.mark.parametrize("tag, fragment", [("v1.0.0", "aktualnej"), ("v20.0.0", "nowsza")])
+@pytest.mark.parametrize("tag, fragment", [
+    ("v" + WERSJA_PUBLICZNA, "aktualnej"), ("v0.9.0", "aktualnej"), ("v20.0.0", "nowsza")])
 def test_sprawdz_wersje(tag, fragment):
     def otworz(req, timeout):
         assert req.full_url == aktualizacje.URL_API

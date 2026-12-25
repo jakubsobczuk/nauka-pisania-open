@@ -4,10 +4,10 @@
 
 Do nauki wystarczy Windows 10 lub 11 x64 i klawiatura. Zainstaluj NVDA, jeżeli chcesz korzystać z czytnika ekranu. W przeciwnym razie program używa systemowej mowy SAPI.
 
-1. Z artefaktu udanego przebiegu GitHub Actions pobierz archiwum testowe.
-2. Rozpakuj je do zwykłego folderu. Wybierz instalator NaukaPisania-Publiczna-TEST-Setup-x64.exe lub rozpakuj cały ZIP portable. Nie uruchamiaj aplikacji bezpośrednio z archiwum.
-3. W wersji portable pozostaw DLL NVDA, podręczniki i licencje w folderze programu. Instalator umieści je automatycznie.
-4. Uruchom NVDA, a następnie NaukaPisania.exe. Wersja testowa nie ma podpisu cyfrowego; nie wyłączaj Defendera ani SmartScreen.
+1. Wejdź na [stronę najnowszego wydania](https://github.com/jakubsobczuk/nauka-pisania-open/releases/latest).
+2. Pobierz instalator, którego nazwa kończy się na `Setup-x64.exe`, i uruchom go. Możesz też pobrać wersję przenośną w pliku ZIP i rozpakować ją w całości do zwykłego folderu. Nie uruchamiaj programu prosto z archiwum.
+3. W wersji przenośnej zostaw bibliotekę NVDA, podręcznik i licencje obok programu. Instalator umieści je sam.
+4. Uruchom NVDA, a potem Naukę pisania. Program nie ma podpisu cyfrowego, więc Windows może pokazać ostrzeżenie. Nie wyłączaj Defendera ani SmartScreen.
 
 ## Pierwsza lekcja
 
@@ -28,8 +28,8 @@ Do nauki wystarczy Windows 10 lub 11 x64 i klawiatura. Zainstaluj NVDA, jeżeli 
 - Sprawdź, czy NVDA działa i czy plik nvdaControllerClient.dll znajduje się obok EXE.
 - Sprawdź systemowe urządzenie odtwarzania dźwięku i ustawienia mowy.
 - W razie problemu z instalacją sprawdź, czy rozpakowano cały pakiet. Upewnij się, że pobrano go z właściwego repozytorium i porównaj SHA-256 z plikiem SHA256SUMS.txt.
-- Zgłoszenie błędu powinno zawierać wersję, identyfikator przebiegu z raport-wydania.json, Windows, wersję NVDA, kroki odtworzenia oraz oczekiwany i rzeczywisty wynik. Nie przesyłaj danych ucznia, tekstów ćwiczeń ani całego dziennika bez sprawdzenia jego zawartości.
+- Zgłoszenie błędu powinno zawierać wersję programu (Ctrl+Shift+A), wersję Windows i NVDA, kroki odtworzenia oraz oczekiwany i rzeczywisty wynik. Nie przesyłaj danych ucznia, tekstów ćwiczeń ani całego dziennika bez sprawdzenia jego zawartości.
 
 ## Status
 
-To wersja testowa, bez gwarancji kompletnej zgodności z każdym czytnikiem i monitorem brajlowskim. Nie jest jeszcze wydaniem publicznym.
+Program sprawdzają testy automatyczne, także z prawdziwym NVDA. Nie zastępują one prób na każdym czytniku i monitorze brajlowskim. Jeśli coś nie działa, [zgłoś to](https://github.com/jakubsobczuk/nauka-pisania-open/issues).

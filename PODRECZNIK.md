@@ -32,7 +32,7 @@ Uruchom program w ten sposób tylko wtedy, gdy plik dostałeś od osoby, której
 
 Jeśli nie wiesz, co jest w oknie, naciśnij NVDA+B, a czytnik przeczyta je w całości. Klawisz Escape zamyka okno bez uruchamiania programu. Nie wyłączaj z tego powodu ochrony Windows.
 
-Program dostajesz zwykle jako plik zip. Najpierw go rozpakuj: otwórz na nim menu kontekstowe i wybierz „Wyodrębnij wszystkie”.
+Jeśli masz plik zip, najpierw go rozpakuj: otwórz na nim menu kontekstowe i wybierz „Wyodrębnij wszystkie”. Instalatora nie trzeba rozpakowywać.
 
 ## Ułożenie palców
 
@@ -283,7 +283,9 @@ Pomoc pod F1 czytasz strzałkami, Escape ją zamyka. Ctrl+F1 otwiera podręcznik
 
 ## Gdzie są pliki
 
-Zwykle postępy leżą obok `NaukaPisania.exe`. Gdy program działa prosto z zipa albo z folderu, w którym nie wolno mu zapisywać, są w `%APPDATA%\NaukaPisania`. Ten napis możesz wkleić w pasek adresu Eksploratora plików.
+Program z instalatora trzyma postępy w `%APPDATA%\NaukaPisaniaPubliczna`. Ten napis możesz wkleić w pasek adresu Eksploratora plików.
+
+Program rozpakowany z pliku zip trzyma je obok `NaukaPisania.exe`. Gdy działa prosto z zipa albo z folderu, w którym nie wolno mu zapisywać, też używa `%APPDATA%\NaukaPisaniaPubliczna`.
 
 - `ustawienia.json`: ustawienia programu
 - `wyniki.json`: najlepsze wyniki lekcji
@@ -304,6 +306,10 @@ Nie musisz ich kopiować ręcznie, od tego jest kopia postępów pod Ctrl+Shift+
 3. Naciśnij F5, żeby usłyszeć ostatni komunikat jeszcze raz.
 4. Komunikaty są też w polu „Komunikat”, do którego dojdziesz klawiszem Tab.
 5. Zamknij program i uruchom go ponownie.
+
+### Program mówi, że brakuje pliku nvdaControllerClient.dll
+
+Ktoś pobrał albo skopiował sam plik `NaukaPisania.exe`. Bez biblioteki NVDA program mówi głosem systemowym, a komunikatów nie ma na monitorze brajlowskim. Pobierz instalator albo plik zip i rozpakuj go w całości.
 
 ### Polskie litery się nie wpisują
 
@@ -328,6 +334,10 @@ Start trwa kilka sekund. Jeśli naciśniesz Enter drugi raz, program nie uruchom
 ### Program mówi, że plik był uszkodzony
 
 Zdarza się to na przykład wtedy, gdy zabraknie prądu. Program zachowuje stary plik obok, z dopiskiem `.uszkodzony`, a rekordy odtwarza z historii ćwiczeń. Po uszkodzeniu ustawień ustaw je jeszcze raz (Ctrl+przecinek). Po uszkodzeniu zakładek teksty z pliku zaczynasz od początku. Możesz też wczytać kopię postępów: Ctrl+Shift+O.
+
+### Program mówi, że nie może odczytać pliku ustawień
+
+Plik zajął na chwilę inny program, na przykład antywirus albo OneDrive. Nic nie przepadło. Pisz dalej, a zmianę ustawień powtórz za chwilę.
 
 ### Program mówi, że wystąpił błąd
 

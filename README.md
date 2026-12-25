@@ -6,9 +6,14 @@ Bezpłatna aplikacja edukacyjna dla Windows 10 i 11 (x64), projektowana z myśl�
 
 ## Pobieranie i instalacja
 
-Projekt jest obecnie kandydatem do publikacji. [Przebiegi GitHub Actions](https://github.com/jakubsobczuk/nauka-pisania-open/actions) zawierają pakiety testowe po udanej kompilacji. Pobierz artefakt `NaukaPisania-Publiczna-TEST`, rozpakuj archiwum i uruchom instalator albo rozpakuj cały ZIP portable. DLL NVDA musi pozostać obok EXE. Program nie jest jeszcze podpisany. Nie wyłączaj zabezpieczeń Windows.
+Wejdź na [stronę najnowszego wydania](https://github.com/jakubsobczuk/nauka-pisania-open/releases/latest) i pobierz jeden z dwóch plików:
 
-Docelowe stabilne wydania: [GitHub Releases](https://github.com/jakubsobczuk/nauka-pisania-open/releases). Nie ma jeszcze opublikowanego stabilnego wydania w tym repozytorium. Pakiet testowy zawiera raport z numerem wersji, commitem, sumami SHA-256, rozmiarami i pomiarami diagnostyki.
+- instalator, którego nazwa kończy się na `Setup-x64.exe`. Nie wymaga uprawnień administratora;
+- wersję przenośną w pliku ZIP, wskazaną w opisie wydania. Rozpakuj go w całości do zwykłego folderu i uruchom `NaukaPisania.exe`.
+
+Plik `nvdaControllerClient.dll` musi zostać obok `NaukaPisania.exe`. Bez niego program mówi głosem systemowym i nie wysyła komunikatów na monitor brajlowski.
+
+Program nie ma podpisu cyfrowego, więc Windows może pokazać ostrzeżenie. Nie wyłączaj zabezpieczeń Windows. Sumy SHA-256 plików są w wydaniu. Szczegóły: [szybki start](docs/SZYBKI-START.md).
 
 ## Najważniejsze możliwości
 

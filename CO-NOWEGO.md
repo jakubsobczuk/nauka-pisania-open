@@ -1,10 +1,14 @@
 # Co nowego
 
-Dla osób, które znają poprzednią wersję programu.
+## Wersja 1.0.1
 
-## Trzy rzeczy, które zmieniają codzienne ćwiczenie
+- **Lekcje są we właściwej kolejności.** Najpierw poznajesz klawisze, polskie znaki, wielkie litery i cyfry, a potem przepisujesz dłuższe teksty.
+- Poprawione błędy w tekstach lekcji.
+- Plik zajęty na chwilę przez inny program nie traci ustawień, rekordów ani zakładek.
 
-1. **Lekcje są ułożone od nowa.** Jest ich ponad 100, na końcu listy lekcje finałowe z dłuższymi, ciągłymi tekstami. Zaczynają się od klawiszy F i J, a nowe klawisze dochodzą po dwa. Dawne 12 lekcji nadal jest na liście pod tymi samymi nazwami. Ctrl+F znajduje lekcję po kawałku nazwy.
+## Wersja 1.0
+
+1. **Lekcje są ułożone od nowa.** Jest ich 582. Zaczynają się od klawiszy F i J, a nowe klawisze dochodzą po dwa. Ctrl+F znajduje lekcję po kawałku nazwy.
 2. **Program czyta tekst na życzenie.** F2 czyta całość, F3 następny kawałek, F6 literuje, F4 mówi, ile masz wpisane i gdzie jest błąd, F5 powtarza ostatni komunikat.
 3. **Łatwiej poprawić błąd.** Słychać niski dźwięk i na przykład „Ma być j, jest x. Pozycja 5.” Ctrl+E cofa do pierwszej pomyłki. Lekcja jest zaliczona od 95% celności, a Enter po niej przechodzi dalej.
 
@@ -32,4 +36,4 @@ Dla osób, które znają poprzednią wersję programu.
 
 ## Twoje postępy zostają
 
-Połóż nowy program w tym samym folderze co poprzedni. Dawne wyniki i rekordy usłyszysz pod Ctrl+S. Statystyki i oznaczenie „zaliczona” liczą się dopiero od ćwiczeń w nowej wersji. Za pierwszym razem program może otworzyć inną lekcję niż ostatnio: wybierz swoją przez Ctrl+F.
+Zainstaluj nową wersję na poprzedniej. Zip rozpakuj do tego samego folderu. Zaliczenia, rekordy i ustawienia zostają, także gdy lekcja ma nową nazwę. Dla pewności zrób wcześniej kopię: Ctrl+Shift+K.
