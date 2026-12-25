@@ -9,13 +9,13 @@ A free, offline Windows typing tutor designed for blind and low-vision learners 
 1. Open the [latest release](https://github.com/jakubsobczuk/nauka-pisania-open/releases/latest).
 2. Download the installer, whose name ends with `Setup-x64.exe`. It does not need administrator rights. Alternatively, download the portable ZIP named in the release notes and extract all of it into a permanent folder.
 3. Keep `nvdaControllerClient.dll` and the license files next to `NaukaPisania.exe`. Without the DLL the app uses a Windows voice instead of NVDA and sends nothing to a braille display.
-4. Start NVDA before the tutor if you want NVDA speech and braille. Without NVDA, the app uses installed Windows SAPI voices.
+4. Start NVDA before the tutor if you want NVDA speech and braille. Without NVDA, the app picks an installed Polish Windows voice. You can choose the voice and its rate in the settings.
 
 The program is not digitally signed, so Windows may show a warning. Do not disable Windows security. SHA-256 checksums are part of the release.
 
 ## Features
 
-- 582 typing lessons, including Polish letters, numbers, punctuation and everyday texts.
+- 582 typing lessons in seven levels, from the first keys through Polish letters, numbers and spelling to longer texts. Lessons can be filtered by level, topic and name.
 - Dictation, one-hand practice, keyboard shortcuts, adaptive practice and difficult-key drills.
 - Learning centre, learner profiles, progress statistics, teacher reports, backup and custom lessons.
 - Native Windows controls, keyboard navigation, NVDA speech and braille integration, high-contrast themes and adjustable font size.

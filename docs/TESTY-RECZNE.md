@@ -19,5 +19,7 @@ Na czystej instalacji Windows 11 z aktualnym NVDA:
 13. Sprawdź komunikaty na rzeczywistym monitorze brajlowskim, przełączenie z SAPI na NVDA oraz brak czytania danych ćwiczeń po zablokowaniu ekranu.
 14. Sprawdź skalę 100%, 150%, 200% i duży rozmiar czcionki; wszystkie przyciski muszą być osiągalne klawiaturą.
 15. Zmierz czas od Enter na skrócie do pierwszego używalnego okna (3 próby) i zanotuj konfigurację sprzętu. Oddziel ten wynik od pomiaru diagnostyki automatycznej.
+16. Wyłącz NVDA i uruchom program. Powinien mówić po polsku. W ustawieniach zmień głos i tempo, posłuchaj próbki, zapisz i sprawdź, czy komunikaty mają ten głos.
+17. W spisie lekcji (Ctrl+F) wybierz poziom, potem temat. Po każdej zmianie powinna paść liczba znalezionych lekcji, a na liście mają zostać tylko lekcje z wybranego działu.
 
 Wynik każdego przypadku zapisz jako: zaliczony / niezaliczony / nie dotyczy, wersja systemu, wersja NVDA, commit, identyfikator przebiegu i krótki opis. Nie dołączaj rzeczywistych danych uczniów.

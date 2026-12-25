@@ -11,7 +11,7 @@ from pathlib import Path
 
 NAZWA = "Nauka pisania"
 OPIS = "Nauka pisania na klawiaturze dla niewidomych"
-WERSJA = (1, 0, 1, 0)
+WERSJA = (1, 1, 0, 0)
 WERSJA_PUBLICZNA = ".".join(map(str, WERSJA[:3]))
 
 ROZMIARY = (16, 32, 48, 256)

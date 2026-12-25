@@ -1,38 +1,36 @@
 # Co nowego
 
+## Wersja 1.1
+
+- **Lekcje mają poziomy i tematy.** Ctrl+F zawęża spis do poziomu, tematu albo kawałka nazwy. Ctrl+P mówi, ile lekcji poziomu masz zaliczonych.
+- **Zwykłe zdania** zamiast podwojonych słów w 202 lekcjach.
+- **Bez NVDA program mówi polskim głosem Windows.** Głos i tempo wybierzesz w ustawieniach.
+- Aktualizacje da się sprawdzić także w szkole, gdzie wiele osób ma wspólny adres internetowy.
+
 ## Wersja 1.0.1
 
-- **Lekcje są we właściwej kolejności.** Najpierw poznajesz klawisze, polskie znaki, wielkie litery i cyfry, a potem przepisujesz dłuższe teksty.
-- Poprawione błędy w tekstach lekcji.
+- Poprawione błędy w tekstach lekcji i ich kolejność.
 - Plik zajęty na chwilę przez inny program nie traci ustawień, rekordów ani zakładek.
 
 ## Wersja 1.0
 
-1. **Lekcje są ułożone od nowa.** Jest ich 582. Zaczynają się od klawiszy F i J, a nowe klawisze dochodzą po dwa. Ctrl+F znajduje lekcję po kawałku nazwy.
-2. **Program czyta tekst na życzenie.** F2 czyta całość, F3 następny kawałek, F6 literuje, F4 mówi, ile masz wpisane i gdzie jest błąd, F5 powtarza ostatni komunikat.
-3. **Łatwiej poprawić błąd.** Słychać niski dźwięk i na przykład „Ma być j, jest x. Pozycja 5.” Ctrl+E cofa do pierwszej pomyłki. Lekcja jest zaliczona od 95% celności, a Enter po niej przechodzi dalej.
+- **Jest 582 lekcji.** Zaczynają się od klawiszy F i J, a nowe klawisze dochodzą po dwa.
+- **Program czyta tekst na życzenie.** F2 czyta całość, F3 następny kawałek, F6 literuje, F4 mówi, ile masz wpisane i gdzie jest błąd, F5 powtarza ostatni komunikat.
+- **Łatwiej poprawić błąd.** Słychać niski dźwięk i na przykład „Ma być j, jest x. Pozycja 5.” Ctrl+E cofa do pierwszej pomyłki. Lekcja jest zaliczona od 95% celności, a Enter po niej przechodzi dalej.
 
-## Poza tym
+## Skróty, o których warto pamiętać
 
-- Ctrl+Shift+M: Centrum nauki, test poziomujący, osobne profile, kursy, cele i raport nauczyciela.
-
-- Ctrl+Shift+H: ekran startowy. F11: pełny ekran. Ctrl+Shift+J: wizualna klawiatura, Ctrl+Shift+F2: wskazówka klawisza i palca. Pasek postępu pokazuje liczbę wpisanych znaków.
-
-- Nowe kategorie lekcji: kody pocztowe, telefony, adresy e-mail, skróty NVDA i skróty Windows.
-- Ctrl+P: co dziś ćwiczyć, najwyżej trzy kroki.
+- Ctrl+Shift+M: Centrum nauki, test poziomujący, profile, kursy i cele.
 - Ctrl+I: o tej lekcji, czyli nowe klawisze i palce.
-- F7 i F8: ćwiczenie po słowie i po znaku.
-- Ctrl+G: ćwiczenia z trudnych dla ciebie znaków.
+- F7 i F8: ćwiczenie po słowie i po znaku. Ctrl+G: trudne dla ciebie znaki.
 - Ctrl+Y i Ctrl+Shift+Y: dyktando, zwykłe i z poziomami.
 - Ctrl+T i Ctrl+Shift+T: próba na 60 albo 120 sekund.
 - Ctrl+Shift+U: przepisywanie tekstu z pliku. Ctrl+L: twoje własne lekcje.
 - Ctrl+Shift+G: gra „Złap klawisz”. F9: trening skrótów. Ctrl+Shift+N: klawiatura numeryczna. Ctrl+K: poznaj klawiaturę.
 - Ctrl+B i Ctrl+Shift+B: statystyki i raport. Ctrl+Shift+E: zapis wyników do pliku.
 - Ctrl+Shift+K i Ctrl+Shift+O: zapis i wczytanie kopii postępów.
-- Ctrl+przecinek: ustawienia. Ctrl++ i Ctrl+-: większa i mniejsza czcionka. Ctrl+1 do Ctrl+4: kolory.
-- F1: lista skrótów. Shift+F1: pierwsze kroki. Ctrl+F1: podręcznik.
-
-- Ctrl+Shift+A: aktualizacje na życzenie. Dostępny instalator i sumy SHA-256.
+- Ctrl+przecinek: ustawienia. Ctrl++ i Ctrl+-: wielkość czcionki. Ctrl+1 do Ctrl+4: kolory. F11: pełny ekran. Ctrl+Shift+J: klawiatura na ekranie.
+- F1: lista skrótów. Shift+F1: pierwsze kroki. Ctrl+F1: podręcznik. Ctrl+Shift+A: aktualizacje.
 
 ## Twoje postępy zostają
 

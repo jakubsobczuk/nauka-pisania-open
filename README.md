@@ -17,7 +17,7 @@ Program nie ma podpisu cyfrowego, więc Windows może pokazać ostrzeżenie. Nie
 
 ## Najważniejsze możliwości
 
-- 582 stopniowane lekcje pisania, polskie znaki, cyfry, interpunkcja i teksty praktyczne.
+- 582 lekcje w siedmiu poziomach: od pierwszych klawiszy, przez polskie znaki, cyfry i ortografię, do długich tekstów. Wyszukiwanie według poziomu, tematu i nazwy.
 - Dyktanda, ćwiczenia jednej ręki, skrótów klawiaturowych i trudnych znaków.
 - Centrum nauki: test poziomujący, indywidualne kursy, cele i osobne lokalne profile.
 - Statystyki, raporty nauczyciela, kopie postępów i import własnych ćwiczeń.
