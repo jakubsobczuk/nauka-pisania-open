@@ -94,7 +94,7 @@ def test_sprawdz_poprawnie_trwaj(okno):
 
 def test_sprawdz_ukonczenie_zapisuje_postepy(okno, tmp_path):
     okno.wejscie.SetValue(okno.aktualny_wzor)
-    assert okno.uczynczona
+    assert okno.cwiczenie.ukonczone
     assert (tmp_path / "postepy.jsonl").exists()
     assert len(logika.wczytaj_postepy()) == 1
 
@@ -109,7 +109,7 @@ def test_sprawdz_wklejony_caly_tekst_bez_rekordu(okno, tmp_path):
     na tmp_path i po teście przywraca None, więc sprawdzamy pliki w tmp_path.
     """
     okno.wejscie.SetValue(okno.aktualny_wzor)
-    assert okno.uczynczona
+    assert okno.cwiczenie.ukonczone
     assert (tmp_path / "postepy.jsonl").exists()
     assert len(logika.wczytaj_historie()) == 1
     assert logika.sciezka_wynikow().parent == tmp_path
@@ -122,14 +122,14 @@ def test_dane_leca_do_katalogu_tymczasowego(okno, tmp_path):
     assert (tmp_path / "ustawienia.json").exists()
 
 
-def test_sprawdz_licznik_bledow_maleje_po_poprawieniu(okno):
-    """Poprawienie znaku obniża licznik błędów (pełne przeliczenie)."""
+def test_poprawiony_blad_znika(okno):
+    """Miejsce błędu jest liczone od nowa po każdej zmianie."""
     wzorzec = okno.aktualny_wzor
     zly = next(c for c in "qwertyuiop" if c != wzorzec[0])
     okno.wejscie.SetValue(zly + wzorzec[1:])
-    assert okno.bledy_licznik == 1
+    assert okno.cwiczenie.blad == 0
     okno.wejscie.SetValue(wzorzec[: len(wzorzec) // 2])
-    assert okno.bledy_licznik == 0
+    assert okno.cwiczenie.blad == -1
     assert "Poprawnie, wpisano" in okno.komunikat_pole.GetValue()
 
 
@@ -178,7 +178,7 @@ def test_wlasny_tekst_ukonczenie_nie_zapisuje_postepu(okno):
     """Ukończenie własnego tekstu nie zapisuje postępu ani rekordu."""
     okno.wlasny_tekst(tekst="ala ma kota")
     okno.wejscie.SetValue("ala ma kota")
-    assert okno.uczynczona is True
+    assert okno.cwiczenie.ukonczone is True
     assert "Postęp nie zapisany" in okno.komunikat_pole.GetValue()
     assert logika.wczytaj_postepy() == []
     assert logika.wczytaj_wyniki() == {}
@@ -212,14 +212,14 @@ def test_trudne_znaki_bez_danych(okno):
 def test_tryb_czasowy_60_start(okno):
     """Ctrl+T ustawia limit 60 s i mówi o starcie."""
     wyslij_menu(okno, okno_mod.ID_CAS_60)
-    assert okno.timer_limit == 60
+    assert okno.cwiczenie.odliczanie == 60
     assert "Tryb na czas: 60 sekund" in okno.komunikat_pole.GetValue()
 
 
 def test_tryb_czasowy_120_start(okno):
     """Ctrl+Shift+T ustawia limit 120 s."""
     wyslij_menu(okno, okno_mod.ID_CAS_120)
-    assert okno.timer_limit == 120
+    assert okno.cwiczenie.odliczanie == 120
     assert "Tryb na czas: 120 sekund" in okno.komunikat_pole.GetValue()
 
 
@@ -228,10 +228,10 @@ def test_tryb_czasowy_koniec_czasu_zapisuje_postep(okno, tmp_path):
     import time
     wyslij_menu(okno, okno_mod.ID_CAS_60)
     okno.wejscie.SetValue(okno.aktualny_wzor[:3])  # poprawny początek
-    okno.start_casu = time.monotonic() - 61  # czas już minął
+    okno.cwiczenie.start = time.monotonic() - 61  # czas już minął
     okno._on_timer(None)
-    assert okno.timer_limit == 0
-    assert okno.uczynczona
+    assert okno.cwiczenie.odliczanie == 0
+    assert okno.cwiczenie.ukonczone
     komunikat = okno.komunikat_pole.GetValue()
     assert "Czas minął!" in komunikat
     assert "Celność" in komunikat
@@ -243,10 +243,10 @@ def test_tryb_czasowy_koniec_czasu_puste_pole_bez_zapisu(okno, tmp_path):
     malpa2: wpisy historii muszą mieć znaki > 0)."""
     import time
     wyslij_menu(okno, okno_mod.ID_CAS_60)
-    okno.start_casu = time.monotonic() - 61  # czas już minął, pole puste
+    okno.cwiczenie.start = time.monotonic() - 61  # czas już minął, pole puste
     okno._on_timer(None)
-    assert okno.timer_limit == 0
-    assert okno.uczynczona
+    assert okno.cwiczenie.odliczanie == 0
+    assert okno.cwiczenie.ukonczone
     komunikat = okno.komunikat_pole.GetValue()
     assert "Czas minął!" in komunikat
     assert "Postęp nie zapisany" in komunikat
@@ -261,10 +261,10 @@ def test_tryb_czasowy_koniec_czasu_pierwszy_znak_bledny_bez_zapisu(okno, tmp_pat
     import time
     wyslij_menu(okno, okno_mod.ID_CAS_60)
     okno.wejscie.SetValue("¿")  # pierwszy znak błędny względem wzorca
-    okno.start_casu = time.monotonic() - 61
+    okno.cwiczenie.start = time.monotonic() - 61
     okno._on_timer(None)
-    assert okno.timer_limit == 0
-    assert okno.uczynczona
+    assert okno.cwiczenie.odliczanie == 0
+    assert okno.cwiczenie.ukonczone
     komunikat = okno.komunikat_pole.GetValue()
     assert "Czas minął!" in komunikat
     assert "Postęp nie zapisany" in komunikat
@@ -276,15 +276,15 @@ def test_tryb_czasowy_ukończona_lekcja_gasí_timer(okno):
     """Ukończenie lekcji w trybie na czas zatrzymuje timer."""
     wyslij_menu(okno, okno_mod.ID_CAS_60)
     okno.wejscie.SetValue(okno.aktualny_wzor)
-    assert okno.uczynczona
-    assert okno.timer_limit == 0
+    assert okno.cwiczenie.ukonczone
+    assert okno.cwiczenie.odliczanie == 0
 
 
 def test_statyki_pokazuje_pozostaly_czas(okno):
     """W trybie na czas etykieta statyków pokazuje pozostały czas."""
     import time
     wyslij_menu(okno, okno_mod.ID_CAS_60)
-    okno.start_casu = time.monotonic() - 10
+    okno.cwiczenie.start = time.monotonic() - 10
     okno.wejscie.SetValue(okno.aktualny_wzor[:3])
     assert "Tryb na czas: pozostało" in okno.statyki_etykieta.GetLabel()
 
@@ -293,7 +293,7 @@ def test_wlasny_tekst_wyłącza_tryb_czasowy(okno):
     """Wejście w własny tekst zeruje limit timera."""
     wyslij_menu(okno, okno_mod.ID_CAS_60)
     okno.wlasny_tekst(tekst="kot ma na imię")
-    assert okno.timer_limit == 0
+    assert okno.cwiczenie.odliczanie == 0
 
 
 def test_statystyki_pusta_historia_mowi_brak(okno):
@@ -317,7 +317,7 @@ def test_statystyki_z_historia_czyta_pole(okno, tmp_path):
 def test_ukonczenie_lekcji_dopisuje_wyniki_jsonl(okno, tmp_path):
     """Ukończenie lekcji zapisuje postęp także do historii (wyniki.jsonl)."""
     okno.wejscie.SetValue(okno.aktualny_wzor)
-    assert okno.uczynczona
+    assert okno.cwiczenie.ukonczone
     assert len(logika.wczytaj_postepy()) == 1
     assert len(logika.wczytaj_historie()) == 1
 
@@ -325,7 +325,7 @@ def test_ukonczenie_lekcji_dopisuje_wyniki_jsonl(okno, tmp_path):
 def test_dyktando_ukrywa_wzorzec(okno):
     """Ctrl+Y: pole wzorca jest puste, tryb dyktanda aktywny."""
     wyslij_menu(okno, okno_mod.ID_DYKTANDO)
-    assert okno.tryb_dyktanda
+    assert okno.cwiczenie.ze_sluchu
     assert okno.wzor.GetValue() == ""
     assert "Dyktando" in okno.komunikat_pole.GetValue()
 
@@ -335,8 +335,8 @@ def test_dyktando_ukończenie_przywraca_wzorzec(okno):
     wzorzec = okno.aktualny_wzor
     wyslij_menu(okno, okno_mod.ID_DYKTANDO)
     okno.wejscie.SetValue(wzorzec)
-    assert okno.uczynczona
-    assert not okno.tryb_dyktanda
+    assert okno.cwiczenie.ukonczone
+    assert not okno.cwiczenie.ze_sluchu
     assert okno.wzor.GetValue() == wzorzec
     assert len(logika.wczytaj_postepy()) == 1
 
@@ -345,7 +345,7 @@ def test_dyktando_powtórzenie_wychodzi_z_trybu(okno):
     """Ctrl+R w trakcie dyktanda przywraca zwykłą lekcję z widocznym wzorcem."""
     wyslij_menu(okno, okno_mod.ID_DYKTANDO)
     wyslij_menu(okno, okno_mod.ID_POWTORZ)
-    assert not okno.tryb_dyktanda
+    assert not okno.cwiczenie.ze_sluchu
     assert okno.wzor.GetValue() == okno.aktualny_wzor
 
 
@@ -369,7 +369,7 @@ def test_p14_pominiety_znak_daje_jeden_sygnal(okno, monkeypatch):
 def test_p14_melodia_nie_wchodzi_do_czasu(okno, monkeypatch):
     import time
     monkeypatch.setattr(dzwieki, "ukonczenie", lambda: time.sleep(0.5))
-    okno.start_casu = time.monotonic() - 1
+    okno.cwiczenie.start = time.monotonic() - 1
     okno.wejscie.SetValue(okno.aktualny_wzor)
     assert logika.wczytaj_historie()[-1]["czas_s"] < 1.4
 
@@ -470,14 +470,14 @@ def test_p6_poprawiony_blad_zostaje_w_historii(okno):
 def test_p6_nowa_lekcja_zeruje_bledy(okno):
     okno.wejscie.SetValue("#")
     wyslij_menu(okno, okno_mod.ID_POWTORZ)
-    assert okno.bledy_sesji == {}
+    assert okno.cwiczenie.bledy == {}
 
 
 def test_p7_wklejenie_nigdy_nie_daje_rekordu(okno):
     import time
-    okno.start_casu = time.monotonic() - 1
+    okno.cwiczenie.start = time.monotonic() - 1
     okno.wejscie.SetValue(okno.aktualny_wzor)
-    assert okno.uczynczona
+    assert okno.cwiczenie.ukonczone
     assert logika.wczytaj_wyniki() == {}
     assert logika.wczytaj_historie()[-1]["wklejony"] is True
     assert "wklejony" in okno.komunikat_pole.GetValue()
@@ -525,7 +525,7 @@ def test_i4_dyktando_z_poziomami(okno, monkeypatch):
     wyslij_menu(okno, okno_mod.ID_DYKTANDO_POZIOMY)
     assert otwarte == [1]
     assert okno.aktualny_wzor == wzorzec
-    assert okno.tryb_dyktanda is False
+    assert okno.cwiczenie.ze_sluchu is False
 
 
 def test_p2_klawisze_odsluchu(okno):
@@ -545,7 +545,7 @@ def test_p2_klawisze_odsluchu(okno):
 def test_p2_stan_podaje_pozostaly_czas(okno):
     import time
     wyslij_menu(okno, okno_mod.ID_CAS_60)
-    okno.start_casu = time.monotonic() - 10
+    okno.cwiczenie.start = time.monotonic() - 10
     mowiane = []
     okno.wypowiedz = mowiane.append
     wyslij_menu(okno, okno_mod.ID_STAN)
@@ -582,7 +582,7 @@ def test_p3_enter_konczy_dyktando_z_bledami(okno):
     wyslij_menu(okno, okno_mod.ID_DYKTANDO)
     okno.wejscie.SetValue("zupełnie inny tekst")
     wcisnij_enter(okno)
-    assert okno.tryb_dyktanda is False
+    assert okno.cwiczenie.ze_sluchu is False
     assert okno.wzor.GetValue() == okno.aktualny_wzor
     assert logika.wczytaj_historie()[-1]["tryb"] == "dyktando"
     assert logika.wczytaj_wyniki() == {}
@@ -591,7 +591,7 @@ def test_p3_enter_konczy_dyktando_z_bledami(okno):
 def test_p3_enter_przy_pustym_polu_nie_konczy(okno):
     wyslij_menu(okno, okno_mod.ID_DYKTANDO)
     wcisnij_enter(okno)
-    assert okno.tryb_dyktanda is True
+    assert okno.cwiczenie.ze_sluchu is True
     assert logika.wczytaj_historie() == []
 
 
@@ -608,7 +608,7 @@ def test_p3_dyktando_bez_dzwieku_bledu(okno, monkeypatch):
 def test_p3_idealne_dyktando_zapisuje_sie_raz_i_bez_rekordu(okno):
     wyslij_menu(okno, okno_mod.ID_DYKTANDO)
     okno.wejscie.SetValue(okno.aktualny_wzor)
-    assert okno.uczynczona is True
+    assert okno.cwiczenie.ukonczone is True
     historia = logika.wczytaj_historie()
     assert [w["tryb"] for w in historia] == ["dyktando"]
     assert historia[0]["celnosc"] == 100
@@ -620,7 +620,7 @@ def test_p5_brak_zapisu_jest_ogloszony(okno, tmp_path):
     przeszkoda.write_text("x", encoding="utf-8")
     logika.ustaw_katalog_danych(przeszkoda / "dane")
     okno.wejscie.SetValue(okno.aktualny_wzor)
-    assert okno.uczynczona
+    assert okno.cwiczenie.ukonczone
     assert "Nie udało się zapisać" in okno.komunikat_pole.GetValue()
 
 
@@ -681,7 +681,7 @@ def test_p12_enter_po_ukonczeniu_daje_nastepna(okno):
     okno.wejscie.SetValue(okno.aktualny_wzor)
     wcisnij_enter(okno)
     assert okno.wybor.GetSelection() == przed + 1
-    assert okno.uczynczona is False
+    assert okno.cwiczenie.ukonczone is False
 
 
 def test_p12_enter_w_trakcie_nie_zmienia_lekcji(okno):
@@ -749,12 +749,12 @@ def test_p13_tryb_na_czas_ma_dlugi_tekst_i_nie_daje_rekordu(okno):
     wyslij_menu(okno, okno_mod.ID_CZYTAJ_WZORZEC)
     assert mowiane == [lekcja]
     okno.wejscie.SetValue(okno.aktualny_wzor[:15])
-    okno.start_casu = time.monotonic() - 61
+    okno.cwiczenie.start = time.monotonic() - 61
     okno._on_timer(None)
     assert logika.wczytaj_historie()[-1]["tryb"] == "na czas 60"
     assert logika.wczytaj_wyniki() == {}
     wyslij_menu(okno, okno_mod.ID_POWTORZ)
-    assert okno.timer_limit == 60
+    assert okno.cwiczenie.odliczanie == 60
 
 
 def test_p13_ostrzezenie_o_10_sekundach_raz(okno):
@@ -762,10 +762,10 @@ def test_p13_ostrzezenie_o_10_sekundach_raz(okno):
     wyslij_menu(okno, okno_mod.ID_CAS_60)
     mowiane = []
     okno.wypowiedz = mowiane.append
-    okno.start_casu = time.monotonic() - 30
+    okno.cwiczenie.start = time.monotonic() - 30
     okno._on_timer(None)
     assert mowiane == []
-    okno.start_casu = time.monotonic() - 52
+    okno.cwiczenie.start = time.monotonic() - 52
     for _ in range(3):
         okno._on_timer(None)
     assert mowiane == ["Zostało 10 sekund."]
@@ -862,7 +862,7 @@ def test_p17_liczby_po_polsku(okno):
     wyslij_menu(okno, okno_mod.ID_PODSUMOWANIE)
     tekst = okno.komunikat_pole.GetValue()
     assert "2 lekcje" in tekst and "95,5%" in tekst
-    okno.start_casu = time.monotonic() - 10
+    okno.cwiczenie.start = time.monotonic() - 10
     okno.wejscie.SetValue(okno.aktualny_wzor)
     assert "Celność 100%" in okno.komunikat_pole.GetValue()
 
@@ -890,7 +890,7 @@ def test_p19_trening_od_poczatku_do_konca(okno):
     assert (okno.aktualny_wzor, len(okno.plan)) == (pierwszy, ile)
     for _ in range(ile):
         okno.wejscie.SetValue(okno.aktualny_wzor)
-        assert okno.uczynczona is True
+        assert okno.cwiczenie.ukonczone is True
         assert logika.wczytaj_historie()[-1]["tryb"] == "trening"
         wcisnij_enter(okno)
     assert okno.plan == []
@@ -982,7 +982,7 @@ def _p25_wybierz(okno, monkeypatch, wybor):
 def _p25_pisz(okno, tekst):
     """Po kawałku, bo długi tekst naraz program uznaje za wklejony."""
     okno.wejscie.SetValue(tekst[:1])
-    okno.start_casu -= 30  # zegar Windows skacze co 15 ms, a 0 s to 0%
+    okno.cwiczenie.start -= 30  # zegar Windows skacze co 15 ms, a 0 s to 0%
     for i in range(10, len(tekst) + 10, 10):
         okno.wejscie.SetValue(tekst[:i])
 
@@ -1250,30 +1250,30 @@ def aktywuj_p34(okno, aktywne):
 
 def test_p34_przerwa_nie_liczy_sie_do_czasu(okno):
     okno.wejscie.SetValue(okno.aktualny_wzor[:3])
-    okno.start_casu -= 30
+    okno.cwiczenie.start -= 30
     aktywuj_p34(okno, False)
-    okno.przerwa_od -= 20  # tak, jakby okno było nieaktywne od 20 sekund
+    okno.cwiczenie.przerwa_od -= 20  # tak, jakby okno było nieaktywne od 20 sekund
     aktywuj_p34(okno, False)
     aktywuj_p34(okno, True)
     import time
-    assert 9 < time.monotonic() - okno.start_casu < 13
-    assert okno.przerwa_od is None
+    assert 9 < time.monotonic() - okno.cwiczenie.start < 13
+    assert okno.cwiczenie.przerwa_od is None
 
 
 def test_p34_tryb_na_czas_nie_konczy_sie_w_przerwie(okno):
     okno.start_tryb_czasowy(limit=60)
     okno.wejscie.SetValue(okno.aktualny_wzor[:3])
     aktywuj_p34(okno, False)
-    okno.start_casu -= 100
-    okno.przerwa_od -= 90
+    okno.cwiczenie.start -= 100
+    okno.cwiczenie.przerwa_od -= 90
     okno._on_timer(None)
-    assert not okno.uczynczona
+    assert not okno.cwiczenie.ukonczone
     aktywuj_p34(okno, True)
     okno._on_timer(None)
-    assert not okno.uczynczona and okno.timer_limit == 60
-    okno.start_casu -= 100
+    assert not okno.cwiczenie.ukonczone and okno.cwiczenie.odliczanie == 60
+    okno.cwiczenie.start -= 100
     okno._on_timer(None)
-    assert okno.uczynczona
+    assert okno.cwiczenie.ukonczone
 
 
 def test_p34_nowe_cwiczenie_w_przerwie_zaczyna_od_zera(okno):
@@ -1281,7 +1281,7 @@ def test_p34_nowe_cwiczenie_w_przerwie_zaczyna_od_zera(okno):
     aktywuj_p34(okno, False)
     okno.wczytaj_lekcje(1)
     aktywuj_p34(okno, True)
-    assert okno.start_casu is None and okno.przerwa_od is None
+    assert okno.cwiczenie.start is None and okno.cwiczenie.przerwa_od is None
 
 
 @pytest.fixture
@@ -1323,13 +1323,13 @@ def test_p35_predkosc_slowami(okno, slychac_p35):
     for _ in range(2):  # za drugim razem pada też najlepszy wynik
         okno.wczytaj_lekcje(1)
         okno.wejscie.SetValue(okno.aktualny_wzor[:3])
-        okno.start_casu -= 30
+        okno.cwiczenie.start -= 30
         okno.wejscie.SetValue(okno.aktualny_wzor[:-1])
         okno.wejscie.SetValue(okno.aktualny_wzor)
         assert "na minutę" in slychac_p35[-1]
     okno.start_tryb_czasowy(limit=60)
     okno.wejscie.SetValue(okno.aktualny_wzor[:3])
-    okno.start_casu -= 100
+    okno.cwiczenie.start -= 100
     okno._on_timer(None)
     assert "Czas minął" in slychac_p35[-1] and "na minutę" in slychac_p35[-1]
     assert not [m for m in slychac_p35 if "znak/min" in m]
@@ -1421,7 +1421,7 @@ def test_p42_start_na_zaliczonej_lekcji_podpowiada(okno):
 def test_p42_pierwszy_wynik_to_nie_rekord(okno, monkeypatch):
     # Prawdziwe pisanie trwa, więc podstawiamy czas zamiast czekać.
     teraz = [1000.0]
-    monkeypatch.setattr(okno_mod.time, "monotonic", lambda: teraz[0])
+    monkeypatch.setattr("time.monotonic", lambda: teraz[0])
 
     def przepisz(sekundy):
         okno.powtorz_lekcje()
@@ -1475,12 +1475,12 @@ def test_p46_enter_po_wlasnym_tekscie_powtarza_wynik(okno):
     assert "Ćwiczenie własnego tekstu ukończone" in mowione[0]
     assert okno.wybor.GetSelection() == przed and okno.tryb_wlasny
     wyslij_menu(okno, okno_mod.ID_POWTORZ)
-    assert okno.wejscie.GetValue() == "" and not okno.uczynczona
+    assert okno.wejscie.GetValue() == "" and not okno.cwiczenie.ukonczone
 
 
 def test_p46_celnosc_na_zywo_pamieta_poprawiony_blad(okno):
     okno.wejscie.SetValue("#")
-    okno.start_casu -= 30
+    okno.cwiczenie.start -= 30
     okno.wejscie.SetValue(okno.aktualny_wzor[:10])
     assert "Celność: 90.0%" in okno.statyki_etykieta.GetLabel()
 
@@ -1511,9 +1511,9 @@ def test_p47_koniec_tekstu_z_bledem_jest_ogloszony_raz(okno):
     okno.wejscie.AppendText("xy")
     assert len(mowione) == 1
     assert "Koniec tekstu" in okno.komunikat_pole.GetValue()
-    assert not okno.uczynczona
+    assert not okno.cwiczenie.ukonczone
     okno.wejscie.SetValue(w)
-    assert okno.uczynczona
+    assert okno.cwiczenie.ukonczone
 
 
 def test_p47_koniec_tekstu_mowi_tez_przy_cichym_pisaniu(okno):
@@ -1558,12 +1558,12 @@ def test_p47_ustawienia_mieszcza_sie_na_ekranie(okno, monkeypatch):
 def test_p47_zapis_ustawien_zostawia_wynik_lekcji(okno):
     import ustawienia_okno
     okno.wejscie.SetValue(okno.aktualny_wzor.upper())
-    assert not okno.uczynczona
+    assert not okno.cwiczenie.ukonczone
     dialog = ustawienia_okno.UstawieniaOkno(okno, okno.zastosuj_ustawienia)
     try:
         dialog.ignoruj_check.SetValue(True)
         dialog.zapisz()
-        assert okno.uczynczona
+        assert okno.cwiczenie.ukonczone
         assert "ukończona" in okno.komunikat_pole.GetValue()
         dialog.zapisz()
         assert okno.komunikat_pole.GetValue() == "Ustawienia zapisane."
@@ -1575,20 +1575,19 @@ def test_p47_cofniecie_to_nie_wklejanie(okno):
     tekst = okno.aktualny_wzor[:30]
     for znak in tekst:
         okno.wejscie.AppendText(znak)
-    okno.start_casu -= 60
+    okno.cwiczenie.start -= 60
     okno.wejscie.Remove(0, 30)
-    assert okno.start_casu is None
+    assert okno.cwiczenie.start is None
     okno.wejscie.Undo()
-    assert okno.wejscie.GetValue() == tekst and not okno.wklejono
-    assert okno_mod.time.monotonic() - okno.start_casu >= 60
+    assert okno.wejscie.GetValue() == tekst and not okno.cwiczenie.wklejono
+    assert okno.cwiczenie.czas() >= 60
     okno.wczytaj_lekcje(okno.wybor.GetSelection())
     okno.wejscie.SetValue(tekst)  # nowe ćwiczenie: to już jest wklejanie
-    assert okno.wklejono
+    assert okno.cwiczenie.wklejono
 
 
 def test_p47_dyktando_nie_zdradza_bledu_i_pamieta_tryb(okno):
-    okno.aktualny_wzor = "ala ma kota"
-    okno.tryb_dyktanda = True
+    okno._nowe_cwiczenie("ala ma kota", dyktando=True)
     mowione = _sluchaj(okno)
     for wpis, slowo in (("", "ala"), ("a", "ala"), ("xyz", "ala"),
                         ("xyz ", "ma"), ("ala ", "ma"), ("ala ma ko", "kota"),
@@ -1610,7 +1609,10 @@ def test_p47_po_dyktandzie_podpowiedz_ctrl_y(okno):
     okno.wejscie.AppendText("a")
     assert mowione == ["Enter: dalej, Ctrl+Y: powtórz dyktando."]
     okno.wczytaj_lekcje(0)
-    assert okno.podpowiedz == okno_mod.PODPOWIEDZ
+    okno.wejscie.SetValue(okno.aktualny_wzor)
+    mowione.clear()
+    okno.wejscie.AppendText("a")
+    assert mowione == [okno_mod.PODPOWIEDZ]
 
 
 def test_p47_pusty_wlasny_tekst_jest_powiedziany(okno):
@@ -1698,7 +1700,7 @@ def test_p48_po_lekcji_nie_mowi_o_udanym_zapisie(okno, monkeypatch):
 def test_p48_dyktando_mowi_dwa_bledy_reszta_w_polu(okno):
     mowione = _sluchaj(okno)
     wyslij_menu(okno, okno_mod.ID_DYKTANDO)
-    okno.aktualny_wzor = "ala ma kota i psa"
+    okno.cwiczenie.wzorzec = "ala ma kota i psa"
     okno.wejscie.SetValue("alx mx kotx i psa")
     okno.zakoncz_dyktando()
     pole = okno.komunikat_pole.GetValue()
@@ -1717,7 +1719,7 @@ def test_p49_ctrl_e_kasuje_od_bledu_i_mowi_co_dalej(okno):
     assert okno.wejscie.GetInsertionPoint() == 4
     assert mowione[-1] == "Cofnięte do błędu. Dalej: ma."
     okno.wejscie.SetValue("ala ma kota i psa")
-    assert okno.uczynczona
+    assert okno.cwiczenie.ukonczone
 
 
 def test_p49_ctrl_e_bez_bledu_i_po_koncu_nic_nie_kasuje(okno):
@@ -1738,9 +1740,9 @@ def test_p49_ctrl_e_nadmiar_znakow_konczy_lekcje(okno):
     okno.wejscie.SetValue("")
     wzor = okno.aktualny_wzor
     okno.wejscie.SetValue(wzor + "x")
-    assert not okno.uczynczona
+    assert not okno.cwiczenie.ukonczone
     wyslij_menu(okno, okno_mod.ID_COFNIJ)
-    assert okno.wejscie.GetValue() == wzor and okno.uczynczona
+    assert okno.wejscie.GetValue() == wzor and okno.cwiczenie.ukonczone
     assert okno.komunikat_pole.GetValue().startswith("Lekcja ukończona")
 
 
@@ -1794,7 +1796,7 @@ def _przepisz(okno, sekundy=20):
     wzor = okno.aktualny_wzor
     for i in range(1, len(wzor), 15):
         okno.wejscie.SetValue(wzor[:i])
-    okno.start_casu -= sekundy
+    okno.cwiczenie.start -= sekundy
     okno.wejscie.SetValue(wzor)
 
 
@@ -1803,7 +1805,7 @@ def test_p50_wynik_mowi_czy_lekcja_jest_zaliczona(okno):
     _przepisz(okno)
     assert mowione[-1].startswith("Lekcja ukończona i zaliczona! Celność 100%")
     okno.powtorz_lekcje()
-    okno.bledy_sesji = {"a": len(okno.aktualny_wzor) // 2}
+    okno.cwiczenie.bledy = {"a": len(okno.aktualny_wzor) // 2}
     _przepisz(okno)
     assert mowione[-1].startswith("Koniec. Celność ")
     assert "do zaliczenia 95%" in mowione[-1][:40]
@@ -1816,7 +1818,7 @@ def test_p50_na_czas_i_wklejone_nie_mowia_o_zaliczeniu(okno):
     assert "zalicz" not in mowione[-1]
     okno.wczytaj_lekcje(0)
     okno.wejscie.SetValue("")
-    okno.wklejono = True
+    okno.cwiczenie.wklejono = True
     okno.wejscie.SetValue(okno.aktualny_wzor)
     assert "wklejony" in mowione[-1] and "zalicz" not in mowione[-1]
 
@@ -1852,7 +1854,7 @@ def test_p51_f6_literuje_nastepne_slowo(okno):
 
 def test_p51_f6_w_dyktandzie_nie_zdradza_bledu(okno):
     wyslij_menu(okno, okno_mod.ID_DYKTANDO)
-    okno.aktualny_wzor = "ala ma kota"
+    okno.cwiczenie.wzorzec = "ala ma kota"
     mowione = _sluchaj(okno)
     okno.wejscie.SetValue("xxx ")
     wyslij_menu(okno, okno_mod.ID_LITERUJ)
@@ -1866,14 +1868,14 @@ def test_p52_po_niepoprawionym_bledzie_znaki_sie_nie_licza(okno):
     okno.wejscie.SetValue(wzor[:9])
     okno.wejscie.SetValue(wzor[:9] + "#")
     okno.wejscie.SetValue(wzor[:9] + "#" * 12)
-    okno.start_casu -= 100
+    okno.cwiczenie.start -= 100
     okno._on_timer(None)
     assert "Wpisano 9 z" in mowione[-1]
     assert "Tekst od błędu na pozycji 10 się nie liczy." in mowione[-1]
     assert logika.wczytaj_historie()[-1]["znaki"] == 9
     okno.start_tryb_czasowy(limit=60)
     okno.wejscie.SetValue(okno.aktualny_wzor[:9])
-    okno.start_casu -= 100
+    okno.cwiczenie.start -= 100
     okno._on_timer(None)
     assert "Wpisano 9 z" in mowione[-1] and "nie liczy" not in mowione[-1]
 

@@ -145,7 +145,7 @@ def wykonaj(okno, okienka, nazwa, liczba):
     if nazwa == "dobrze":
         for znak in wzor[len(teraz):len(teraz) + los.randint(1, 25)]:
             pole.AppendText(znak)
-            if okno.uczynczona:
+            if okno.cwiczenie.ukonczone:
                 break
     elif nazwa == "zle":
         pole.AppendText(los.choice("#xq ;A"))
@@ -158,15 +158,15 @@ def wykonaj(okno, okienka, nazwa, liczba):
     elif nazwa == "dokoncz":
         for znak in wzor[len(teraz):][:600]:
             pole.AppendText(znak)
-            if okno.uczynczona:
+            if okno.cwiczenie.ukonczone:
                 break
     elif nazwa == "enter":
         zdarzenie = wx.CommandEvent(wx.EVT_TEXT_ENTER.typeId, pole.GetId())
         zdarzenie.SetEventObject(pole)
         pole.GetEventHandler().ProcessEvent(zdarzenie)
     elif nazwa == "czas_mija":
-        if okno.timer_limit and okno.start_casu is not None:
-            okno.start_casu -= okno.timer_limit - los.choice((5, 0, -3))
+        if okno.cwiczenie.odliczanie and okno.cwiczenie.start is not None:
+            okno.cwiczenie.start -= okno.cwiczenie.odliczanie - los.choice((5, 0, -3))
             okno._on_timer(None)
     elif nazwa == "wybierz_lekcje":
         okno.wybor.SetSelection(los.randrange(okno.wybor.GetCount()))
@@ -201,23 +201,18 @@ def wady_stanu(okno, nazwa, katalog):
 
     tekst, wzor = okno.wejscie.GetValue(), okno.aktualny_wzor
     ignoruj = okno.ignoruj_check.GetValue()
-    if not okno.tryb_dyktanda and okno.wzor.GetValue() != wzor:
+    if not okno.cwiczenie.ze_sluchu and okno.wzor.GetValue() != wzor:
         wady.append("pole z tekstem inne niż wzorzec")
-    if okno.tryb_dyktanda and okno.wzor.GetValue():
+    if okno.cwiczenie.ze_sluchu and okno.wzor.GetValue():
         wady.append("dyktando pokazuje wzorzec")
-    if not okno.tryb_dyktanda and not okno.uczynczona:
+    if not okno.cwiczenie.ze_sluchu and not okno.cwiczenie.ukonczone:
         pozycja = logika.pierwszy_blad(tekst, wzor, ignoruj)
         if tekst:
-            _, bledy = logika.porownaj(tekst, wzor, ignoruj)
-            if okno.bledy_licznik != bledy:
-                wady.append("licznik błędów {} zamiast {}".format(
-                    okno.bledy_licznik, bledy))
-            if okno.ostatni_blad != pozycja:
+            if okno.cwiczenie.blad != pozycja:
                 wady.append("pozycja błędu {} zamiast {}".format(
-                    okno.ostatni_blad, pozycja))
-            if okno.poprzednia_dlugosc != len(tekst):
-                wady.append("zapamiętana długość {} zamiast {}".format(
-                    okno.poprzednia_dlugosc, len(tekst)))
+                    okno.cwiczenie.blad, pozycja))
+            if okno.cwiczenie.tekst != tekst:
+                wady.append("zapamiętany tekst inny niż w polu")
             a, b = ((tekst.casefold(), wzor.casefold()) if ignoruj
                     else (tekst, wzor))
             if a == b:
@@ -232,7 +227,7 @@ def wady_stanu(okno, nazwa, katalog):
     if nazwa == "ID_STAN" and Nagranie.mowione and not (
             Nagranie.mowione[-1].startswith(stan)):
         wady.append("F4 mówi co innego niż pole: " + Nagranie.mowione[-1][:60])
-    if bool(okno.timer_limit) != okno.timer.IsRunning():
+    if bool(okno.cwiczenie.odliczanie) != okno.timer.IsRunning():
         wady.append("zegar i limit czasu się nie zgadzają")
     if okno.wybor.GetSelection() < 0:
         wady.append("lista lekcji bez wyboru")

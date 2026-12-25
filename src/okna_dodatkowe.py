@@ -8,6 +8,7 @@ import dyktando_okno
 import dzwieki
 import edukacja
 import edukacja_okno
+import gra_klawisze_okno
 import profile_ucznia
 import klawiatura_okno
 import kopia_okienka
@@ -15,6 +16,7 @@ import logika
 import moje_lekcje
 import moje_lekcje_okno
 import motyw
+import numeryczna_okno
 import pierwsze_kroki
 import pierwsze_kroki_okno
 import plan_nauki
@@ -23,6 +25,8 @@ import start_okno
 import po_kawalku_okno
 import pomoc_okno
 import raport_okno
+import skroty_trening_okno
+import spis_lekcji_okno
 import tekst_z_pliku_okno
 import ustawienia as ust
 import ustawienia_okno
@@ -35,12 +39,12 @@ class OknaDodatkowe:
     """Wygląd i inne okna."""
 
     def sprawdz_aktualizacje(self, event=None):
-        self._zatrzymaj_zegar()
+        self.cwiczenie.zatrzymaj()
         try:
             with aktualizacje_okno.OknoAktualizacji(self) as dialog:
                 dialog.ShowModal()
         finally:
-            self._wznow_zegar()
+            self.cwiczenie.wznow()
             self.wejscie.SetFocus()
 
     def zastosuj_wyglad(self):
@@ -63,7 +67,7 @@ class OknaDodatkowe:
             historia, LEKCJE, self.wybor.GetStringSelection(), ust.cel_minut(u))
         profil = self._profile_uczniow()
         opis = "Profil: " + profil.nazwy[profil.aktywny] + "\n" + opis
-        self._zatrzymaj_zegar()
+        self.cwiczenie.zatrzymaj()
         try:
             with start_okno.OknoNawigacji(
                     self, "Nauka pisania", start_okno.OPCJE_STARTU,
@@ -71,7 +75,7 @@ class OknaDodatkowe:
                 okno.ShowModal()
                 wybor = okno.wybrana
         finally:
-            self._wznow_zegar()
+            self.cwiczenie.wznow()
         self.wejscie.SetFocus()
         if wybor == "od_poczatku":
             self.wczytaj_lekcje(0)
@@ -324,10 +328,10 @@ class OknaDodatkowe:
         self.mowca.odswiez()
         self.zastosuj_wyglad()
         self.ignoruj_check.SetValue(ustawienia["ignoruj_wielkosc"])
-        przed = self.uczynczona
+        przed = self.cwiczenie.ukonczone
         if self.wejscie.GetValue():
             self.sprawdz()
-        if self.uczynczona == przed:  # wynik lekcji jest ważniejszy
+        if self.cwiczenie.ukonczone == przed:  # wynik lekcji jest ważniejszy
             self.komunikat(" ".join(dialog.problemy) or "Ustawienia zapisane.",
                            mow=True)
 
@@ -353,7 +357,7 @@ class OknaDodatkowe:
         opis = edukacja.opis_ucznia(profile.nazwy[profile.aktywny], historia, u, LEKCJE)
         dni = plan_nauki.sekundy_dzisiaj(historia)
         procent = min(100, round(100 * dni / (ust.cel_minut(u) * 60)))
-        self._zatrzymaj_zegar()
+        self.cwiczenie.zatrzymaj()
         try:
             with start_okno.OknoNawigacji(
                     self, "Centrum nauki", edukacja_okno.OPCJE, self.wyglad(),
@@ -361,7 +365,7 @@ class OknaDodatkowe:
                 okno.ShowModal()
                 wybor = okno.wybrana
         finally:
-            self._wznow_zegar()
+            self.cwiczenie.wznow()
         self.wejscie.SetFocus()
         if wybor == "kurs":
             self._start_kurs_edukacyjny(edukacja.plan_indywidualny(historia, LEKCJE, u))
@@ -420,7 +424,7 @@ class OknaDodatkowe:
         ident = edukacja_okno.wybierz_profil(self, profile)
         if ident is None or ident == profile.aktywny:
             return
-        if self.wejscie.GetValue() and not self.uczynczona:
+        if self.wejscie.GetValue() and not self.cwiczenie.ukonczone:
             if wx.MessageBox("Zmiana profilu zakończy bieżące, nieukończone "
                              "ćwiczenie. Czy kontynuować?", "Zmiana profilu",
                              wx.YES_NO | wx.NO_DEFAULT, self) != wx.YES:
@@ -431,3 +435,40 @@ class OknaDodatkowe:
                            mow=True)
             return
         wx.CallAfter(przelacz, ident)
+
+    def znajdz_lekcje(self, event=None):
+        """Ctrl+F: spis lekcji z wyszukiwaniem i stanem zaliczenia."""
+        with spis_lekcji_okno.OknoSpisuLekcji(
+                self, self.wypowiedz, logika.wczytaj_historie(), LEKCJE,
+                biezaca=self.wybor.GetStringSelection(),
+                wyglad=self.wyglad(), dzial=dzial) as okno:
+            okno.ShowModal()
+            nazwa = okno.wybrana
+        if nazwa in nazwy_lekcji():
+            self.wczytaj_lekcje(nazwy_lekcji().index(nazwa))
+        else:
+            self.wejscie.SetFocus()
+
+    def trening_skrotow(self, event=None):
+        """F9: program mówi czynność, a osoba naciska jej skrót."""
+        with skroty_trening_okno.OknoTreninguSkrotow(
+                self, self.wypowiedz, wyglad=self.wyglad(),
+                dzwieki=dzwieki) as okno:
+            okno.ShowModal()
+        self.wejscie.SetFocus()
+
+    def klawiatura_numeryczna(self, event=None):
+        """Ctrl+Shift+N: cyfry i działania na bloku po prawej stronie."""
+        with numeryczna_okno.OknoKlawiaturyNumerycznej(
+                self, self.wypowiedz, wyglad=self.wyglad(),
+                dzwieki=dzwieki) as okno:
+            okno.ShowModal()
+        self.wejscie.SetFocus()
+
+    def zlap_klawisz(self, event=None):
+        """Gra na szybkie znajdowanie klawiszy. Nie zapisuje wyników."""
+        with gra_klawisze_okno.OknoGry(
+                self, self.wypowiedz, wyglad=self.wyglad(),
+                dzwieki=dzwieki) as okno:
+            okno.ShowModal()
+        self.wejscie.SetFocus()

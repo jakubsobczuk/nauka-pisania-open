@@ -136,4 +136,4 @@ def test_ukonczenie_lekcji(rok):
     for znak in wzor[:-1]:
         o.wejscie.AppendText(znak)
     zmierz("ukończenie lekcji", lambda: o.wejscie.AppendText(wzor[-1]))
-    assert o.uczynczona
+    assert o.cwiczenie.ukonczone

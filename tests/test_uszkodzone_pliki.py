@@ -113,5 +113,5 @@ def test_program_dziala_z_zepsutymi_plikami(program, rodzaj):
     okno.wczytaj_lekcje(0)
     for znak in okno.aktualny_wzor:
         okno.wejscie.AppendText(znak)
-    assert okno.uczynczona
+    assert okno.cwiczenie.ukonczone
     assert okno.komunikat_pole.GetValue()

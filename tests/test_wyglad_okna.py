@@ -117,11 +117,11 @@ def test_zmiana_wygladu_nie_przerywa_pisania(otworz):
     okno = otworz()
     poczatek = okno.aktualny_wzor[:4]
     okno.wejscie.SetValue(poczatek)
-    start = okno.start_casu
+    start = okno.cwiczenie.start
     menu(okno, okno_mod.ID_WIEKSZE)
     menu(okno, okno_mod.ID_MOTYWY + 3)
     assert okno.wejscie.GetValue() == poczatek
-    assert okno.start_casu == start
+    assert okno.cwiczenie.start == start
 
 
 def test_podglad_idzie_za_pisaniem(otworz):
