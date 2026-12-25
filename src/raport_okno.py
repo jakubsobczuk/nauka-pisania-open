@@ -15,13 +15,18 @@ import wyglad_dialogu
 FILTR = "Arkusz CSV (*.csv)|*.csv|Zwykły tekst (*.txt)|*.txt"
 
 
-def tekst_raportu(historia, dzisiaj=None):
-    """Cały raport: tytuł działu, treść i pusty wiersz między działami."""
+def tekst_raportu(historia, dzisiaj=None, poziomy=""):
+    """Cały raport: tytuł działu, treść i pusty wiersz między działami.
+
+    poziomy: gotowe linie o zaliczonych lekcjach w poziomach kursu.
+    """
     historia = zestawienia.migawka(historia)
     sekcje = zestawienia.sekcje_raportu(historia, dzisiaj)
     if zestawienia.poprawne_wpisy(historia, z_gra=True):
         # Zaraz po podsumowaniu, żeby nie trzeba było przechodzić wykresów.
         sekcje.insert(1, ("Osiągnięcia", osiagniecia.opis(historia)))
+    if poziomy:
+        sekcje.insert(1, ("Poziomy kursu", poziomy))
     tydzien = zestawienia.opis_tygodnia(historia, dzisiaj)
     if tydzien:
         sekcje.insert(1, ("Ostatnie 7 dni", tydzien))
@@ -65,7 +70,7 @@ class OknoRaportu(wx.Dialog):
     """Raport postępów. Użycie: with OknoRaportu(self, historia) as o: o.ShowModal()"""
 
     def __init__(self, rodzic, historia, dzisiaj=None, wybierz=None,
-                 powiadom=None, wyglad=None):
+                 powiadom=None, wyglad=None, poziomy=""):
         super().__init__(rodzic, title="Raport postępów",
                          style=wx.DEFAULT_DIALOG_STYLE | wx.RESIZE_BORDER)
         self.historia = historia
@@ -75,7 +80,7 @@ class OknoRaportu(wx.Dialog):
         etykieta = wx.StaticText(self, label="Raport:")
         self.pole = wx.TextCtrl(self, style=wx.TE_MULTILINE | wx.TE_READONLY)
         self.pole.SetMinSize(self.FromDIP(wx.Size(560, 360)))
-        self.pole.SetValue(tekst_raportu(historia, dzisiaj))
+        self.pole.SetValue(tekst_raportu(historia, dzisiaj, poziomy))
         self.pole.SetInsertionPoint(0)
         self.zapisz_btn = wx.Button(self, label="&Zapisz do pliku...")
         self.zamknij_btn = wx.Button(self, wx.ID_CANCEL, label="Zamknij")

@@ -127,11 +127,12 @@ def test_zdanie_o_liczbie(ile, poczatek):
 def test_kolejnosc_tab_i_etykiety(otworz):
     okno, _ = otworz()
     dzieci = list(okno.GetChildren())
-    assert dzieci[1:3] + dzieci[4:] == [
-        okno.szukaj, okno.tylko_nowe, okno.lista, okno.zacznij_btn,
-        okno.zamknij_btn]
-    assert dzieci[0].GetLabel() == "Szukaj:"
-    assert dzieci[3].GetLabel() == "Lekcje:"
+    assert [d for d in dzieci if not isinstance(d, wx.StaticText)] == [
+        okno.szukaj, okno.poziom, okno.temat, okno.tylko_nowe, okno.lista,
+        okno.zacznij_btn, okno.zamknij_btn]
+    for pole, etykieta in ((okno.szukaj, "Szukaj:"), (okno.poziom, "Poziom:"),
+                           (okno.temat, "Temat:"), (okno.lista, "Lekcje:")):
+        assert dzieci[dzieci.index(pole) - 1].GetLabel() == etykieta
 
 
 def test_na_poczatku_zaznaczona_biezaca(otworz):
@@ -148,6 +149,40 @@ def test_mowi_tylko_ostatnia_zmiane(otworz):
     assert powiedziane == []
     czekaj(1.0)
     assert powiedziane == ["Znaleziono 1 lekcję: Zdania 3. Nowa."]
+
+
+DZIALY = {"Klawisze f i j": ("1. Klawisze", "Środek"),
+          "Klawisze d i k": ("1. Klawisze", "Boki"),
+          "Żółw i łódź": ("2. Słowa", "Żeglowanie"),
+          "Zdania 3": ("2. Słowa", "Łąka")}
+
+
+def wybierz(lista, tekst):
+    lista.SetStringSelection(tekst)
+    zdarzenie = wx.CommandEvent(wx.EVT_CHOICE.typeId, lista.GetId())
+    zdarzenie.SetEventObject(lista)
+    lista.ProcessEvent(zdarzenie)
+
+
+def test_poziom_i_temat_zawezaja_liste(otworz):
+    okno, powiedziane = otworz(dzial=DZIALY.get)
+    assert list(okno.poziom.GetItems()) == ["Wszystkie poziomy", "1. Klawisze", "2. Słowa"]
+    # Bez wybranego poziomu alfabetycznie, bo tematów jest ponad sto.
+    assert list(okno.temat.GetItems()) == [
+        "Wszystkie tematy", "Boki", "Łąka", "Środek", "Żeglowanie"]
+    wybierz(okno.poziom, "2. Słowa")
+    assert [n for n, _ in okno.widoczne] == ["Żółw i łódź", "Zdania 3"]
+    assert list(okno.temat.GetItems()) == ["Wszystkie tematy", "Żeglowanie", "Łąka"]
+    czekaj(1.0)
+    assert powiedziane == ["Znaleziono 2 lekcje. Pierwsza: Żółw i łódź. Nowa."]
+    wybierz(okno.temat, "Łąka")
+    assert [n for n, _ in okno.widoczne] == ["Zdania 3"]
+    # Zmiana poziomu zapomina temat, którego w nim nie ma.
+    wybierz(okno.poziom, "1. Klawisze")
+    assert okno.temat.GetSelection() == 0
+    assert [n for n, _ in okno.widoczne] == ["Klawisze f i j", "Klawisze d i k"]
+    wybierz(okno.poziom, "Wszystkie poziomy")
+    assert len(okno.widoczne) == 4
 
 
 def test_filtr_zostawia_zaznaczenie(otworz):

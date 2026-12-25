@@ -173,7 +173,7 @@ def test_start_okna_niczego_nie_gubi(dane):
             assert (dane / nazwa).read_bytes() == tresc, nazwa
     # Rekord przechodzi pod nową nazwę lekcji, wartości zostają te same.
     assert json.loads((dane / "wyniki.json").read_text(encoding="utf-8")) == {
-        plan_nauki.DAWNE_NAZWY.get(nazwa, nazwa): wynik
+        plan_nauki.nowa_nazwa(nazwa) or nazwa: wynik
         for nazwa, wynik in REKORDY_DZIS.items()}
     po = json.loads((dane / "ustawienia.json").read_text(encoding="utf-8"))
     for klucz, wartosc in USTAWIENIA_DZIS.items():

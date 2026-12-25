@@ -38,7 +38,7 @@ import statystyki as zestawienia
 import tekst_wlasny
 import ustawienia as ust
 import wymowa
-from lekcje import LEKCJE, nazwy_lekcji, dolacz_wlasne
+from lekcje import LEKCJE, nazwy_lekcji, dolacz_wlasne, dzial
 from menu import *  # noqa: F401,F403  (numery ID_)
 from mowa import Mowca
 from okna_dodatkowe import OknaDodatkowe
@@ -876,8 +876,12 @@ class GlowneOkno(OknaDodatkowe, wx.Frame):
         self.start_cwiczenia("Trening, ćwiczeń: {}. ".format(len(plan)))
 
     def o_biezacej_lekcji(self, event=None):
-        """Ctrl+I: nowe klawisze lekcji i którym palcem je nacisnąć."""
-        self.komunikat(o_lekcji.opis(LEKCJE, self.wybor.GetSelection()), mow=True)
+        """Ctrl+I: nowe klawisze lekcji, którym palcem je nacisnąć i dział."""
+        indeks = self.wybor.GetSelection()
+        poziom, temat = dzial(LEKCJE[indeks][0])
+        miejsce = ("Poziom {}. Temat: {}.".format(poziom, temat)
+                   if temat != poziom else temat + ".")  # własne lekcje
+        self.komunikat(o_lekcji.opis(LEKCJE, indeks) + "\n" + miejsce, mow=True)
 
     def zacznij_fragment(self, sesja, przed=""):
         """Bieżący fragment pliku staje się wzorcem ćwiczenia."""
@@ -1030,7 +1034,7 @@ class GlowneOkno(OknaDodatkowe, wx.Frame):
         with spis_lekcji_okno.OknoSpisuLekcji(
                 self, self.wypowiedz, logika.wczytaj_historie(), LEKCJE,
                 biezaca=self.wybor.GetStringSelection(),
-                wyglad=self.wyglad()) as okno:
+                wyglad=self.wyglad(), dzial=dzial) as okno:
             okno.ShowModal()
             nazwa = okno.wybrana
         if nazwa in nazwy_lekcji():

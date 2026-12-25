@@ -5,6 +5,7 @@ from datetime import date
 import pytest
 import wx
 
+import lekcje
 import plan_nauki
 import plan_okno
 
@@ -100,6 +101,33 @@ def test_opis_postepu_liczy_czas_i_dni():
     assert "Zaliczone lekcje: 2 z 3." in opis
     assert "2 minuty 5 sekund. Cel: 15 minut." in opis
     assert "Dni z rzędu: 2." in opis
+
+
+def test_postep_poziomow_w_kolejnosci_kursu():
+    poziomy = {"Pierwsza": "1. Łatwe", "Druga": "1. Łatwe", "Trzecia": "2. Trudne"}
+    assert plan_nauki.postep_poziomow(
+        [wpis("Druga"), wpis("Trzecia", celnosc=80)], LEKCJE,
+        lambda nazwa: (poziomy[nazwa], "")) == {
+            "1. Łatwe": "1. Łatwe: zaliczone 1 z 2.",
+            "2. Trudne": "2. Trudne: zaliczone 0 z 1."}
+
+
+@pytest.mark.parametrize("dawna, nowa", [
+    ("Domknięcia: końcówki -ka", "Końcówki: -ka"),
+    ("Domknięcia: czasowniki", "Końcówki: czasowniki"),
+    ("W klubie: sala", "W klubie sportowym: sala"),
+    ("W klubie sportowym: sala", None), ("Moja lekcja", None)])
+def test_lekcja_o_zmienionej_nazwie(dawna, nowa):
+    assert plan_nauki.nowa_nazwa(dawna) == nowa
+
+
+def test_zmienione_nazwy_wskazuja_istniejace_lekcje():
+    nazwy = {nazwa for nazwa, _ in lekcje.LEKCJE_PROGRAMU}
+    tematy = {nazwa.partition(": ")[0] for nazwa in nazwy}
+    assert set(plan_nauki.DAWNE_NAZWY.values()) <= nazwy
+    assert set(plan_nauki.DAWNE_TEMATY.values()) <= tematy
+    assert not nazwy & set(plan_nauki.DAWNE_NAZWY)
+    assert not tematy & set(plan_nauki.DAWNE_TEMATY)
 
 
 def test_opis_postepu_po_osiagnieciu_celu():

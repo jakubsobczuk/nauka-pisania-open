@@ -20,13 +20,13 @@ SLOWO = re.compile(r"[^\W\d_]{4,}")
 WYJATKI = {
     # ćwiczenia palców i sylaby
     "asdf", "fdsa", "qwert", "trewq", "yuiop", "poiuy", "zxcvb", "bvcxz",
-    "fjdk", "qwer", "tyui", "zasd", "blio", "szko",
+    "fjdk", "qwer", "tyui", "zasd", "blio", "szko", "pocz",
     # klawisze, adresy i ścieżki
     "backspace", "control", "delete", "nvda", "users", "imie", "przyklad",
     # zmyślone miejscowości i skrót
     "nibylandia", "przykładowie", "zmyślowo", "godz",
-    # rzadkie słowa
-    "podkreślnik", "mikroczipu",
+    # rzadkie słowa i tytuł
+    "podkreślnik", "mikroczipu", "vadis",
 }
 
 

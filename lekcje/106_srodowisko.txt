@@ -1,4 +1,4 @@
-Środowisko przyrody: rośliny|Drzewo gubi liść, kwiat kwitnie, krzew owocuje, trawa rośnie.
-Środowisko przyrody: pogoda|Chmura zasłania słońce, wiatr niesie deszcz, a nocą łapie mróz.
-Środowisko przyrody: ochrona|Segreguję śmieci na recykling. Oszczędzam wodę, dbam o las.
-Środowisko przyrody: w zdaniach|Sadzę drzewo w ogrodzie. Las jest domem zwierząt. Nie rzucaj śmieci na ziemię. Zakręcam kran, gdy myję zęby. Na zakupy biorę własną torbę z materiału.
+Środowisko: rośliny|Drzewo gubi liść, kwiat kwitnie, krzew owocuje, trawa rośnie.
+Środowisko: pogoda|Chmura zasłania słońce, wiatr niesie deszcz, a nocą łapie mróz.
+Środowisko: ochrona|Segreguję śmieci na recykling. Oszczędzam wodę, dbam o las.
+Środowisko: w zdaniach|Sadzę drzewo w ogrodzie. Las jest domem zwierząt. Nie rzucaj śmieci na ziemię. Zakręcam kran, gdy myję zęby. Na zakupy biorę własną torbę z materiału.

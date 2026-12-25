@@ -54,11 +54,21 @@ Ctrl+K otwiera okno, w którym nie da się niczego zepsuć. Naciśnij dowolny kl
 
 ## Zwykła lekcja
 
-Kurs zaczyna się od dwóch klawiszy i dokłada po dwa. Potem są kolejne rzędy, słowa, polskie litery, wielkie litery, cyfry, zdania i znaki specjalne.
+Kurs zaczyna się od dwóch klawiszy i dokłada po dwa. Ma siedem poziomów:
+
+1. Klawisze.
+2. Polskie znaki, wielkie litery i cyfry.
+3. Zdania i znaki specjalne.
+4. Ortografia i gramatyka.
+5. Słownictwo.
+6. Miejsca i sytuacje.
+7. Długie teksty.
+
+Każdy poziom dzieli się na tematy, na przykład „Wielkie litery” albo „Pogoda i pory roku”. Nie musisz iść po kolei. Dowolny poziom i temat znajdziesz przez Ctrl+F.
 
 W oknie chodzisz klawiszem Tab. Kolejność pól to: lista lekcji, pole wyboru o wielkości liter, tekst do wpisania, pole na twój tekst, pole „Komunikat” i przyciski. Menu otwierasz klawiszem Alt. Ma sześć części: Lekcje, Ćwiczenia, Czytanie, Postępy, Widok i Pomoc.
 
-Strzałki na liście tylko przeglądają lekcje, nie przenoszą cię nigdzie dalej. Ctrl+I mówi o wybranej lekcji: który to numer, jak jest długa i jakie nowe klawisze poznasz, którymi palcami.
+Strzałki na liście tylko przeglądają lekcje, nie przenoszą cię nigdzie dalej. Ctrl+I mówi o wybranej lekcji: który to numer, jak jest długa i jakie nowe klawisze poznasz, którymi palcami. Na końcu podaje poziom i temat.
 
 ### Podczas pisania
 
@@ -89,11 +99,13 @@ Tekst wklejony w całości nie daje wyniku. Trzeba go naprawdę napisać.
 
 ### Co dalej?
 
-Nie wiesz, co dziś ćwiczyć? Ctrl+P pokaże plan, najwyżej trzy kroki: rozgrzewkę, trudne znaki i lekcję. Rozgrzewką może być zaliczona lekcja, do której dawno nie zaglądałeś. Strzałki wybierają krok, Enter go zaczyna, Escape zamyka. Usłyszysz tam też swoje postępy i cel na dzień.
+Nie wiesz, co dziś ćwiczyć? Ctrl+P pokaże plan, najwyżej trzy kroki: rozgrzewkę, trudne znaki i lekcję. Rozgrzewką może być zaliczona lekcja, do której dawno nie zaglądałeś. Strzałki wybierają krok, Enter go zaczyna, Escape zamyka. Usłyszysz tam też swoje postępy, także w poziomie, na którym jesteś, i cel na dzień.
 
 ### Znajdź lekcję
 
 Ctrl+F otwiera spis lekcji. Wpisz kawałek nazwy, nawet bez polskich liter, na przykład „cyfry”. Program powie, ile lekcji znalazł. Strzałka w dół przechodzi na listę, gdzie przy każdej lekcji słychać, czy jest zaliczona i jaki masz najlepszy wynik. Pole wyboru „Tylko niezaliczone” ukrywa resztę. Enter zaczyna lekcję, Escape zamyka okno.
+
+Pod polem „Szukaj” są listy „Poziom” i „Temat”. Wybierz poziom, a na liście tematów zostaną tylko jego tematy. Bez wybranego poziomu są tam wszystkie tematy, w kolejności alfabetycznej.
 
 ### Tryb na czas
 

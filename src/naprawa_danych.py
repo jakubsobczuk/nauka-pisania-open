@@ -69,9 +69,9 @@ def przenies_rekordy(nazwy):
     """Rekord lekcji o zmienionej nazwie przechodzi pod nową nazwę."""
     rekordy = logika.wczytaj_wyniki()
     dawne = [n for n in rekordy if n not in nazwy
-             and plan_nauki.DAWNE_NAZWY.get(n) in nazwy]
+             and plan_nauki.nowa_nazwa(n) in nazwy]
     for dawna in dawne:
-        nowa, wynik = plan_nauki.DAWNE_NAZWY[dawna], rekordy.pop(dawna)
+        nowa, wynik = plan_nauki.nowa_nazwa(dawna), rekordy.pop(dawna)
         rekordy[nowa] = max(wynik, rekordy.get(nowa, wynik))
     if dawne:
         logika._zapisz_calosc(logika.sciezka_wynikow(),
@@ -128,7 +128,7 @@ def ostatnia_lekcja(zapisana, historia, nazwy):
         if not isinstance(nazwa, str):
             continue
         if nazwa not in nazwy:
-            nazwa = plan_nauki.DAWNE_NAZWY.get(nazwa)
+            nazwa = plan_nauki.nowa_nazwa(nazwa)
         if nazwa in nazwy:
             return nazwa
     return ""

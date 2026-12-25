@@ -1069,6 +1069,7 @@ def test_p27_o_tej_lekcji(okno):
     tekst = okno.komunikat_pole.GetValue()
     assert tekst.startswith("Lekcja 1 z {}: ".format(len(LEKCJE)))
     assert "Nowe klawisze: " in tekst
+    assert tekst.endswith("Poziom 1. Klawisze. Temat: Pierwsze klawisze.")
     assert okno.wejscie.GetValue() == wpisane
 
 
@@ -1076,6 +1077,30 @@ def test_p27_opis_dotyczy_wybranej_lekcji(okno):
     okno.wczytaj_lekcje(3)
     wyslij_menu(okno, okno_mod.ID_O_LEKCJI)
     assert okno.komunikat_pole.GetValue().startswith("Lekcja 4 z ")
+
+
+def test_p27_wlasna_lekcja_nie_ma_poziomu(okno):
+    okno.sciezka_moich_lekcji().write_text("Imiona|Ala i Ola\n", encoding="utf-8")
+    okno.odswiez_lekcje()
+    okno.wczytaj_lekcje(len(LEKCJE) - 1)
+    wyslij_menu(okno, okno_mod.ID_O_LEKCJI)
+    assert okno.komunikat_pole.GetValue().endswith("\nMoje lekcje.")
+
+
+def test_poziomy_kursu_w_planie_i_raporcie(okno, monkeypatch):
+    logika.dodaj_rekord_historii({
+        "data": "2026-12-01T10:00:00", "lekcja": LEKCJE[0][0], "celnosc": 99.0,
+        "znaki": len(LEKCJE[0][1]), "czas_s": 30, "znaki_na_minute": 90})
+    teksty = []
+    monkeypatch.setattr("plan_okno.OknoPlanu.ShowModal",
+                        lambda self: teksty.append(self.postep.GetValue()))
+    monkeypatch.setattr("raport_okno.OknoRaportu.ShowModal",
+                        lambda self: teksty.append(self.pole.GetValue()))
+    wyslij_menu(okno, okno_mod.ID_CO_DALEJ)
+    wyslij_menu(okno, okno_mod.ID_RAPORT)
+    w_planie, w_raporcie = teksty
+    assert w_planie.endswith("\n1. Klawisze: zaliczone 1 z 29.")
+    assert "Poziomy kursu\n1. Klawisze: zaliczone 1 z 29.\n2. " in w_raporcie
 
 
 def _p29_otworz(okno, monkeypatch, tmp_path):
@@ -1974,10 +1999,10 @@ def test_p54_okno_dostaje_biezaca_lekcje_i_historie(okno, monkeypatch):
     dostalo = {}
     prawdziwe = spis_lekcji_okno.OknoSpisuLekcji.__init__
 
-    def init(self, rodzic, powiedz, historia, lekcje, biezaca=None, wyglad=None):
-        dostalo.update(historia=historia, lekcje=lekcje, biezaca=biezaca)
-        prawdziwe(self, rodzic, powiedz, historia, lekcje, biezaca=biezaca,
-                  wyglad=wyglad)
+    def init(self, rodzic, powiedz, historia, lekcje, biezaca=None, **reszta):
+        dostalo.update(historia=historia, lekcje=lekcje, biezaca=biezaca,
+                       dzial=reszta["dzial"](lekcje[0][0]))
+        prawdziwe(self, rodzic, powiedz, historia, lekcje, biezaca=biezaca, **reszta)
 
     monkeypatch.setattr(spis_lekcji_okno.OknoSpisuLekcji, "__init__", init)
     okno.wczytaj_lekcje(2)
@@ -1986,6 +2011,7 @@ def test_p54_okno_dostaje_biezaca_lekcje_i_historie(okno, monkeypatch):
     assert dostalo["biezaca"] == LEKCJE[2][0]
     assert dostalo["lekcje"] == LEKCJE
     assert dostalo["historia"][-1]["lekcja"] == LEKCJE[0][0]
+    assert dostalo["dzial"] == ("1. Klawisze", "Pierwsze klawisze")
 
 
 def test_p57_caps_lock_i_uklad_przy_bledzie(okno, monkeypatch):

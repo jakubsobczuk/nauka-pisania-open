@@ -1,5 +1,5 @@
-Przystanki: dwie samogłoski|Dzielę wyrazy na sylaby: ko-ty, la-ta, mo-że, ma-ma, ta-ta, zu-pa, wo-da, do-my.
-Przystanki: przed spółgłoską|Sylaby w wyrazach: ry-ba, wóz-ki, szko-ła, lam-pa, pocz-ta.
-Przystanki: trzy samogłoski|o-a-za, po-e-ta, i-de-a
-Przystanki: wyrazy z końcówką -ka|rę-ka, mat-ka, kot-ka, lamp-ka, dziur-ka, ław-ka, szyb-ka
-Przystanki: długie wyrazy|na-u-czy-ciel, bi-blio-te-ka, kom-pu-ter, kla-wia-tu-ra, te-le-fon
+Sylaby: dwie samogłoski|Dzielę wyrazy na sylaby: ko-ty, la-ta, mo-że, ma-ma, ta-ta, zu-pa, wo-da, do-my.
+Sylaby: przed spółgłoską|Sylaby w wyrazach: ry-ba, wóz-ki, szko-ła, lam-pa, pocz-ta.
+Sylaby: trzy samogłoski|o-a-za, po-e-ta, i-de-a
+Sylaby: wyrazy z końcówką -ka|rę-ka, mat-ka, kot-ka, lamp-ka, dziur-ka, ław-ka, szyb-ka
+Sylaby: długie wyrazy|na-u-czy-ciel, bi-blio-te-ka, kom-pu-ter, kla-wia-tu-ra, te-le-fon

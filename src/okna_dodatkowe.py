@@ -27,7 +27,7 @@ import tekst_z_pliku_okno
 import ustawienia as ust
 import ustawienia_okno
 import wx
-from lekcje import LEKCJE, nazwy_lekcji, LEKCJE_PROGRAMU, dolacz_wlasne
+from lekcje import LEKCJE, nazwy_lekcji, LEKCJE_PROGRAMU, dolacz_wlasne, dzial
 from menu import ID_MNIEJSZE, ID_MOTYWY, ID_WIEKSZE, ID_WIZUALNA_KLAWIATURA
 
 
@@ -175,11 +175,12 @@ class OknaDodatkowe:
     def co_dalej(self, event=None):
         """Ctrl+P: plan na dziś ułożony z historii wyników."""
         historia = logika.wczytaj_historie()
-        with plan_okno.OknoPlanu(
-                self, plan_nauki.plan(historia, LEKCJE),
-                plan_nauki.opis_postepu(historia, LEKCJE, cel_minut=ust.cel_minut(
-                    logika.wczytaj_ustawienia())),
-                wyglad=self.wyglad()) as okno:
+        kroki = plan_nauki.plan(historia, LEKCJE)
+        opis = plan_nauki.opis_postepu(historia, LEKCJE, cel_minut=ust.cel_minut(
+            logika.wczytaj_ustawienia()))
+        poziom = dzial(kroki[-1].lekcja)[0]
+        opis += "\n" + plan_nauki.postep_poziomow(historia, LEKCJE, dzial)[poziom]
+        with plan_okno.OknoPlanu(self, kroki, opis, wyglad=self.wyglad()) as okno:
             okno.ShowModal()
             krok = okno.wybrany
         if krok is None:
@@ -230,8 +231,10 @@ class OknaDodatkowe:
 
     def raport(self, event=None):
         """Ctrl+Shift+B: okno z pełnym raportem postępów."""
-        with raport_okno.OknoRaportu(self, logika.wczytaj_historie(),
-                                     wyglad=self.wyglad()) as okno:
+        historia = logika.wczytaj_historie()
+        poziomy = plan_nauki.postep_poziomow(historia, LEKCJE, dzial)
+        with raport_okno.OknoRaportu(self, historia, wyglad=self.wyglad(),
+                                     poziomy="\n".join(poziomy.values())) as okno:
             okno.ShowModal()
         self.wejscie.SetFocus()
 

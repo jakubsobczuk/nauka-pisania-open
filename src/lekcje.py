@@ -1,17 +1,15 @@
 r"""Treści lekcji nauki pisania.
 
 Lekcje są w plikach tekstowych w folderze lekcje\ (nazwa|tekst, jedna
-lekcja w linii). O kolejności kursu decyduje numer na początku nazwy pliku.
-Korzystają z niej Ctrl+N i „Co dalej?”, więc plik z nowymi lekcjami musi mieć
-numer większy niż lekcje, które uczą jego znaków.
+lekcja w linii). Kolejność kursu, poziomy i tematy są w kategorie.py.
 
 Wbudowana lista poniżej to zapas na wypadek, gdy folderu brakuje albo plik
 jest uszkodzony. Te same lekcje są w plikach, we właściwym miejscu kursu.
 """
 
+import kategorie
 import moje_lekcje
 import odczyt
-import re
 import sys
 from pathlib import Path
 
@@ -102,25 +100,25 @@ def _czytaj_plik_lekcji(sciezka):
     return lekcje
 
 
-def _kolejnosc(sciezka):
-    """Numer z początku nazwy pliku jako liczba, żeby 10 było przed 100."""
-    numer = re.match(r"\d+", sciezka.name)
-    return (int(numer.group()) if numer else 10 ** 6, sciezka.name)
-
-
-def wczytaj_lekcje_z_katalogu(katalog=None):
-    """Lista par (nazwa, tekst) z folderow lekcji, na koncu zapas."""
+def _z_katalogow(katalog=None):
+    """{nazwa: (tekst, plik bez .txt)} w kolejności kursu, na końcu zapas."""
     lekcje = {}
     for folder in [Path(katalog)] if katalog else _katalogi_lekcji():
         z_folderu = {}
         if folder.is_dir():
-            for sciezka in sorted(folder.glob("*.txt"), key=_kolejnosc):
+            for sciezka in sorted(folder.glob("*.txt"),
+                                  key=lambda s: kategorie.kolejnosc(s.stem)):
                 for nazwa, tekst in _czytaj_plik_lekcji(sciezka):
-                    z_folderu.setdefault(nazwa, tekst)
+                    z_folderu.setdefault(nazwa, (tekst, sciezka.stem))
         lekcje.update(z_folderu)
     for nazwa, tekst in _ZAPAS:
-        lekcje.setdefault(nazwa, tekst)
-    return list(lekcje.items())
+        lekcje.setdefault(nazwa, (tekst, "00_podstawy"))
+    return lekcje
+
+
+def wczytaj_lekcje_z_katalogu(katalog=None):
+    """Lista par (nazwa, tekst) z folderów lekcji, na końcu zapas."""
+    return [(nazwa, tekst) for nazwa, (tekst, _) in _z_katalogow(katalog).items()]
 
 
 def tekst_do_wpisania(tekst):
@@ -142,9 +140,17 @@ def dolacz_wlasne(sciezka):
     LEKCJE[:] = moje_lekcje.polacz(LEKCJE_PROGRAMU, sciezka)
 
 
+_WCZYTANE = _z_katalogow()
 LEKCJE = [(nazwa, tekst_do_wpisania(tekst))
-          for nazwa, tekst in wczytaj_lekcje_z_katalogu()]
+          for nazwa, (tekst, _) in _WCZYTANE.items()]
 LEKCJE_PROGRAMU = tuple(LEKCJE)
+_DZIALY = {nazwa: kategorie.dzial(nazwa, plik)
+           for nazwa, (_, plik) in _WCZYTANE.items()}
+
+
+def dzial(nazwa):
+    """(poziom, temat) lekcji, na przykład do zawężenia listy."""
+    return _DZIALY.get(nazwa, (kategorie.MOJE, kategorie.MOJE))
 
 
 def nazwy_lekcji():

@@ -59,6 +59,21 @@ DAWNE_NAZWY = {
     "Ogonki: ż": "Kropka: ż",
     "Ogonki: ó": "Kreska: ó",
     "Finka: dyktando z polskimi znakami": "Finał: dyktando z polskimi znakami",
+    "Domknięcia: końcówki -ka": "Końcówki: -ka",
+    "Domknięcia: końcówka -ek": "Końcówki: -ek",
+    "Liczby: kardynalne": "Liczby: główne",
+    "Budowa zdania: zdanie powiększone": "Budowa zdania: zdanie rozwinięte",
+}
+# Gdy zmienił się sam temat, reszta nazwy po dwukropku zostaje.
+DAWNE_TEMATY = {
+    "Domknięcia": "Końcówki",
+    "Przystanki": "Sylaby",
+    "Czyny dnia": "Codzienne czynności",
+    "Środowisko przyrody": "Środowisko",
+    "W fitness": "W klubie fitness",
+    "W klubie": "W klubie sportowym",
+    "Na strudze": "Nad strugą",
+    "Na przeprawie": "Na promie",
 }
 # Długości tekstów sprzed zmiany, gdy nowy tekst pod tą nazwą jest dłuższy.
 DAWNE_DLUGOSCI = {
@@ -72,9 +87,17 @@ DAWNE_DLUGOSCI = {
 }
 
 
+def nowa_nazwa(nazwa):
+    """Dzisiejsza nazwa lekcji, która kiedyś nazywała się inaczej, albo None."""
+    temat, _, reszta = nazwa.partition(": ")
+    if nazwa not in DAWNE_NAZWY and temat in DAWNE_TEMATY:
+        return "{}: {}".format(DAWNE_TEMATY[temat], reszta)
+    return DAWNE_NAZWY.get(nazwa)
+
+
 def _pod_nowa_nazwa(wpis, nazwy):
     """Wpis sprzed zmiany nazwy lekcji liczy się do lekcji o nowej nazwie."""
-    nowa = DAWNE_NAZWY.get(wpis["lekcja"])
+    nowa = nowa_nazwa(wpis["lekcja"])
     if nowa in nazwy and wpis["lekcja"] not in nazwy:
         return dict(wpis, lekcja=nowa)
     return wpis
@@ -235,6 +258,19 @@ def plan(historia, lekcje, dzisiaj=None):
         kroki.append(trening)
     kroki.append(glowny)
     return kroki
+
+
+def postep_poziomow(historia, lekcje, dzial):
+    """{poziom: zdanie o zaliczonych} w kolejności kursu.
+
+    dzial(nazwa) zwraca (poziom, temat) lekcji.
+    """
+    zdane = zaliczone(historia, lekcje)
+    poziomy = {}
+    for nazwa, _ in lekcje:
+        poziomy.setdefault(dzial(nazwa)[0], []).append(nazwa in zdane)
+    return {poziom: "{}: zaliczone {} z {}.".format(poziom, sum(lista), len(lista))
+            for poziom, lista in poziomy.items()}
 
 
 def opis_postepu(historia, lekcje, dzisiaj=None, cel_minut=CEL_MINUT):
