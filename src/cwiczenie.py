@@ -79,6 +79,8 @@ class Cwiczenie:
         ignoruj: czy pomijać różnicę między małą a wielką literą.
         """
         dawny, dawny_blad = self.tekst, self.blad
+        if tekst != dawny:
+            self.wznow()  # kto pisze, ten nie ma już przerwy
         for znak, ile in logika.nowe_bledy(
                 dawny, tekst, self.wzorzec, ignoruj).items():
             self.bledy[znak] = self.bledy.get(znak, 0) + ile

@@ -94,6 +94,20 @@ def test_przerwa_nie_liczy_sie_do_czasu(zegar):
     assert c.czas() == 7 and c.biegnie
 
 
+def test_pisanie_wznawia_zegar(zegar):
+    """Bez tego zgubione zdarzenie okna dałoby czas 0 i celność 0%."""
+    c = Cwiczenie(TEKST)
+    c.wpisz("a")
+    zegar(5)
+    c.zatrzymaj()
+    zegar(60)
+    c.wpisz("a")  # ten sam tekst, na przykład po zapisie ustawień
+    assert not c.biegnie
+    pisz(c, TEKST)
+    zegar(1)
+    assert c.czas() == 6 and c.zakoncz(len(TEKST), "")["celnosc"] == 100
+
+
 def test_tryb_na_czas_odlicza_od_pierwszego_znaku(zegar):
     c = Cwiczenie(TEKST, limit=60)
     zegar(20)
