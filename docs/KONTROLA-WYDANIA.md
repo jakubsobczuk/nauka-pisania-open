@@ -7,7 +7,7 @@ Każda zmiana na `main`, każdy pull request i każdy tag `v*` uruchamia te same
 - kod (ruff), pisownia i kolejność lekcji;
 - pełne testy w Windows;
 - budowa EXE, ZIP, instalatora i testowego MSIX, diagnostyka spakowanego programu, instalacja, odinstalowanie i skan Defender;
-- [praktyczne testy gotowego pakietu](TESTY-PAKIETU.md), także z prawdziwym NVDA i z aktualizacją z wersji 1.0.0;
+- [praktyczne testy gotowego pakietu](TESTY-PAKIETU.md), także z prawdziwym NVDA i z aktualizacją z wersji 1.0.0 i 1.0.1;
 - budowa biblioteki NVDA z samego archiwum źródeł dołączanego do wydania.
 
 Osobny workflow sprawdza podatności zależności przy każdej zmianie i raz w tygodniu. Wydanie powstaje samo po wysłaniu taga, ale dopiero gdy wszystkie kontrole się udadzą. [Jak wydać nową wersję](PUBLIKACJA.md).

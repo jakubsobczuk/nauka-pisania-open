@@ -312,15 +312,17 @@ def skroty(nazwa):
     return [p for f in ("Programs", "Desktop") for p in Path(foldery(f)).rglob(nazwa + ".lnk")]
 
 
-def aktualizacja(stary, folder, work, sha, report):
-    """Nowa wersja na wydanej 1.0.0: zostaja postepy, a skroty traca slowo test."""
-    env = dict(os.environ, APPDATA=str(work / "appdata-aktualizacja"))
+def aktualizacja(wersja, stary, folder, work, sha, report):
+    """Nowa wersja na wydanej starej: zostaja postepy i skroty pod dzisiejsza nazwa."""
+    env = dict(os.environ, APPDATA=str(work / ("appdata-z-" + wersja)))
     Path(env["APPDATA"]).mkdir()
     data = Path(env["APPDATA"]) / "NaukaPisaniaPubliczna"
-    target = work / "aktualizacja"
+    target = work / ("aktualizacja-z-" + wersja)
     exe = target / "NaukaPisania.exe"
     zainstaluj(stary, env, "/TASKS=desktopicon", "/DIR=" + str(target))
-    require(len(skroty("Nauka pisania NVDA test")) == 2, "Brak skrotow wersji 1.0.0")
+    dawny_skrot = "Nauka pisania NVDA test" if wersja == "1.0.0" else "Nauka pisania"
+    require(len(skroty(dawny_skrot)) == 2, "Brak skrotow wersji " + wersja)
+    require(digest(exe) != sha, "To nie jest starsza wersja")
     historia = exercise(exe, env, data, report)
     # Bez /DIR i /TASKS: instalator ma sam przejac folder i wybor skrotu.
     zainstaluj(folder / "NaukaPisania-Setup-x64.exe", env)
@@ -376,9 +378,11 @@ def main():
         odinstaluj(target, installed_env)
         require(load_history(data) == historia, "Odinstalowanie usunelo lub zmienilo historie")
         installed["dane_po_deinstalacji"] = "zachowane"
-        report["aktualizacja_z_1_0_0"] = {}
-        aktualizacja(Path(sys.argv[4]).resolve(), folder, work, digest(exe),
-                     report["aktualizacja_z_1_0_0"])
+        require(len(sys.argv) > 4, "Brak starszych wersji do proby aktualizacji")
+        for argument in sys.argv[4:]:
+            wersja, stary = argument.split("=", 1)
+            wynik = report["aktualizacja_z_" + wersja.replace(".", "_")] = {}
+            aktualizacja(wersja, Path(stary).resolve(), folder, work, digest(exe), wynik)
         report["status"] = "zaliczony"
     except Exception as e:
         report["blad"] = str(e)

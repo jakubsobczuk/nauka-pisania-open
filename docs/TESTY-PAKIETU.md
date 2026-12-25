@@ -10,7 +10,7 @@ Testy uruchamiają się po każdej budowie pakietu na dwóch niezależnych maszy
 - Wpisanie błędnego znaku i sprawdzenie komunikatu, poprawienie Backspace, wpisanie pojedynczych znaków pełnej lekcji, sprawdzenie historii.
 - Sprawdzenie drugiej instancji, ponownego uruchomienia i trwałości danych.
 - Instalacja, zgodność EXE, ćwiczenie, lokalizacja historii w APPDATA, ponowna instalacja tego samego wydania, ponowne uruchomienie i deinstalacja bez utraty postępów.
-- Aktualizacja z wydanej wersji 1.0.0: stara wersja, ćwiczenie, nowa wersja na wierzch, zachowana historia, nowe skróty zamiast starych.
+- Aktualizacja z wydanych wersji 1.0.0 i 1.0.1: stara wersja, ćwiczenie, nowa wersja na wierzch, zachowana historia i skróty pod dzisiejszą nazwą.
 - Wywołanie oficjalnej DLL testIfRunning i sprawdzenie obecności głosów SAPI. To nie jest odsłuch mowy ani test fizycznej pracy NVDA.
 
 Wyniki są raportowane osobno dla obu systemów jako JSON; zawierają identyfikator i commit testowanego pakietu. Raport nie zawiera prywatnych danych i powstaje również po błędzie wykonania testów. Testy można też uruchomić ręcznie, podając numer wcześniejszego udanego przebiegu z main.
@@ -21,6 +21,6 @@ Dodatkowy krok pobiera oficjalne NVDA 2026.3.3 wyłącznie do jednorazowego runn
 
 ## Czego te testy nie dowodzą
 
-Windows Server nie jest Windows 10 ani Windows 11. Komunikaty Win32 nie zastępują fizycznej klawiatury, MSAA/UIA i czytnika ekranu. Nie testujemy słyszalności mowy, prawdziwego monitora brajlowskiego ani certyfikacji MSIX/Store. Próba aktualizacji obejmuje tylko wersję 1.0.0.
+Windows Server nie jest Windows 10 ani Windows 11. Komunikaty Win32 nie zastępują fizycznej klawiatury, MSAA/UIA i czytnika ekranu. Nie testujemy słyszalności mowy, prawdziwego monitora brajlowskiego ani certyfikacji MSIX/Store. Próba aktualizacji obejmuje wersje 1.0.0 i 1.0.1.
 
 Przed publikacją przeprowadź [testy ręczne](TESTY-RECZNE.md) na Windows 10 i 11. Wypełnij szczególnie: fokus i odczyt NVDA, aktywność brajla, mowa SAPI bez NVDA, odczyt instalatora, przejście profili, kopia zapasowa, praca w trybie offline, powiększenie i kontrast. Nie oznaczaj ich jako zaliczone bez rzeczywistego wykonania. Zanotuj system, NVDA, wersję programu, numer przebiegu, kroki i wynik. Testuj na osobnym profilu, nie usuwaj istniejących danych użytkownika.

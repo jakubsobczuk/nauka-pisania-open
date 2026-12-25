@@ -32,6 +32,8 @@ git push origin v1.1.1
 
 GitHub Actions jeszcze raz wszystko buduje i sprawdza. Gdy testy przejdą, sam tworzy wydanie z dokładnie tych plików, które je przeszły. Są w nim instalator, ZIP, źródła programu, źródła biblioteki NVDA i sumy SHA-256. Gdy coś się nie uda albo tag nie pasuje do numeru programu, wydanie nie powstaje.
 
+Po wydaniu dopisz jego instalator i sumę SHA-256 do próby aktualizacji w `.github/workflows/testy-gotowego-programu.yml`. Następna wersja będzie wtedy sprawdzana także na nim.
+
 Nie używaj drugi raz tego samego numeru. MSIX z tożsamością testową nie jest pakietem do Store.
 
 Zobacz też [procedurę podpisywania](../store/SIGNPATH.md), [licencje NVDA](../store/PRAWA-PUBLICZNE.md) i [testy ręczne](TESTY-RECZNE.md).
