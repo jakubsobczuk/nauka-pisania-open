@@ -12,7 +12,7 @@ Połączenia: rz|rz rz rz | rzeka rzecz brzoza | porządek orzeł
 Połączenia: sz|sz sz sz | szum suszyć mysz | szafa suszarka
 Połączenia: cz|cz cz cz | czapka cztery klucz | czwarta ćwicz
 Połączenia: dz|dz dz dz | dzwonek dzwoni dzika | dzwonić dźwięk
-Połączenia: żółć|żółć żółć żółć | żółć gęślą jaźń | męska żółć
+Połączenia: żółć|żółć żółw żółty | gęślą jaźń | męska łódź
 Połączenia: grzmot|grzmot grzmieć zagrzmiało | burza grzmot przerażenie
 Długie zdania z ogonkami|Gęś żre źdźbło z łąki | Wąż pełzł przez stary mur | Ślimak ślizga się po liściu
 Trudne słowa z ogonkami|żagiel męka rękaw | łąka mrówka wąsy gęś | dżem żelazny

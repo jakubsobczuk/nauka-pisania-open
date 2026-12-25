@@ -1,4 +1,4 @@
-Owoce i warzywa: owoce|jabłko jabłko jabłko gruszka gruszka gruszka śliwka śliwka śliwka truskawka truskawka truskawka malina malina malina banan banan banan
-Owoce i warzywa: warzywa|marchewka marchewka marchewka ziemniak ziemniak ziemniak cebula cebula cebula pomidor pomidor pomidor ogórek ogórek ogórek kapusta kapusta kapusta
-Owoce i warzywa: kolory i smaki|Jabłko jest czerwone. Jabłko jest czerwone. Cytryna jest kwaśna. Cytryna jest kwaśna. Malina jest słodka. Malina jest słodka.
-Owoce i warzywa: zakupy i zdania|Kupuję warzywa na targu. Kupuję warzywa na targu. Owoce są zdrowe. Owoce są zdrowe. Jem sałatkę z pomidorem. Jem sałatkę z pomidorem.
+Owoce i warzywa: owoce|Jabłko jest twarde, a gruszka soczysta. Śliwka ma dużą pestkę. Truskawka i malina dojrzewają w czerwcu. Banan obieram ze skórki.
+Owoce i warzywa: warzywa|Marchewka i ziemniak rosną pod ziemią. Cebula szczypie w oczy. Pomidor lubi słońce, a ogórek wodę. Z kapusty robię surówkę do obiadu.
+Owoce i warzywa: kolory i smaki|Jabłko jest czerwone. Cytryna jest kwaśna. Malina jest słodka. Papryka bywa ostra. Grejpfrut ma gorzki smak i różowy miąższ.
+Owoce i warzywa: zakupy i zdania|Kupuję warzywa na targu. Owoce są zdrowe. Jem sałatkę z pomidorem. Poproszę kilogram śliwek. Arbuz jest ciężki, więc niosę go w plecaku.

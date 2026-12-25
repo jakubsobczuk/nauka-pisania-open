@@ -1,4 +1,4 @@
-Sklep i zakupy: produkty|chleb chleb chleb mleko mleko mleko jajka jajka jajka masło masło masło ser ser ser pomidory pomidory pomidory jabłka jabłka jabłka woda woda woda
-Sklep i zakupy: przy kasie|Poproszę bochenek chleba. Poproszę bochenek chleba. Ile to kosztuje? Ile to kosztuje? Czy mogę zapłacić kartą? Czy mogę zapłacić kartą?
-Sklep i zakupy: liczby i wagi|2 kg jabłek po 4 zł. 2 kg jabłek po 4 zł. Litr mleka kosztuje 3,50 zł. Litr mleka kosztuje 3,50 zł. Kupuję 3 bochenki chleba. Kupuję 3 bochenki chleba.
-Sklep i zakupy: lista|Kupuję chleb, mleko, jajka i masło. Kupuję chleb, mleko, jajka i masło. Dodam jeszcze ser i pomidory. Dodam jeszcze ser i pomidory.
+Sklep i zakupy: produkty|Chleb leży przy wejściu, a mleko i masło w lodówce. Jajka sprawdzam przed zakupem. Biorę też ser, pomidory, jabłka i dwie butelki wody.
+Sklep i zakupy: przy kasie|Poproszę bochenek chleba. Ile to kosztuje? Czy mogę zapłacić kartą? Proszę o paragon. Dziękuję, mam swoją torbę. Do widzenia!
+Sklep i zakupy: liczby i wagi|2 kg jabłek po 4 zł. Litr mleka kosztuje 3,50 zł. Kupuję 3 bochenki chleba. Płacę 25,80 zł i dostaję 4,20 zł reszty. Worek ziemniaków waży 10 kg.
+Sklep i zakupy: lista|Kupuję chleb, mleko, jajka i masło. Dodam jeszcze ser i pomidory. Lista leży na stole. Skreślam to, co już mam w koszyku. Gotowe!

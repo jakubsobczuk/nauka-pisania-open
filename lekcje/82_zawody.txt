@@ -1,4 +1,4 @@
-Zawody: nazwy zawodów|lekarz lekarz lekarz pielęgniarka pielęgniarka pielęgniarka nauczyciel nauczyciel nauczyciel kierowca kierowca kierowca fryzjer fryzjer fryzjer piekarz piekarz piekarz rolnik rolnik rolnik informatyk informatyk informatyk
-Zawody: czynności w pracy|Lekarz leczy pacjentów. Lekarz leczy pacjentów. Nauczyciel tłumaczy nową lekcję. Nauczyciel tłumaczy nową lekcję. Kierowca jedzie autobusem. Kierowca jedzie autobusem.
-Zawody: miejsca pracy|szpital szpital szkoła szkoła biuro biuro fabryka fabryka sklep sklep restauracja restauracja biblioteka biblioteka poczta poczta
-Zawody: szukam pracy|Szukam pracy w biurze. Szukam pracy w biurze. Mogę pracować od poniedziałku. Mogę pracować od poniedziałku. Chcę zostać nauczycielem. Chcę zostać nauczycielem.
+Zawody: nazwy zawodów|Lekarz i pielęgniarka pracują w szpitalu. Nauczyciel uczy dzieci, a kierowca wozi pasażerów. Fryzjer strzyże włosy. Piekarz piecze chleb w nocy. Rolnik orze pole. Informatyk pisze programy.
+Zawody: czynności w pracy|Lekarz leczy pacjentów. Nauczyciel tłumaczy nową lekcję. Kierowca prowadzi autobus. Kucharz doprawia zupę. Krawcowa szyje płaszcz. Listonosz roznosi paczki i listy.
+Zawody: miejsca pracy|Siostra pracuje w szpitalu, brat w szkole, a ja w biurze. Obok fabryki są sklep, restauracja, biblioteka i poczta.
+Zawody: szukam pracy|Szukam pracy w biurze. Mogę pracować od poniedziałku. Chcę zostać nauczycielem. Znam angielski i szybko piszę na klawiaturze. Proszę o rozmowę w tym tygodniu.

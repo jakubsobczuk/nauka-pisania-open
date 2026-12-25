@@ -1,5 +1,5 @@
 Polskie znaki: kreska nad literami|ć ć ć ń ń ń ó ó ó ś ś ś ź ź ź
-Polskie znaki: ogonek|ą ą ę ę piątek piątek gęś gęś ręka ręka zajączek zajączek
-Polskie znaki: ł|łuk łuk łuk łóżko łóżko łóżko łaska łaska łaska ładować ładować ładować
-Polskie znaki: ż i ź|żaba żaba źrebię źrebię może może woźny woźny
-Polskie znaki: ó|wróbel wróbel wróbel mrówka mrówka mrówka róża róża róża nóż nóż nóż dół dół dół
+Polskie znaki: ogonek|ą ę ą ę W piątek gęś i zajączek jedzą sałatę z ręki.
+Polskie znaki: ł|Łukasz ładuje łóżko do małego auta. Łabędź płynął po głębokim stawie.
+Polskie znaki: ż i ź|Żaba i źrebię piją wodę. Woźny może wyjść później.
+Polskie znaki: ó|Wróbel i mrówka mieszkają pod różą. Mój nóż spadł w dół. Wróć przed północą.

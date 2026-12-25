@@ -1,4 +1,6 @@
-"""Kategoria „Ortografia”: słowa w lekcji ćwiczą to, co obiecuje jej nazwa."""
+"""Kategoria „Ortografia”: zdania w lekcji ćwiczą to, co obiecuje jej nazwa."""
+
+import re
 
 import pytest
 
@@ -14,12 +16,11 @@ ZNAKI = {
 
 
 @pytest.mark.parametrize("nazwa", ZNAKI)
-def test_kazde_slowo_cwiczy_temat_lekcji(nazwa):
-    slowa = set(TRESC[nazwa].split())
-    for slowo in slowa:
-        assert any(znak in slowo for znak in ZNAKI[nazwa]), slowo
+def test_zdania_cwicza_temat_lekcji(nazwa):
+    for zdanie in re.split(r"(?<=\.) ", TRESC[nazwa]):
+        assert any(znak in zdanie.lower() for znak in ZNAKI[nazwa]), zdanie
     for znak in ZNAKI[nazwa]:
-        assert any(znak in slowo for slowo in slowa), znak
+        assert TRESC[nazwa].lower().count(znak) >= 2, znak
 
 
 @pytest.mark.parametrize("nazwa", TRESC)

@@ -1,5 +1,5 @@
-Domknięcia: końcówki -ka|kotka kotka kotka kotki kotki kotki kotce kotce kotce kotkę kotkę kotkę
-Domknięcia: końcówka -ek|bochenek bochenek bochenka bochenka domek domek domku domku
-Domknięcia: liczba mnoga|kot koty kot koty dom domy dom domy nauczyciel nauczyciele nauczyciel nauczyciele
-Domknięcia: przymiotniki|duży kot duży kot duża kotka duża kotka duże koty duże koty
-Domknięcia: czasowniki|piszę piszę piszę piszesz piszesz piszesz pisze pisze pisze piszemy piszemy piszemy
+Domknięcia: końcówki -ka|Kotka śpi. Miska kotki jest pusta. Daję kotce mleko i głaszczę kotkę.
+Domknięcia: końcówka -ek|Bochenek leży w domku. Nie mam bochenka, ale mam domek.
+Domknięcia: liczba mnoga|Jeden kot, dwa koty. Jeden dom, dwa domy. Nauczyciel i dwaj nauczyciele.
+Domknięcia: przymiotniki|Duży kot i duża kotka śpią. Te duże koty lubią mleko.
+Domknięcia: czasowniki|Ja piszę list, ty piszesz książkę, ona pisze wiersz, a razem piszemy piosenkę.

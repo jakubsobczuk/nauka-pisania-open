@@ -1,4 +1,4 @@
-Pytania i odpowiedzi: tak nie|Tak, dziękuję. Tak, dziękuję. Nie, dziękuję. Nie, dziękuję. Może jutro. Może jutro.
-Pytania i odpowiedzi: jak i gdzie|Jak się masz? Jak się masz? Jak się masz? Gdzie mieszkasz? Gdzie mieszkasz? Gdzie mieszkasz? Kiedy przyjedziesz? Kiedy przyjedziesz? Kiedy przyjedziesz?
-Pytania i odpowiedzi: czy|Czy lubisz kawę? Czy lubisz kawę? Czy masz długopis? Czy masz długopis? Czy idziemy do domu? Czy idziemy do domu?
-Pytania i odpowiedzi: w rozmowie|Jak masz na imię? Jak masz na imię? Maria. Maria. Gdzie jest wyjście? Gdzie jest wyjście? Tam. Tam.
+Pytania i odpowiedzi: tak nie|Tak, dziękuję. Nie, dziękuję. Może jutro. Oczywiście, chętnie. Niestety, nie mogę.
+Pytania i odpowiedzi: jak i gdzie|Jak się masz? Gdzie mieszkasz? Kiedy przyjedziesz? Ile masz lat? Jak długo tu jesteś? Gdzie jest najbliższa apteka? O której zaczyna się film?
+Pytania i odpowiedzi: czy|Czy lubisz kawę? Czy masz długopis? Czy idziemy do domu? Czy ktoś dzwonił? Czy mogę usiąść? Czy to daleko?
+Pytania i odpowiedzi: w rozmowie|Jak masz na imię? Maria. Gdzie jest wyjście? Za schodami, po lewej. Dziękuję. Nie ma za co, Mario.

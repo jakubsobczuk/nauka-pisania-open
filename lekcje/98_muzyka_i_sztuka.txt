@@ -1,4 +1,4 @@
-Muzyka i sztuka: instrumenty|skrzypce skrzypce skrzypce gitara gitara gitara flet flet flet bęben bęben bęben
-Muzyka i sztuka: dźwięki|nuta nuta ton ton cisza cisza melodia melodia
-Muzyka i sztuka: sztuka|obraz obraz kolor kolor pędzel pędzel rzeźba rzeźba
-Muzyka i sztuka: w zdaniach|Ada gra na gitarze. Ada gra na gitarze. Artysta maluje obraz. Artysta maluje obraz. Chór śpiewa piękną melodię. Chór śpiewa piękną melodię.
+Muzyka i sztuka: instrumenty|Skrzypce grają wysoko, a bęben nadaje rytm. Gitara ma sześć strun. Flet brzmi lekko.
+Muzyka i sztuka: dźwięki|Każda nuta ma swój ton. Po melodii wraca cisza.
+Muzyka i sztuka: sztuka|Pędzel dodaje koloru, obraz wisi, a rzeźba stoi.
+Muzyka i sztuka: w zdaniach|Ada gra na gitarze. Artysta maluje obraz. Chór śpiewa piękną melodię. Dyrygent unosi batutę. Publiczność bije brawo i prosi o bis.

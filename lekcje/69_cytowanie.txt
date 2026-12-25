@@ -1,5 +1,5 @@
-Cytowanie: cudzysłów prosty|Marta mówi: "Idźmy dalej". Marta mówi: "Idźmy dalej".
-Cytowanie: myślnik w mowie|- Powiedz to jeszcze raz - poprosił nauczyciel. - Powiedz to jeszcze raz - poprosił nauczyciel. - Dobrze - odpowiedział uczeń. - Dobrze - odpowiedział uczeń.
-Cytowanie: cytat w cytacie|Ania powiedziała: "Tata zawołał: Chodź tu!". Ania powiedziała: "Tata zawołał: Chodź tu!".
-Cytowanie: tytuły|Przeczytałem "Lalkę" Bolesława Prusa. Przeczytałem "Lalkę" Bolesława Prusa.
-Cytowanie: ironia|Jego "wielki" pomysł to nic niewarty plan. Jego "wielki" pomysł to nic niewarty plan.
+Cytowanie: cudzysłów prosty|Marta mówi: "Idźmy dalej". Tomek pyta: "Ale dokąd?"
+Cytowanie: myślnik w mowie|- Powiedz to jeszcze raz - poprosił nauczyciel. - Dobrze - odpowiedział uczeń. - Teraz było wyraźnie - pochwalił nauczyciel. - Dziękuję - ucieszył się uczeń.
+Cytowanie: cytat w cytacie|Ania powiedziała: "Tata zawołał: Chodź tu!". Jan dodał: "A mama na to: Zaraz przyjdziemy!".
+Cytowanie: tytuły|Przeczytałem "Lalkę" Bolesława Prusa. Teraz czytam "Quo vadis" Sienkiewicza.
+Cytowanie: ironia|Jego "wielki" pomysł to nic niewarty plan. Ten "szybki" autobus jedzie już godzinę.
