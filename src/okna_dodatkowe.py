@@ -253,6 +253,7 @@ class OknaDodatkowe:
             ustawienia = logika.wczytaj_ustawienia()
             self.mowa = ustawienia["mowa"]
             self.oglaszanie = ustawienia["oglaszanie"]
+            self.mowca.odswiez()
             self.ignoruj_check.SetValue(ustawienia["ignoruj_wielkosc"])
             self.zastosuj_wyglad()
             self.odswiez_lekcje()
@@ -317,6 +318,7 @@ class OknaDodatkowe:
         ustawienia = dialog.odczytaj()
         self.mowa = ustawienia["mowa"]
         self.oglaszanie = ustawienia["oglaszanie"]
+        self.mowca.odswiez()
         self.zastosuj_wyglad()
         self.ignoruj_check.SetValue(ustawienia["ignoruj_wielkosc"])
         przed = self.uczynczona

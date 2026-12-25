@@ -204,6 +204,8 @@ Ctrl+przecinek otwiera ustawienia. Po polach chodzisz klawiszem Tab, spacja zazn
 - **Ignoruj wielkość liter**: mała i wielka litera liczą się tak samo.
 - **Domyślny tryb**: zwykła lekcja, 60 albo 120 sekund.
 - **Co mówić podczas pisania**: tylko błędy, błędy i każdy następny znak albo nic.
+- **Głos, gdy NVDA nie działa**: ustawienie „Automatycznie, polski” samo wybiera polski głos Windows. Możesz też wskazać konkretny.
+- **Tempo mowy, gdy NVDA nie działa**: od bardzo wolnego do bardzo szybkiego. Przycisk „Posłuchaj tego głosu” (Alt+P) czyta próbkę.
 - **Kolory** i **Wielkość czcionki**: to samo co skróty z części o wyglądzie.
 - **Cel na dzień**: od 5 do 60 minut, na początku 15.
 
@@ -310,6 +312,16 @@ Nie musisz ich kopiować ręcznie, od tego jest kopia postępów pod Ctrl+Shift+
 ### Program mówi, że brakuje pliku nvdaControllerClient.dll
 
 Ktoś pobrał albo skopiował sam plik `NaukaPisania.exe`. Bez biblioteki NVDA program mówi głosem systemowym, a komunikatów nie ma na monitorze brajlowskim. Pobierz instalator albo plik zip i rozpakuj go w całości.
+
+### Bez NVDA program mówi niezrozumiale
+
+W Windows nie ma polskiego głosu, więc polskie zdania czyta głos w innym języku. Dodaj polski:
+
+1. Naciśnij Windows+R, wpisz `ms-settings:speech` i naciśnij Enter.
+2. Wybierz „Dodaj głosy”, zaznacz polski i zatwierdź.
+3. Uruchom program ponownie. Sam wybierze polski głos.
+
+Ctrl+Shift+F1 sprawdza mowę i mówi, czy słyszysz NVDA, czy głos Windows.
 
 ### Polskie litery się nie wpisują
 

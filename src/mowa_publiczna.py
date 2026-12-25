@@ -1,6 +1,8 @@
 """Mowa i brajl w publicznym wariancie: oficjalna DLL NVDA oraz systemowe SAPI."""
 import ctypes
 from ctypes import wintypes
+
+import glosy
 import wariant_publiczny
 
 
@@ -61,19 +63,34 @@ class NVDA:
 
 
 class SAPI:
-    def __init__(self, glos=None):
+    def __init__(self, glos=None, opis=None):
         if glos is None:
             import win32com.client
             glos = win32com.client.Dispatch("SAPI.SpVoice")
         self.glos = glos
+        self.opis = opis  # glosy.Glos, którym mówi, jeśli wiadomo
 
     def output(self, tekst, interrupt=False):
         # Asynchronicznie, zwykły tekst (nie XML), opcjonalnie przerwij kolejkę.
         self.glos.Speak(tekst, 1 | 16 | (2 if interrupt else 0))
 
 
+def sapi(ident="", tempo="systemowe"):
+    """Mowa Windows wybranym głosem, a bez wyboru polskim."""
+    mowa = SAPI()
+    mowa.opis = glosy.ustaw(mowa.glos, ident, tempo)
+    return mowa
+
+
+def sapi_z_ustawien():
+    import logika  # dopiero tutaj, bo ustawienia zależą od wybranego profilu
+    u = logika.wczytaj_ustawienia()
+    return sapi(u["glos_windows"], u["tempo_mowy"])
+
+
 class PublicznaMowa:
-    def __init__(self, nvda_fabryka=NVDA, sapi_fabryka=SAPI, pulpit=bezpieczny_pulpit):
+    def __init__(self, nvda_fabryka=NVDA, sapi_fabryka=sapi_z_ustawien,
+                 pulpit=bezpieczny_pulpit):
         self._sapi_fabryka, self._pulpit = sapi_fabryka, pulpit
         self.sapi = None
         try:
@@ -93,6 +110,12 @@ class PublicznaMowa:
             if self.sapi is None:
                 self.sapi = self._sapi_fabryka()
             self.sapi.output(tekst, interrupt=interrupt)
+
+    def glos_windows(self):
+        """Głos użyty zamiast NVDA albo None, gdy mówi NVDA."""
+        if self.sapi is None or (self.nvda is not None and self.nvda.aktywny()):
+            return None
+        return self.sapi.opis
 
     def braille(self, tekst):
         if self._pulpit() and self.nvda is not None and self.nvda.aktywny():

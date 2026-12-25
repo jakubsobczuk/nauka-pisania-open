@@ -1602,6 +1602,12 @@ class _MowcaP48:
         self.mowione.append((tekst, przerwij))
         return True
 
+    def glos_windows(self):
+        return None
+
+    def odswiez(self):
+        pass
+
 
 @pytest.fixture
 def nowe_okno(okno, monkeypatch):

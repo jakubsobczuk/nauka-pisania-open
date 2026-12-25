@@ -17,6 +17,7 @@ import dyktando
 import dzwieki
 import gra_klawisze_okno
 import dziennik
+import glosy
 import logika
 import klawiatura_widok
 import menu
@@ -109,6 +110,7 @@ class GlowneOkno(OknaDodatkowe, wx.Frame):
         if uwagi:
             self.komunikat(self.komunikat_pole.GetValue() + " " + uwagi)
             self.dopowiedz(uwagi)
+        self._ostrzez_o_glosie()
         self.zastosuj_wyglad()
         self.Centre()
 
@@ -663,12 +665,23 @@ class GlowneOkno(OknaDodatkowe, wx.Frame):
             self.komunikat("Mówienie komunikatów jest wyłączone. Włącz je w ustawieniach.")
             return
         proba = "Próba mowy. Jeśli słyszysz ten komunikat, mowa działa."
-        udana = self.mowca.powiedz(proba, przerwij=True)
-        if udana:
-            self.komunikat(proba)
-        else:
+        if not self.mowca.powiedz(proba, przerwij=True):
             self.komunikat("Nie udało się przekazać komunikatu do syntezatora. "
                            "Sprawdź, czy czytnik ekranu działa, i spróbuj ponownie.")
+            return
+        glos = self.mowca.glos_windows()
+        czym = ("Mówi NVDA." if glos is None else
+                "NVDA nie działa. Mówi głos Windows: {}.".format(glos.nazwa))
+        self.komunikat(proba + " " + czym)
+        self.dopowiedz(czym)
+        self._ostrzez_o_glosie()
+
+    def _ostrzez_o_glosie(self):
+        """Obcy głos czyta polskie komunikaty niezrozumiale."""
+        glos = self.mowca.glos_windows()
+        if glos is not None and not glos.polski:
+            self.komunikat(self.komunikat_pole.GetValue() + " " + glosy.BRAK_POLSKIEGO)
+            self.dopowiedz(glosy.BRAK_POLSKIEGO_ANG)
 
     def _zeruj_cwiczenie(self):
         """Stan na starcie każdego ćwiczenia; nowe pola dodawaj tylko tu."""

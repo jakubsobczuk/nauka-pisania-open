@@ -66,6 +66,12 @@ class Nagranie:
     def powiedz(self, tekst, przerwij=True):
         self.mowione.append(tekst)
 
+    def glos_windows(self):
+        return None
+
+    def odswiez(self):
+        pass
+
 
 class Okienka:
     """Odpowiada za każde okienko od razu, bez pokazywania go."""

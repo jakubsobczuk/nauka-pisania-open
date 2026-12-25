@@ -91,6 +91,12 @@ class Mowca:
     def powiedz(self, tekst, przerwij=True):
         MOWA.append(tekst)
 
+    def glos_windows(self):
+        return None
+
+    def odswiez(self):
+        pass
+
 
 MOWA = []
 
