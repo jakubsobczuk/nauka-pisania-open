@@ -1,6 +1,6 @@
-"""Fuzzer czystej logiki: rzuca smieciowe dane na funkcje bez GUI.
+"""Fuzzer czystej logiki: rzuca śmieciowe dane na funkcje bez GUI.
 
-Uzycie: python fuzz_logiki.py [ilosc_prób]
+Użycie: python scripts/fuzz_logiki.py [liczba prób]
 Każda funkcja dostaje losowe, złośliwe dane; jeśli któraś wywali
 nieobsłużony wyjątek, to kandydat na błąd. Wynik: lista znalezisk.
 """
@@ -9,6 +9,9 @@ import math
 import random
 import sys
 import traceback
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 
 import cwiczenia_adaptacyjne
 import czytanie

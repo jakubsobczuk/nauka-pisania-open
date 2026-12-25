@@ -9,8 +9,6 @@ TXT nie ma tabel ani ramek, bo czytnik ekranu czyta je znak po znaku.
 
 import csv
 import io
-import os
-import tempfile
 from datetime import datetime
 from pathlib import Path
 

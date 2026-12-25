@@ -5,8 +5,6 @@ jedna lekcja w linii, UTF-8. Leży w katalogu danych, a nie w folderze
 lekcje, więc nie przesłania lekcji dołączonych do programu.
 """
 
-import os
-import tempfile
 from pathlib import Path
 
 import tekst_wlasny

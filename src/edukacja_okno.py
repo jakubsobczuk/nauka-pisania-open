@@ -10,9 +10,7 @@ import edukacja as e
 import logika
 import motyw
 import przewijanie
-import ustawienia
 import profile_ucznia
-import start_okno
 import statystyki as stat
 import lekcje
 
@@ -46,12 +44,9 @@ def quiz(rodzic):
     idx = wybor(rodzic, "Wybierz temat", "Quiz skrótów", nazwy)
     if idx is None:
         return
-    pytania = e.QUIZ[nazwy[idx]]
+    pytania = e.losowy_quiz(nazwy[idx])
     poprawne = 0
-    for i, (pytanie, prawidlowa, *reszta) in enumerate(pytania):
-        opcje = [prawidlowa, *reszta]
-        przes = (i+1) % len(opcje)
-        opcje = opcje[przes:] + opcje[:przes]
+    for i, (pytanie, prawidlowa, opcje) in enumerate(pytania):
         odp = wybor(rodzic, pytanie, "Pytanie {} z {}".format(i+1, len(pytania)), opcje)
         if odp is None:
             return

@@ -14,6 +14,7 @@ import motyw
 import profile_ucznia
 import lekcje
 import ustawienia
+import wariant_publiczny
 from okno import GlowneOkno
 
 BLAD = ("Wystąpił błąd, zapisałem go w dzienniku. Możesz pisać dalej.")
@@ -46,10 +47,18 @@ def main():
     okna[0].profile_uczniow = profile
     okna[0].zmien_profil_callback = zmien_profil
     okna[0].Show()
-    wx.CallAfter(okna[0].pokaz_start, start_programu=True)
+    wx.CallAfter(otworz_start, okna[0])
     if profile.blad:
         wx.CallAfter(wx.MessageBox, profile.blad, "Profile uczniów", wx.OK)
     aplikacja.MainLoop()
+
+
+def otworz_start(okno):
+    """Ekran startowy, a przed nim ostrzeżenie o niepełnym pakiecie."""
+    if wariant_publiczny.brakuje_dll() and wariant_publiczny.czytnik_ekranu():
+        wx.MessageBox(wariant_publiczny.BRAK_DLL, "Nauka pisania",
+                      wx.OK | wx.ICON_WARNING, okno)
+    okno.pokaz_start(start_programu=True)
 
 
 def przelacz_profil(profile, okna, ident, callback):
@@ -109,7 +118,6 @@ def sprawdz_pakiet(raport):
     """Diagnostyka EXE bez otwierania okna, zapisywania postępów i mówienia."""
     wynik = {"ok": False}
     try:
-        import wariant_publiczny
         from wersja_exe import WERSJA_PUBLICZNA
         from lekcje import LEKCJE_PROGRAMU
 
@@ -125,7 +133,7 @@ def sprawdz_pakiet(raport):
                       "podrecznik": (podrecznik / "PODRECZNIK.md").is_file(),
                       "wx": wx.version()})
         wynik["ok"] = (wynik["wariant_publiczny"] and wynik["sapi"]
-                       and wynik["lekcje"] >= 80 and bool(biblioteki)
+                       and wynik["lekcje"] >= 500 and bool(biblioteki)
                        and wynik["podrecznik"])
     except Exception as blad:
         wynik["blad"] = type(blad).__name__

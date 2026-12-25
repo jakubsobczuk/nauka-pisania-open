@@ -1189,7 +1189,7 @@ def test_p31_main_otwiera_nawigacje_po_pokazaniu_okna():
     kod = Path(okno_mod.__file__).with_name("main.py").read_text(encoding="utf-8")
     # Pierwsze kroki są teraz oferowane z ekranu startowego (lub bez niego,
     # jeśli użytkownik wyłączył ekran). Okno główne musi już być pokazane.
-    assert kod.index(".Show()") < kod.index("wx.CallAfter(okna[0].pokaz_start")
+    assert kod.index(".Show()") < kod.index("wx.CallAfter(otworz_start, okna[0])")
 
 
 def test_p33_po_slowie_i_po_znaku(okno, monkeypatch):

@@ -4,7 +4,6 @@ To nie jest podpisywanie ani certyfikacja sklepu. Tożsamość domyślna jest
 wyłącznie testowa. W wersji sklepowej podaj dane z Partner Center.
 """
 import argparse
-import hashlib
 from pathlib import Path, PurePosixPath
 import re
 import shutil

@@ -1,5 +1,6 @@
 """Dodatkowe kursy, diagnoza i cele. Logika niezależna od GUI."""
 
+import random
 from collections import Counter
 from datetime import date, timedelta
 
@@ -247,6 +248,17 @@ QUIZ = {
         ("Znajdź w arkuszu", "Ctrl+F", "Ctrl+H", "Ctrl+G"),
         ("Przejdź na koniec obszaru danych", "Ctrl+End", "Ctrl+Home", "Alt+End")),
 }
+
+
+def losowy_quiz(temat, los=random):
+    """Lista (pytanie, dobra odpowiedź, odpowiedzi), wszystko w losowej kolejności.
+
+    Przy stałej kolejności wystarczyło zapamiętać miejsca na liście.
+    """
+    pytania = los.sample(QUIZ[temat], len(QUIZ[temat]))
+    return [(pytanie, dobra, los.sample((dobra, *inne), len(inne) + 1))
+            for pytanie, dobra, *inne in pytania]
+
 
 def importuj_kurs(sciezka, docelowy, zajete=()):
     """Import całego pliku naraz. Nie usuwamy istniejących własnych lekcji."""

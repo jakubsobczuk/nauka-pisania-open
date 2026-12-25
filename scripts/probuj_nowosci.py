@@ -1,13 +1,16 @@
 """Okienko do wypróbowania nowych okien z NVDA przed wpięciem do programu.
 
-Uruchom: python probuj_nowosci.py. Wyniki dyktanda zostają tylko w pamięci,
+Uruchom: python scripts/probuj_nowosci.py. Wyniki dyktanda zostają tylko w pamięci,
 prawdziwa historia ćwiczeń się nie zmienia.
 """
 
+import sys
 import tempfile
 from pathlib import Path
 
 import wx
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 
 import dyktando_okno
 import gra_klawisze_okno
