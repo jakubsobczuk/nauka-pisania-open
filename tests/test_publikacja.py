@@ -1,5 +1,5 @@
-import io
-import json
+import contextlib
+from types import SimpleNamespace
 from urllib.error import HTTPError
 
 import pytest
@@ -18,18 +18,30 @@ def test_numer_wersji(tag):
 @pytest.mark.parametrize("tag, fragment", [
     ("v" + WERSJA_PUBLICZNA, "aktualnej"), ("v0.9.0", "aktualnej"), ("v20.0.0", "nowsza")])
 def test_sprawdz_wersje(tag, fragment):
+    assert fragment in aktualizacje.sprawdz(_strona("/tag/" + tag))
+
+
+def _strona(koniec):
+    """GitHub przekierowuje /latest na stronę najnowszego wydania."""
     def otworz(req, timeout):
-        assert req.full_url == aktualizacje.URL_API
+        assert (req.full_url, req.get_method()) == (aktualizacje.URL_NAJNOWSZE, "HEAD")
+        assert "api.github.com" not in req.full_url
         assert timeout == 6
         assert req.get_header("Authorization") is None
-        return io.BytesIO(json.dumps({"tag_name": tag}).encode())
-    assert fragment in aktualizacje.sprawdz(otworz)
+        adres = aktualizacje.URL_WYDANIA + koniec
+        return contextlib.nullcontext(SimpleNamespace(geturl=lambda: adres))
+    return otworz
 
 
-def test_prywatne_wydanie():
+@pytest.mark.parametrize("koniec", ["", "/tag/najnowsze", "/tag/"])
+def test_strona_bez_numeru_wydania(koniec):
+    assert "Nie można ustalić wersji" in aktualizacje.sprawdz(_strona(koniec))
+
+
+def test_odmowa_githuba():
     def otworz(req, timeout):
-        raise HTTPError(req.full_url, 404, "Not Found", {}, None)
-    assert "prywatne" in aktualizacje.sprawdz(otworz)
+        raise HTTPError(req.full_url, 429, "Too Many Requests", {}, None)
+    assert "Spróbuj później" in aktualizacje.sprawdz(otworz)
 
 
 def test_zainstalowana_wersja(tmp_path, monkeypatch):
