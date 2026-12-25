@@ -56,7 +56,8 @@ def nacisnij(kontrolka, skrot):
     user32 = ctypes.windll.user32
     stare = (ctypes.c_ubyte * 256)()
     user32.GetKeyboardState(stare)
-    nowe = (ctypes.c_ubyte * 256).from_buffer_copy(stare)
+    # Od zera, bo Alt trzymany akurat na prawdziwej klawiaturze psuł test.
+    nowe = (ctypes.c_ubyte * 256)()
     nowe[VK_CONTROL] = 0x80 if "Ctrl" in czesci else 0
     nowe[VK_SHIFT] = 0x80 if "Shift" in czesci else 0
     kod = kod_klawisza(czesci[-1])
